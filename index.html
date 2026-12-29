@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ASP Card Studio - Card Crop, Passport Photo and PVC Print</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="pdf.min.js"></script><script>window.pdfjsLib||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"><\/script>')</script>
+<script src="jspdf.umd.min.js"></script><script>window.jspdf||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"><\/script>')</script>
 <style>
 :root{--bg:#f2f6f5;--card:#fff;--ink:#10231f;--mut:#566b66;--line:#d9e4e1;--ac:#0b7a63;--acink:#fff;--soft:#e3f2ee}
 body.dark{--bg:#0d1614;--card:#15211e;--ink:#eaf4f1;--mut:#9db5ae;--line:#263833;--ac:#35c4a2;--acink:#06231c;--soft:#1a2f29}
@@ -263,8 +263,9 @@ body.pc #printArea{display:flex;flex-direction:column;align-items:stretch;gap:0;
 .pfoot #pvPrint{flex:1;min-width:190px;font-size:1.1rem;padding:14px;background:linear-gradient(90deg,#15803d,#16a34a);color:#fff;border:0}
 @media print{#printArea .zoom{display:none!important}}
 </style>
-<style>.pc-card summary+div details>summary{cursor:pointer;font-size:.8rem;color:#59617d}.adv{display:grid;gap:8px;padding-top:8px}</style>
-</head>
+<style>.pc-card summary+div details>summary{cursor:pointer;font-size:.8rem;color:#59617d}.adv{display:grid;gap:8px;padding-top:8px}.bgbox label:has(input[type=checkbox]),.row label:has(input[type=checkbox]){display:flex;flex-direction:row;align-items:center;gap:6px}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#3b46c4"></head>
 <body>
 <div id="app">
 <header>
@@ -388,9 +389,12 @@ body.pc #printArea{display:flex;flex-direction:column;align-items:stretch;gap:0;
         <label class="fld">Brightness <input type="range" id="pbri" min="-40" max="40" value="0"></label>
         <div class="three">
           </div>
+        <div class="three"><label class="fld">Name on photo (optional)<input id="pname" maxlength="30" autocomplete="off"></label><label class="fld">Date on photo (optional)<input id="pdate" maxlength="12" placeholder="28-12-2026" autocomplete="off"></label></div>
         <div class="bgbox"><b>Background colour</b><div class="sw" id="sw" role="group" aria-label="Background colour"></div><input type="hidden" id="pbg" value="">
           <div class="row" style="margin:0"><label>Any colour <input type="color" id="pcol" value="#2e7dd7"></label><label><input type="checkbox" id="pstudio"> Studio light effect</label></div>
-          <p class="mut" id="bgmsg" role="status">Pick a colour. The old background is removed automatically.</p>
+          <p class="mut" id="bgmsg" role="status">Pick a colour. The old background is removed automatically.</p><progress id="bgbar" class="hide" max="100" value="0" style="width:100%"></progress>
+          <label class="fld hide" id="edgebox">Edge trim (move right if the old colour shows at the edge)<input type="range" id="pedge" min="-30" max="30" value="0"></label>
+          <button type="button" class="hide" id="pcmp">&#128065; Hold to see original</button>
           <div class="row hide" id="fix" style="margin:0"><button type="button" data-tool="move" class="on">&#9995; Move photo</button><button type="button" data-tool="erase">&#9003; Erase more</button><button type="button" data-tool="keep">&#128396; Bring back</button><label>Brush <input type="range" id="brush" min="5" max="60" value="22"></label></div></div>
 
         <div class="row center" style="margin:0"><button id="pimp" disabled>&#10024; Improve Quality</button><select id="plvl" aria-label="Improve strength"><option value="normal">Normal</option><option value="strong" selected>Strong</option><option value="max">Maximum</option></select><button id="prot" disabled>&#8635; Rotate</button><label><input type="checkbox" id="pline" checked> Thin border</label></div>
@@ -514,7 +518,7 @@ body.pc #printArea{display:flex;flex-direction:column;align-items:stretch;gap:0;
 
 <script>
 const $=id=>document.getElementById(id);
-if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="pdf.worker.min.js";
 let W=2022,H=1276,side=0,made=false,picked=null;
 const RATIO=85.6/54;
 // x,y,w,h = page ka hissa (0 se 1). Sirf tab use hota hai jab auto detect na mile.
@@ -1097,16 +1101,49 @@ function paperLike(canvas){const w=120,h=Math.max(8,Math.round(canvas.height*120
 function better(img,level,kind){const long=Math.max(img.width,img.height),k=long<1200?Math.min(2,1400/long):Math.min(1,2200/long),c=scaled(img,Math.round(img.width*k),Math.round(img.height*k));return enhance(c,level||"strong",kind||paperLike(c))}
 // ===== Studio background removal =====
 // Portrait matting model: MODNet (Apache-2.0), run in the browser with onnxruntime-web (MIT). The photo never leaves this computer.
-let matteSession=null;
 const loadScript=src=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=()=>{s.remove();no(new Error("load "+src))};document.head.appendChild(s)});
 // The model and its engine live in asp-bg.js beside this page (a script tag also works when the page is opened from a folder)
+const BG_FILE="asp-bg.js?v=2",BG_BYTES=10901387;
+let matteSession=null,bgLoad={pct:0,ready:false},bgWatch=()=>{};
+const bgStep=(pct,ready)=>{bgLoad={pct,ready:!!ready};bgWatch()};
 async function unpack(text){const bin=atob(text),b=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);
  return new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer())}
-function matteModel(){if(!matteSession)matteSession=(async()=>{if(!window.ASP_BG){await loadScript("asp-bg.js");if(!window.ASP_BG)throw new Error("asp-bg.js is damaged")}
- const P=window.ASP_BG,url=async(d,type)=>URL.createObjectURL(new Blob([await unpack(d)],{type}));
- ort.env.wasm.numThreads=1;ort.env.wasm.wasmPaths={mjs:await url(P.mjs,"text/javascript"),wasm:await url(P.wasm,"application/wasm")};
- const session=await ort.InferenceSession.create(await unpack(P.model),{executionProviders:["wasm"]});delete window.ASP_BG;
- try{caches.delete("asp-model-2")}catch{}return session})().catch(e=>{matteSession=null;throw e});return matteSession}
+async function fetchPack(){if(window.ASP_BG)return;
+ // on a website the download can be counted; from a folder the script tag reads the file straight from disk
+ if(location.protocol.startsWith("http")){const r=await fetch(BG_FILE);if(!r.ok)throw new Error("asp-bg.js is missing");const rd=r.body.getReader(),parts=[];let got=0;
+  for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;bgStep(Math.min(85,got/BG_BYTES*85|0))}
+  const u=URL.createObjectURL(new Blob(parts,{type:"text/javascript"}));await loadScript(u);URL.revokeObjectURL(u)}
+ else await loadScript("asp-bg.js");
+ if(!window.ASP_BG)throw new Error("asp-bg.js is damaged")}
+// the model runs in its own thread, so the page never freezes while it works
+function workerMain(){let session;onmessage=async e=>{const m=e.data;try{
+  if(m.init){ort.env.wasm.numThreads=m.threads;ort.env.wasm.wasmPaths={mjs:m.mjs,wasm:m.wasm};session=await ort.InferenceSession.create(m.model,{executionProviders:["wasm"]});postMessage({id:m.id})}
+  else{const r=await session.run({[session.inputNames[0]]:new ort.Tensor("float32",m.t,[1,3,m.h,m.w])}),out=new Float32Array(r[session.outputNames[0]].data);postMessage({id:m.id,out},[out.buffer])}
+ }catch(err){postMessage({id:m.id,err:String(err&&err.message||err)})}}}
+async function startEngine(){bgStep(2);await fetchPack();bgStep(88);
+ const P=window.ASP_BG,url=(d,type)=>URL.createObjectURL(new Blob([d],{type})),
+  mjs=url(await unpack(P.mjs),"text/javascript"),wasm=url(await unpack(P.wasm),"application/wasm"),model=await unpack(P.model);
+ const threads=self.crossOriginIsolated?Math.max(1,Math.min(4,navigator.hardwareConcurrency||1)):1;bgStep(94);
+ let run;
+ try{if(location.protocol==="file:")throw new Error("opened from a folder");const w=new Worker(url(P.ort+"\n;("+workerMain+")()","text/javascript")),waiting=new Map();let n=0;
+  w.onmessage=e=>{const p=waiting.get(e.data.id);if(!p)return;waiting.delete(e.data.id);e.data.err?p.no(new Error(e.data.err)):p.ok(e.data)};
+  w.onerror=e=>{waiting.forEach(p=>p.no(new Error(e.message||"worker failed")));waiting.clear()};
+  const ask=(msg,move)=>new Promise((ok,no)=>{const id=++n,timer=setTimeout(()=>{waiting.delete(id);no(new Error("worker did not answer"))},msg.init?30000:90000);
+   waiting.set(id,{ok:v=>{clearTimeout(timer);ok(v)},no:x=>{clearTimeout(timer);no(x)}});w.postMessage({...msg,id},move||[])});
+  await ask({init:true,mjs,wasm,model,threads}).catch(x=>{w.terminate();throw x});
+  run=async(t,mw,mh)=>(await ask({t,w:mw,h:mh},[t.buffer])).out}
+ catch(e){if(location.protocol!=="file:")console.warn("background thread not available",e);
+  // same work on the page itself
+  await loadScript(url(P.ort,"text/javascript"));ort.env.wasm.numThreads=1;ort.env.wasm.wasmPaths={mjs,wasm};const s=await ort.InferenceSession.create(model,{executionProviders:["wasm"]});
+  run=async(t,mw,mh)=>{await new Promise(r=>setTimeout(r,30));return(await s.run({[s.inputNames[0]]:new ort.Tensor("float32",t,[1,3,mh,mw])}))[s.outputNames[0]].data}}
+ delete window.ASP_BG;try{caches.delete("asp-model-2")}catch{}bgStep(100,true);return run}
+function matteModel(){if(!matteSession)matteSession=startEngine().catch(e=>{matteSession=null;bgStep(0);throw e});return matteSession}
+// drop small separate patches (bits of wall, a stranger's hand) and keep the people
+function keepPeople(a,w,h){const N=w*h,lab=new Int32Array(N),st=new Int32Array(N),size=[0];let n=0;
+ for(let i=0;i<N;i++){if(lab[i]||a[i]<.35)continue;let top=0,c=0;lab[i]=++n;st[top++]=i;
+  while(top){const q=st[--top],x=q%w;c++;const nb=[x>0?q-1:-1,x<w-1?q+1:-1,q-w,q+w];for(const j of nb)if(j>=0&&j<N&&!lab[j]&&a[j]>=.35){lab[j]=n;st[top++]=j}}size.push(c)}
+ const big=Math.max(...size),keep=new Float32Array(N);for(let i=0;i<N;i++)keep[i]=lab[i]&&size[lab[i]]>=big*.06?1:0;
+ const near=boxMean(keep,w,h,Math.max(3,Math.round(Math.max(w,h)/150)));for(let i=0;i<N;i++)if(!keep[i]&&(lab[i]||near[i]<.004))a[i]=0}
 function scaled(src,w,h){const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d",{willReadFrequently:true});x.imageSmoothingQuality="high";x.drawImage(src,0,0,w,h);return c}
 // mean over a (2r+1) square, edges clamped
 function boxMean(a,w,h,r){const t=new Float32Array(w*h),o=new Float32Array(w*h),n=2*r+1;
@@ -1118,18 +1155,19 @@ function guided(I,p,w,h,r,eps){const N=w*h,II=new Float32Array(N),Ip=new Float32
  for(let i=0;i<N;i++){a[i]=(mIp[i]-mI[i]*mp[i])/(mII[i]-mI[i]*mI[i]+eps);b[i]=mp[i]-a[i]*mI[i]}
  const ma=boxMean(a,w,h,r),mb=boxMean(b,w,h,r),q=new Float32Array(N);for(let i=0;i<N;i++)q[i]=Math.max(0,Math.min(1,ma[i]*I[i]+mb[i]));return q}
 // Returns {w,h,a,fg}: opacity of every pixel and the person's own colour with the old background taken out
-async function cutPerson(img){const session=await matteModel(),k=Math.min(1,1400/Math.max(img.width,img.height)),w=Math.round(img.width*k),h=Math.round(img.height*k),full=scaled(img,w,h),d=full.getContext("2d").getImageData(0,0,w,h).data;
+async function cutPerson(img){const run=await matteModel(),k=Math.min(1,1100/Math.max(img.width,img.height)),w=Math.round(img.width*k),h=Math.round(img.height*k),full=scaled(img,w,h),d=full.getContext("2d").getImageData(0,0,w,h).data;
  const pad=Math.round(Math.max(w,h)*.35),W2=w+2*pad,H2=h+pad,room=document.createElement("canvas");room.width=W2;room.height=H2;const rx=room.getContext("2d");
  rx.drawImage(full,pad,pad);rx.drawImage(full,0,0,w,1,pad,0,w,pad);rx.drawImage(full,0,0,1,h,0,pad,pad,h);rx.drawImage(full,w-1,0,1,h,pad+w,pad,pad,h);rx.drawImage(full,0,0,1,1,0,0,pad,pad);rx.drawImage(full,w-1,0,1,1,pad+w,0,pad,pad);
  const s=384/Math.min(W2,H2),mw=Math.min(1024,Math.max(32,Math.round(W2*s/32)*32)),mh=Math.min(1024,Math.max(32,Math.round(H2*s/32)*32)),m=scaled(room,mw,mh).getContext("2d").getImageData(0,0,mw,mh).data,t=new Float32Array(3*mw*mh);
  for(let i=0;i<mw*mh;i++)for(let c=0;c<3;c++)t[c*mw*mh+i]=m[i*4+c]/127.5-1;
- const out=(await session.run({[session.inputNames[0]]:new ort.Tensor("float32",t,[1,3,mh,mw])}))[session.outputNames[0]].data;
+ const out=await run(t,mw,mh);
  // bring the mask to photo size
  const N=w*h,p=new Float32Array(N),I=new Float32Array(N);
  for(let y=0;y<h;y++){const fy=Math.max(0,Math.min(mh-1.001,(y+pad+.5)*mh/H2-.5)),j=fy|0,v=fy-j;for(let x=0;x<w;x++){const fx=Math.max(0,Math.min(mw-1.001,(x+pad+.5)*mw/W2-.5)),i=fx|0,u=fx-i,q=y*w+x;
    p[q]=(out[j*mw+i]*(1-u)+out[j*mw+i+1]*u)*(1-v)+(out[(j+1)*mw+i]*(1-u)+out[(j+1)*mw+i+1]*u)*v;I[q]=(d[q*4]*.3+d[q*4+1]*.6+d[q*4+2]*.1)/255}}
  const G=guided(I,p,w,h,Math.max(3,Math.round(Math.max(w,h)/130)),2e-4),a=new Float32Array(N);
  for(let i=0;i<N;i++){let v=p[i]<.02?0:p[i]>.98?1:G[i]*.75+p[i]*.25;v=Math.max(0,Math.min(1,(v-.08)/.84));a[i]=v*v*(3-2*v)*.6+v*.4}
+ keepPeople(a,w,h);
  // edge pixels are a mix of person and old wall: rebuild the person's colour from the solid pixels nearby
  const R=Math.max(4,Math.round(Math.max(w,h)/90)),wt=new Float32Array(N);for(let i=0;i<N;i++){const v=a[i]>.93?1:a[i]>.7?.05:0;wt[i]=v}
  const W=boxMean(wt,w,h,R),fg=new Uint8ClampedArray(d);
@@ -1137,9 +1175,9 @@ async function cutPerson(img){const session=await matteModel(),k=Math.min(1,1400
   for(let i=0;i<N;i++)if(a[i]>.01&&a[i]<.93&&W[i]>.004){const near=S[i]/W[i],mix=Math.min(1,(1-a[i])*1.25);fg[i*4+c]=d[i*4+c]*(1-mix)+near*mix}}
  return{w,h,a,fg,src:d}}
 // person over the chosen colour
-function composeCut(cut,colour,studio){const{w,h,a,fg}=cut,c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d"),im=x.createImageData(w,h),d=im.data,n=parseInt(colour.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;
+function composeCut(cut,colour,studio,edge=0){const{w,h,a,fg}=cut,c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d"),im=x.createImageData(w,h),d=im.data,n=parseInt(colour.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;
  for(let y=0,i=0;y<h;y++)for(let X=0;X<w;X++,i++){let l=1;if(studio){const dx=(X-w/2)/w,dy=(y-h*.38)/h,q=Math.min(1,Math.sqrt(dx*dx+dy*dy)*1.6);l=1.1-.24*q}
-  const v=a[i],j=i*4;d[j]=fg[j]*v+Math.min(255,r*l)*(1-v);d[j+1]=fg[j+1]*v+Math.min(255,g*l)*(1-v);d[j+2]=fg[j+2]*v+Math.min(255,b*l)*(1-v);d[j+3]=255}
+  const v=edge>0?Math.max(0,a[i]-edge)/(1-edge):edge<0&&a[i]>.02?Math.min(1,a[i]/(1+edge)):a[i],j=i*4;d[j]=fg[j]*v+Math.min(255,r*l)*(1-v);d[j+1]=fg[j+1]*v+Math.min(255,g*l)*(1-v);d[j+2]=fg[j+2]*v+Math.min(255,b*l)*(1-v);d[j+3]=255}
  x.putImageData(im,0,0);return c}
 // hand correction: paint a soft round spot into the mask (keep=true brings the person back)
 function brushCut(cut,X,Y,rad,keep){const{w,h,a,fg,src}=cut;for(let y=Math.max(0,Y-rad|0);y<Math.min(h,Y+rad);y++)for(let x=Math.max(0,X-rad|0);x<Math.min(w,X+rad);x++){const q=Math.hypot(x-X,y-Y)/rad;if(q>=1)continue;const s=q<.6?1:(1-q)/.4,i=y*w+x;
@@ -1232,11 +1270,14 @@ $("sadd").onclick=()=>{sheet.push(idSides());sheetUI();toast("Added to sheet")};
 // ===== Passport Photo Studio =====
 let pimg=null,pcx=.5,pcy=.5,anchor=1,queue_=[],pageNo=0;
 const size=()=>$("psize").value.split("x").map(Number);
+function frameFace(img){try{const[a,b]=size(),c=canvasOf(img,2600),q=smartQuad(c,"face",a/b);if(!q||area4(q)>.8)return img;const out=flatten(c,q);toast("Face found, photo framed automatically. Press Crop to change");return out}catch(e){console.error(e);return img}}
 function photo(){const [mw,mh]=size(),c=$("ppc"),W=Math.round(mw/25.4*600),H=Math.round(mh/25.4*600);c.width=W;c.height=H;const x=c.getContext("2d",{willReadFrequently:true});x.fillStyle="#eef0f6";x.fillRect(0,0,W,H);
  if(!pimg){x.fillStyle="#59617d";x.textAlign="center";x.font="bold "+W/14+"px sans-serif";x.fillText("Add a photo",W/2,H/2);sheetDraw();return}
  const src=shown(),k=Math.max(W/src.width,H/src.height)*$("pz").value,w=src.width*k,h=src.height*k;x.drawImage(src,(W-w)*pcx,(H-h)*pcy,w,h);
  if($("pbg").value&&src===pimg&&bgFailed)swapBg(c,$("pbg").value,60);
  if(+$("pbri").value)tune(c,{b:+$("pbri").value,c:0,sh:0,sm:0,st:0},null,null);
+ const cap=[$("pname").value.trim(),$("pdate").value.trim()].filter(Boolean);
+ if(cap.length){const lh=H*.062,bh=lh*cap.length+H*.022;x.fillStyle="#fff";x.fillRect(0,H-bh,W,bh);x.fillStyle="#000";x.textAlign="center";x.textBaseline="middle";cap.forEach((t,i)=>{x.font="bold "+lh*.74+"px Arial,sans-serif";x.fillText(t.toUpperCase(),W/2,H-bh+H*.011+lh*(i+.5),W*.94)});x.textBaseline="alphabetic"}
  if($("pline").checked){x.strokeStyle="#000";x.lineWidth=W/200;x.strokeRect(W/400,W/400,W-W/200,H-W/200)}
  sheetDraw()}
 // Plain background: flood from the top and upper sides, replace similar colour
@@ -1270,17 +1311,22 @@ $("pdl").onclick=()=>{if(!lib())return;const L=layout(),o=L.W>L.H?"l":"p",p=new 
  L.pages.forEach((pg,i)=>{if(i)p.addPage([L.W,L.H],o);pg.forEach(q=>p.addImage(u(q.it),"JPEG",q.x,q.y,L.pw,L.ph,"ph"+q.it))});p.save("passport-photos.pdf")};
 $("pprint").onclick=()=>{const L=layout(),u=urls();printStudio(L.pages.map(pg=>({W:L.W,H:L.H,items:pg.map(q=>({u:u(q.it),x:q.x,y:q.y,w:L.pw,h:L.ph}))})),"passport-photos")};
 [4,6,8,12,16,30,"Full page"].forEach(n=>{const b=document.createElement("button");b.type="button";b.textContent=n;b.onclick=()=>{if(n==="Full page"){const [pw,ph]=size();let [W,H]=$("paper").value.split("x").map(Number);if($("porient").value==="l")[W,H]=[H,W];const g=num("pgap",3);$("pn").value=Math.max(1,Math.floor((W-10+g)/(pw+g))*Math.floor((H-10+g)/(ph+g)))}else $("pn").value=n;sheetDraw()};$("chips").appendChild(b)});
-$("pf").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const img=await createImageBitmap(f);pcx=.5;pcy=.35;$("pz").value=1;newPhoto(img)}catch{toast("This photo could not be opened. Choose a JPG or PNG")}};
-["pz","pbri","pline"].forEach(i=>$(i).oninput=photo);
+$("pf").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{let img=await createImageBitmap(f);if(f.name!=="cropped.png")img=frameFace(img);pcx=.5;pcy=.35;$("pz").value=1;newPhoto(img)}catch{toast("This photo could not be opened. Choose a JPG or PNG")}};
+["pz","pbri","pline","pedge","pname","pdate"].forEach(i=>$(i).oninput=photo);
+{const b=$("pcmp"),see=v=>{showOrig=v;photo()};b.onpointerdown=()=>see(true);["pointerup","pointerleave","pointercancel"].forEach(n=>b.addEventListener(n,()=>showOrig&&see(false)));b.onkeydown=e=>{if(e.key===" ")see(true)};b.onkeyup=()=>see(false)}
+// get the background tool ready while the operator is still picking the file
+addEventListener("load",()=>setTimeout(()=>{if(!(navigator.connection&&navigator.connection.saveData))matteModel().catch(()=>{})},1200));
 {const c=$("ppc");let on=false;c.addEventListener("pointerdown",e=>{if(tool2!=="move"&&cut&&$("pbg").value){on=true;brushAt(e)}});c.addEventListener("pointermove",e=>{if(on)brushAt(e)});addEventListener("pointerup",()=>on=false)}
 $("psize").onchange=()=>{queue_=[];queueUI();photo()};
 ["pn","paper","porient","pgap","pox","poy"].forEach(i=>$(i).oninput=sheetDraw);
-let cut=null,cutJob=0,shownKey="",shownImg=null,bgFailed=false,tool2="move",plain=null;
-function shown(){const col=$("pbg").value;if(!col||!cut)return pimg;const key=col+$("pstudio").checked+cut.v;if(key!==shownKey){shownImg=composeCut(cut,col,$("pstudio").checked);shownKey=key}return shownImg}
-function newPhoto(img){matteModel().catch(()=>{});pimg=img;plain=img;cut=null;cutJob++;shownKey="";$("fix").classList.add("hide");photo();if($("pbg").value)removeBg()}
-async function removeBg(){if(!pimg||cut)return photo();const my=++cutJob,msg=$("bgmsg");msg.innerHTML='<span class="spin"></span> Removing the background...';
- try{await new Promise(r=>setTimeout(r,60));const c=await cutPerson(pimg);if(my!==cutJob)return;cut=c;cut.v=1;bgFailed=false;msg.textContent="Background removed. Use the brush below if any spot is left.";$("fix").classList.remove("hide")}
- catch(e){console.error(e);if(my!==cutJob)return;bgFailed=true;msg.textContent="The smart remover did not start. Keep the file asp-bg.js in the same folder as index.html. A simple remover is used for now, which needs a plain wall."}photo()}
+let cut=null,cutJob=0,shownKey="",shownImg=null,bgFailed=false,tool2="move",plain=null,showOrig=false;
+function shown(){const col=$("pbg").value;if(!col||!cut||showOrig)return pimg;const edge=$("pedge").value/100,key=col+$("pstudio").checked+cut.v+" "+edge;if(key!==shownKey){shownImg=composeCut(cut,col,$("pstudio").checked,edge);shownKey=key}return shownImg}
+const cutUI=on=>["fix","edgebox","pcmp"].forEach(i=>$(i).classList.toggle("hide",!on));
+bgWatch=()=>{const b=$("bgbar"),busy=!bgLoad.ready&&bgLoad.pct>0;b.classList.toggle("hide",!busy);b.value=bgLoad.pct;if(busy)$("bgmsg").textContent="Getting the background tool ready... "+bgLoad.pct+"% (needed once)"};
+function newPhoto(img){matteModel().catch(()=>{});pimg=img;plain=img;cut=null;cutJob++;shownKey="";$("pedge").value=0;cutUI(false);photo();if($("pbg").value)removeBg()}
+async function removeBg(){if(!pimg||cut)return photo();const my=++cutJob,msg=$("bgmsg"),img=pimg,busy=()=>{msg.innerHTML='<span class="spin"></span> Removing the background...'};
+ try{if(bgLoad.ready)busy();else bgWatch();await matteModel();if(my!==cutJob)return;busy();await new Promise(r=>setTimeout(r,40));const t=performance.now(),c=await cutPerson(img);if(my!==cutJob)return;cut=c;cut.v=1;bgFailed=false;msg.textContent="Background removed in "+((performance.now()-t)/1000).toFixed(1)+" seconds. Use the brush below if any spot is left.";cutUI(true)}
+ catch(e){console.error(e);if(my!==cutJob)return;bgFailed=true;$("bgbar").classList.add("hide");msg.textContent="The smart remover did not start ("+e.message+"). Check the internet or that asp-bg.js is beside index.html, then pick the colour again. A simple remover is used for now."}photo()}
 function setBg(col){$("pbg").value=col;document.querySelectorAll("#sw button").forEach(b=>b.classList.toggle("on",b.dataset.c===col));if(col&&pimg&&!cut)removeBg();else photo()}
 [["","Original"],["#ffffff","White"],["#f3efe6","Off white"],["#d9dee6","Light grey"],["#8c96a3","Grey"],["#cfe8ff","Pale blue"],["#9fd0ff","Light blue"],["#3d8bfd","Sky blue"],["#1f5fbf","Blue"],["#0b2a6f","Navy"],["#c62828","Red"],["#7a0f1f","Maroon"],["#f8bbd0","Pink"],["#c8e6c9","Light green"],["#1b7f4b","Green"],["#ffe082","Yellow"],["#5e35b1","Purple"],["#111111","Black"]].forEach(([c,n])=>{const b=document.createElement("button");b.type="button";b.dataset.c=c;b.title=n;b.setAttribute("aria-label",n);if(c)b.style.background=c;else{b.textContent="Original";b.className="orig on"}b.onclick=()=>setBg(c);$("sw").appendChild(b)});
 $("pcol").oninput=e=>setBg(e.target.value);$("pstudio").onchange=photo;
@@ -1342,7 +1388,7 @@ document.querySelectorAll('input[type=file]:not(#file)').forEach(inp=>{const mul
  if(!multi){const kind=/^(pf|rphoto|sphoto)$/.test(inp.id)?"face":/^(ssign|slogo)$/.test(inp.id)?"sign":"doc",ratio=()=>{if(inp.id!=="pf")return 35/45;const[a,b]=$("psize").value.split("x").map(Number);return a/b};
   const apply=async out=>{const blob=await new Promise(r=>out.toBlob(r,"image/png")),dt=new DataTransfer();dt.items.add(new File([blob],"cropped.png",{type:"image/png"}));inp._cropped=true;inp.files=dt.files;inp.dispatchEvent(new Event("change"))};
   // passport photos and signatures are framed on upload; Crop always starts again from the original
-  if(kind==="face"||inp.id==="ssign")inp.addEventListener("change",()=>{if(inp._cropped||!inp.files.length)return;const file=inp.files[0];setTimeout(async()=>{try{const c=canvasOf(await createImageBitmap(file),2600),q=smartQuad(c,kind,ratio());if(!q||inp.files[0]!==file||area4(q)>.8)return;await apply(flatten(c,q));toast(kind==="face"?"Face found, photo framed automatically. Press Crop to change":"Signature trimmed. Press Crop to change")}catch(e){console.error(e)}},60)});
+  if((kind==="face"&&inp.id!=="pf")||inp.id==="ssign")inp.addEventListener("change",()=>{if(inp._cropped||!inp.files.length)return;const file=inp.files[0];setTimeout(async()=>{try{const c=canvasOf(await createImageBitmap(file),2600),q=smartQuad(c,kind,ratio());if(!q||inp.files[0]!==file||area4(q)>.8)return;await apply(flatten(c,q));toast(kind==="face"?"Face found, photo framed automatically. Press Crop to change":"Signature trimmed. Press Crop to change")}catch(e){console.error(e)}},60)});
   const cb=document.createElement("button");cb.type="button";cb.className="pri hide";cb.innerHTML="&#9986; Crop";box.appendChild(cb);
   inp.addEventListener("change",()=>{if(!inp._cropped)inp._orig=inp.files[0];inp._cropped=false;cb.classList.toggle("hide",!inp.files.length)});inp.addEventListener("cleared",()=>cb.classList.add("hide"));
   cb.onclick=async e=>{e.preventDefault();e.stopPropagation();try{const out=await cropImage(await createImageBitmap(inp._orig),"Crop photo",kind,ratio());if(!out)return;await apply(out);toast("Cropped")}catch{toast("This photo could not be cropped")}}}
@@ -1364,6 +1410,27 @@ SV.forEach(([v,n,d,ic,col],i)=>{const b=document.createElement("button");b.class
 const tick=()=>{const d=new Date(),h=d.getHours();$("hello").textContent=h<12?"Good morning":h<17?"Good afternoon":"Good evening";$("clock").textContent=d.toLocaleString("en-IN",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})};tick();setInterval(tick,20000);
 render();cashUI();photo();
 
+
+// ===== Works offline and installs like an app (only when opened as a website) =====
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(e=>console.warn(e));
+let installAsk=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();installAsk=e;if($("install"))return;const b=document.createElement("button");b.id="install";b.type="button";b.className="pri wide";b.textContent="\u2B07 Install this website as an app";b.onclick=async()=>{await installAsk.prompt();b.remove()};$("services").before(b)});
+
+// ===== Image to PDF: change page order and turn pages =====
+{const base=tUI;tUI=function(){base();[...$("tlist").children].forEach((d,i)=>{const row=document.createElement("div");row.className="row center";row.style.margin="0";
+ const btn=(t,label,fn,off)=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.setAttribute("aria-label",label+" page "+(i+1));b.title=label;b.disabled=!!off;b.onclick=fn;row.appendChild(b)};
+ const move=to=>{const[p]=tpics.splice(i,1);tpics.splice(to,0,p);tUI()};
+ btn("\u2190","Move earlier",()=>move(i-1),!i);btn("\u21BB","Turn",async()=>{const img=new Image();img.src=tpics[i].url;await img.decode();const c=document.createElement("canvas");c.width=img.height;c.height=img.width;const x=c.getContext("2d");x.translate(c.width,0);x.rotate(Math.PI/2);x.drawImage(img,0,0);tpics[i]={url:c.toDataURL("image/jpeg",.92),w:c.width,h:c.height};tUI()});btn("\u2192","Move later",()=>move(i+1),i===tpics.length-1);d.appendChild(row)})}}
+
+// ===== Cash book: cash / UPI split and this month =====
+{const note=document.createElement("p");note.className="mut";note.id="csum";$("ctotal").after(note);const base=cashUI;
+ cashUI=function(){base();const all=cashAll(),today=all.filter(r=>r.d===day()),by={};today.forEach(r=>by[r.m]=(by[r.m]||0)+r.a);const month=all.filter(r=>String(r.d).slice(0,7)===day().slice(0,7)).reduce((a,r)=>a+r.a,0);
+  note.textContent=[...Object.entries(by).map(([m,a])=>m+": \u20B9"+a),"This month: \u20B9"+month].join("  |  ")};cashUI()}
+
+// ===== Resume: the draft stays on this computer until cleared =====
+{const fields=[...document.querySelectorAll("[data-r]")];let saved={};try{saved=get("aspResume")||{}}catch{}
+ fields.forEach(f=>{if(saved[f.dataset.r])f.value=saved[f.dataset.r];f.addEventListener("input",()=>put("aspResume",Object.fromEntries(fields.map(o=>[o.dataset.r,o.value]))))});
+ const b=document.createElement("button");b.type="button";b.textContent="New customer (clear form)";b.onclick=()=>{if(!confirm("Clear the whole resume form?"))return;fields.forEach(f=>f.value="");put("aspResume",{});rimg="";$("rphoto").value="";$("rphoto").dispatchEvent(new Event("cleared"));resume()};$("rp").after(b);resume()}
 </script>
 </body>
 </html>
