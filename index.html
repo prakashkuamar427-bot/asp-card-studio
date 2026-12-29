@@ -473,7 +473,7 @@ nav #navAny svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-widt
           <p class="mut" id="bgmsg" role="status">Pick a colour. The old background is removed automatically.</p><progress id="bgbar" class="hide" max="100" value="0" style="width:100%"></progress>
           <label class="fld hide" id="edgebox">Edge trim (move right if the old colour shows at the edge)<input type="range" id="pedge" min="-30" max="30" value="0"></label>
           <button type="button" class="hide" id="pcmp">&#128065; Hold to see original</button>
-          <div class="row hide" id="fix" style="margin:0"><button type="button" data-tool="move" class="on">&#9995; Move photo</button><button type="button" data-tool="erase">&#9003; Erase more</button><button type="button" data-tool="keep">&#128396; Bring back</button><label>Brush <input type="range" id="brush" min="5" max="60" value="22"></label></div></div>
+          <div class="row hide" id="fix" style="margin:0"><button type="button" data-tool="move" class="on">&#9995; Move photo</button><button type="button" data-tool="erase">&#9003; Erase more</button><button type="button" data-tool="keep">&#128396; Bring back</button><button type="button" data-tool="magic">&#10024; Tap to erase</button><button type="button" id="punto" disabled>&#8630; Undo</button><label>Brush <input type="range" id="brush" min="5" max="60" value="22"></label></div></div>
 
         <div class="row center" style="margin:0"><button id="pimp" disabled>&#10024; Improve Quality</button><select id="plvl" aria-label="Improve strength"><option value="normal">Normal</option><option value="strong" selected>Strong</option><option value="max">Maximum</option></select><button id="prot" disabled>&#8635; Rotate</button><label><input type="checkbox" id="pline" checked> Thin border</label></div>
       </div>
@@ -1233,25 +1233,46 @@ function guided(I,p,w,h,r,eps){const N=w*h,II=new Float32Array(N),Ip=new Float32
  for(let i=0;i<N;i++){a[i]=(mIp[i]-mI[i]*mp[i])/(mII[i]-mI[i]*mI[i]+eps);b[i]=mp[i]-a[i]*mI[i]}
  const ma=boxMean(a,w,h,r),mb=boxMean(b,w,h,r),q=new Float32Array(N);for(let i=0;i<N;i++)q[i]=Math.max(0,Math.min(1,ma[i]*I[i]+mb[i]));return q}
 // Returns {w,h,a,fg}: opacity of every pixel and the person's own colour with the old background taken out
-async function cutPerson(img){const run=await matteModel(),k=Math.min(1,1100/Math.max(img.width,img.height)),w=Math.round(img.width*k),h=Math.round(img.height*k),full=scaled(img,w,h),d=full.getContext("2d").getImageData(0,0,w,h).data;
- const pad=Math.round(Math.max(w,h)*.35),W2=w+2*pad,H2=h+pad,room=document.createElement("canvas");room.width=W2;room.height=H2;const rx=room.getContext("2d");
- rx.drawImage(full,pad,pad);rx.drawImage(full,0,0,w,1,pad,0,w,pad);rx.drawImage(full,0,0,1,h,0,pad,pad,h);rx.drawImage(full,w-1,0,1,h,pad+w,pad,pad,h);rx.drawImage(full,0,0,1,1,0,0,pad,pad);rx.drawImage(full,w-1,0,1,1,pad+w,0,pad,pad);
- const s=384/Math.min(W2,H2),mw=Math.min(1024,Math.max(32,Math.round(W2*s/32)*32)),mh=Math.min(1024,Math.max(32,Math.round(H2*s/32)*32)),m=scaled(room,mw,mh).getContext("2d").getImageData(0,0,mw,mh).data,t=new Float32Array(3*mw*mh);
- for(let i=0;i<mw*mh;i++)for(let c=0;c<3;c++)t[c*mw*mh+i]=m[i*4+c]/127.5-1;
- const out=await run(t,mw,mh);
- // bring the mask to photo size
- const N=w*h,p=new Float32Array(N),I=new Float32Array(N);
- for(let y=0;y<h;y++){const fy=Math.max(0,Math.min(mh-1.001,(y+pad+.5)*mh/H2-.5)),j=fy|0,v=fy-j;for(let x=0;x<w;x++){const fx=Math.max(0,Math.min(mw-1.001,(x+pad+.5)*mw/W2-.5)),i=fx|0,u=fx-i,q=y*w+x;
-   p[q]=(out[j*mw+i]*(1-u)+out[j*mw+i+1]*u)*(1-v)+(out[(j+1)*mw+i]*(1-u)+out[(j+1)*mw+i+1]*u)*v;I[q]=(d[q*4]*.3+d[q*4+1]*.6+d[q*4+2]*.1)/255}}
+// onFirst gets a quick result at once; the function then returns a better one for a difficult photo
+async function cutPerson(img,onFirst,live){const run=await matteModel(),k=Math.min(1,1100/Math.max(img.width,img.height)),w=Math.round(img.width*k),h=Math.round(img.height*k),full=scaled(img,w,h),d=full.getContext("2d").getImageData(0,0,w,h).data;
+ const N=w*h;
+ // one "look" by the model, with a chosen amount of empty room around the picture
+ const look=async(short,frac)=>{const pad=Math.round(Math.max(w,h)*frac),W2=w+2*pad,H2=h+pad,room=document.createElement("canvas");room.width=W2;room.height=H2;const rx=room.getContext("2d");
+  rx.drawImage(full,pad,pad);if(pad){rx.drawImage(full,0,0,w,1,pad,0,w,pad);rx.drawImage(full,0,0,1,h,0,pad,pad,h);rx.drawImage(full,w-1,0,1,h,pad+w,pad,pad,h);rx.drawImage(full,0,0,1,1,0,0,pad,pad);rx.drawImage(full,w-1,0,1,1,pad+w,0,pad,pad)}
+  const s=short/Math.min(W2,H2),mw=Math.min(1024,Math.max(32,Math.round(W2*s/32)*32)),mh=Math.min(1024,Math.max(32,Math.round(H2*s/32)*32)),m=scaled(room,mw,mh).getContext("2d").getImageData(0,0,mw,mh).data,t=new Float32Array(3*mw*mh);
+  for(let i=0;i<mw*mh;i++)for(let c=0;c<3;c++)t[c*mw*mh+i]=m[i*4+c]/127.5-1;
+  const out=await run(t,mw,mh),p=new Float32Array(N);
+  // bring the mask to photo size
+  for(let y=0;y<h;y++){const fy=Math.max(0,Math.min(mh-1.001,(y+pad+.5)*mh/H2-.5)),j=fy|0,v=fy-j;for(let x=0;x<w;x++){const fx=Math.max(0,Math.min(mw-1.001,(x+pad+.5)*mw/W2-.5)),i=fx|0,u=fx-i;
+    p[y*w+x]=(out[j*mw+i]*(1-u)+out[j*mw+i+1]*u)*(1-v)+(out[(j+1)*mw+i]*(1-u)+out[(j+1)*mw+i+1]*u)*v}}
+  return p};
+ const I=new Float32Array(N);for(let i=0;i<N;i++)I[i]=(d[i*4]*.3+d[i*4+1]*.6+d[i*4+2]*.1)/255;
+ const finish=(p,hard)=>{
  const G=guided(I,p,w,h,Math.max(3,Math.round(Math.max(w,h)/130)),2e-4),a=new Float32Array(N);
  for(let i=0;i<N;i++){let v=p[i]<.02?0:p[i]>.98?1:G[i]*.75+p[i]*.25;v=Math.max(0,Math.min(1,(v-.08)/.84));a[i]=v*v*(3-2*v)*.6+v*.4}
- keepPeople(a,w,h);
+ keepPeople(a,w,h);fillHoles(a,w,h);
  // edge pixels are a mix of person and old wall: rebuild the person's colour from the solid pixels nearby
  const R=Math.max(4,Math.round(Math.max(w,h)/90)),wt=new Float32Array(N);for(let i=0;i<N;i++){const v=a[i]>.93?1:a[i]>.7?.05:0;wt[i]=v}
  const W=boxMean(wt,w,h,R),fg=new Uint8ClampedArray(d);
  for(let c=0;c<3;c++){const num=new Float32Array(N);for(let i=0;i<N;i++)num[i]=d[i*4+c]*wt[i];const S=boxMean(num,w,h,R);
   for(let i=0;i<N;i++)if(a[i]>.01&&a[i]<.93&&W[i]>.004){const near=S[i]/W[i],mix=Math.min(1,(1-a[i])*1.25);fg[i*4+c]=d[i*4+c]*(1-mix)+near*mix}}
- return{w,h,a,fg,src:d}}
+ return{w,h,a,fg,src:d,hard}};
+ // easy photos need one result; when two looks disagree the photo is hard, so a third, finer look is added and all three are averaged
+ const p=await look(384,.35),first=onFirst?finish(p,false):null;if(first){onFirst(first);await new Promise(r=>setTimeout(r,30))}
+ if(live&&!live())return first;
+ const q2=await look(384,0);let differ=0,any=0;for(let i=0;i<N;i++){const x=p[i]>.5,y=q2[i]>.5;if(x||y){any++;if(x!==y)differ++}}
+ if(differ<=any*.02||(live&&!live()))return first||finish(p,false);
+ const q3=await look(512,.35),mix=new Float32Array(N);for(let i=0;i<N;i++)mix[i]=(p[i]+q2[i]+q3[i])/3;return finish(mix,true)}
+// small gaps completely surrounded by the person (a button, a dark fold) belong to the person
+function fillHoles(a,w,h){const N=w*h,seen=new Uint8Array(N),st=new Int32Array(N);
+ const flood=(from,list)=>{let top=0;seen[from]=1;st[top++]=from;while(top){const q=st[--top],x=q%w;if(list)list.push(q);for(const j of[x>0?q-1:-1,x<w-1?q+1:-1,q-w,q+w])if(j>=0&&j<N&&!seen[j]&&a[j]<.6){seen[j]=1;st[top++]=j}}};
+ for(let i=0;i<N;i++)if((i<w||i>=N-w||i%w===0||i%w===w-1)&&!seen[i]&&a[i]<.6)flood(i);
+ for(let i=0;i<N;i++)if(!seen[i]&&a[i]<.6){const list=[];flood(i,list);if(list.length<N*.012)for(const q of list)a[q]=1}}
+// tap on a left-over patch: it is removed as far as the same colour continues
+function magicCut(cut,X,Y,tol){const{w,h,a,src}=cut,N=w*h;X=Math.round(X);Y=Math.round(Y);if(X<0||Y<0||X>=w||Y>=h)return 0;const s=Y*w+X;if(a[s]<.02)return 0;
+ const seen=new Uint8Array(N),st=new Int32Array(N),dist=(i,j)=>Math.abs(src[i*4]-src[j*4])+Math.abs(src[i*4+1]-src[j*4+1])+Math.abs(src[i*4+2]-src[j*4+2]);let top=0,count=0;seen[s]=1;st[top++]=s;
+ while(top){const q=st[--top],x=q%w;a[q]=0;count++;for(const j of[x>0?q-1:-1,x<w-1?q+1:-1,q-w,q+w])if(j>=0&&j<N&&!seen[j]&&a[j]>=.02&&dist(j,s)<tol*3&&dist(j,q)<tol*1.5){seen[j]=1;st[top++]=j}}
+ return count}
 // person over the chosen colour
 function composeCut(cut,colour,studio,edge=0){const{w,h,a,fg}=cut,c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d"),im=x.createImageData(w,h),d=im.data,n=parseInt(colour.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;
  for(let y=0,i=0;y<h;y++)for(let X=0;X<w;X++,i++){let l=1;if(studio){const dx=(X-w/2)/w,dy=(y-h*.38)/h,q=Math.min(1,Math.sqrt(dx*dx+dy*dy)*1.6);l=1.1-.24*q}
@@ -1394,23 +1415,31 @@ $("pf").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{let img=aw
 {const b=$("pcmp"),see=v=>{showOrig=v;photo()};b.onpointerdown=()=>see(true);["pointerup","pointerleave","pointercancel"].forEach(n=>b.addEventListener(n,()=>showOrig&&see(false)));b.onkeydown=e=>{if(e.key===" ")see(true)};b.onkeyup=()=>see(false)}
 // get the background tool ready while the operator is still picking the file
 addEventListener("load",()=>setTimeout(()=>{if(!(navigator.connection&&navigator.connection.saveData))matteModel().catch(()=>{})},1200));
-{const c=$("ppc");let on=false;c.addEventListener("pointerdown",e=>{if(tool2!=="move"&&cut&&$("pbg").value){on=true;brushAt(e)}});c.addEventListener("pointermove",e=>{if(on)brushAt(e)});addEventListener("pointerup",()=>on=false)}
+{const c=$("ppc");let on=false;c.addEventListener("pointerdown",e=>{if(tool2!=="move"&&cut&&$("pbg").value){remember();on=tool2!=="magic";brushAt(e)}});c.addEventListener("pointermove",e=>{if(on)brushAt(e)});addEventListener("pointerup",()=>on=false)}
 $("psize").onchange=()=>{queue_=[];queueUI();photo()};
 ["pn","paper","porient","pgap","pox","poy"].forEach(i=>$(i).oninput=sheetDraw);
-let cut=null,cutJob=0,shownKey="",shownImg=null,bgFailed=false,tool2="move",plain=null,showOrig=false;
+let cut=null,cutJob=0,shownKey="",shownImg=null,bgFailed=false,tool2="move",plain=null,showOrig=false,past=[];
+const remember=()=>{past.push({a:cut.a.slice(),fg:cut.fg.slice()});if(past.length>6)past.shift();$("punto").disabled=false};
+function undo(){const s=past.pop();if(!s||!cut)return;cut.a.set(s.a);cut.fg.set(s.fg);cut.v++;$("punto").disabled=!past.length;photo()}
 function shown(){const col=$("pbg").value;if(!col||!cut||showOrig)return pimg;const edge=$("pedge").value/100,key=col+$("pstudio").checked+cut.v+" "+edge;if(key!==shownKey){shownImg=composeCut(cut,col,$("pstudio").checked,edge);shownKey=key}return shownImg}
 const cutUI=on=>["fix","edgebox","pcmp"].forEach(i=>$(i).classList.toggle("hide",!on));
 bgWatch=()=>{const b=$("bgbar"),busy=!bgLoad.ready&&bgLoad.pct>0;b.classList.toggle("hide",!busy);b.value=bgLoad.pct;if(busy)$("bgmsg").textContent="Getting the background tool ready... "+bgLoad.pct+"% (needed once)"};
-function newPhoto(img){matteModel().catch(()=>{});pimg=img;plain=img;cut=null;cutJob++;shownKey="";$("pedge").value=0;cutUI(false);photo();if($("pbg").value)removeBg()}
+function newPhoto(img){matteModel().catch(()=>{});pimg=img;plain=img;cut=null;cutJob++;shownKey="";$("pedge").value=0;past=[];$("punto").disabled=true;cutUI(false);photo();if($("pbg").value)removeBg()}
 async function removeBg(){if(!pimg||cut)return photo();const my=++cutJob,msg=$("bgmsg"),img=pimg,busy=()=>{msg.innerHTML='<span class="spin"></span> Removing the background...'};
- try{if(bgLoad.ready)busy();else bgWatch();await matteModel();if(my!==cutJob)return;busy();await new Promise(r=>setTimeout(r,40));const t=performance.now(),c=await cutPerson(img);if(my!==cutJob)return;cut=c;cut.v=1;bgFailed=false;msg.textContent="Background removed in "+((performance.now()-t)/1000).toFixed(1)+" seconds. Use the brush below if any spot is left.";cutUI(true)}
+ try{if(bgLoad.ready)busy();else bgWatch();await matteModel();if(my!==cutJob)return;busy();await new Promise(r=>setTimeout(r,40));const t=performance.now(),secs=()=>((performance.now()-t)/1000).toFixed(1);let quick=null;
+  const c=await cutPerson(img,f=>{if(my!==cutJob)return;quick=cut=f;cut.v=1;bgFailed=false;cutUI(true);msg.textContent="Background removed in "+secs()+" seconds. Checking the edges...";photo()},()=>my===cutJob);
+  if(my!==cutJob)return;
+  // a better result replaces the quick one, unless the operator has already started correcting it by hand
+  if(c&&c!==quick&&!past.length&&(!quick||cut===quick&&!quick.orig)){c.v=quick?quick.v+1:1;cut=c;bgFailed=false;cutUI(true);msg.textContent="Difficult photo: edges improved ("+secs()+" seconds). Please check; use Tap to erase or Bring back if needed."}
+  else msg.textContent="Background removed. Use the tools below if any spot is left."}
  catch(e){console.error(e);if(my!==cutJob)return;bgFailed=true;$("bgbar").classList.add("hide");msg.textContent="The smart remover did not start ("+e.message+"). Check the internet or that asp-bg.js is beside index.html, then pick the colour again. A simple remover is used for now."}photo()}
 function setBg(col){$("pbg").value=col;document.querySelectorAll("#sw button").forEach(b=>b.classList.toggle("on",b.dataset.c===col));if(col&&pimg&&!cut)removeBg();else photo()}
 [["","Original"],["#ffffff","White"],["#f3efe6","Off white"],["#d9dee6","Light grey"],["#8c96a3","Grey"],["#cfe8ff","Pale blue"],["#9fd0ff","Light blue"],["#3d8bfd","Sky blue"],["#1f5fbf","Blue"],["#0b2a6f","Navy"],["#c62828","Red"],["#7a0f1f","Maroon"],["#f8bbd0","Pink"],["#c8e6c9","Light green"],["#1b7f4b","Green"],["#ffe082","Yellow"],["#5e35b1","Purple"],["#111111","Black"]].forEach(([c,n])=>{const b=document.createElement("button");b.type="button";b.dataset.c=c;b.title=n;b.setAttribute("aria-label",n);if(c)b.style.background=c;else{b.textContent="Original";b.className="orig on"}b.onclick=()=>setBg(c);$("sw").appendChild(b)});
 $("pcol").oninput=e=>setBg(e.target.value);$("pstudio").onchange=photo;
 document.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>{tool2=b.dataset.tool;document.querySelectorAll("[data-tool]").forEach(o=>o.classList.toggle("on",o===b));$("ppc").classList.toggle("brushing",tool2!=="move")});
 function brushAt(e){const c=$("ppc"),r=c.getBoundingClientRect(),src=shown(),k=Math.max(c.width/src.width,c.height/src.height)*$("pz").value,px=(e.clientX-r.left)*c.width/r.width,py=(e.clientY-r.top)*c.height/r.height;
- const X=(px-(c.width-src.width*k)*pcx)/k,Y=(py-(c.height-src.height*k)*pcy)/k;brushCut(cut,Math.round(X),Math.round(Y),$("brush").value*c.width/r.width/k,tool2==="keep");cut.v++;photo()}
+ const X=(px-(c.width-src.width*k)*pcx)/k,Y=(py-(c.height-src.height*k)*pcy)/k;if(tool2==="magic"){if(!magicCut(cut,X,Y,8+ +$("brush").value))toast("Tap on the left-over patch")}else brushCut(cut,Math.round(X),Math.round(Y),$("brush").value*c.width/r.width/k,tool2==="keep");cut.v++;photo()}
+$("punto").onclick=undo;
 $("pimp").onclick=()=>{if(!pimg)return;const lv=$("plvl").value,base=plain;pimg=better(base,lv,"photo");
  if(cut){const orig=cut.orig||(cut.orig={fg:cut.fg,src:cut.src}),go2=data=>{const c=document.createElement("canvas");c.width=cut.w;c.height=cut.h;const x=c.getContext("2d");x.putImageData(new ImageData(new Uint8ClampedArray(data),cut.w,cut.h),0,0);return enhance(c,lv,"photo").getContext("2d").getImageData(0,0,cut.w,cut.h).data};cut.fg=go2(orig.fg);cut.src=go2(orig.src);cut.v++}
  photo();toast("Photo quality improved")};
