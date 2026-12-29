@@ -265,6 +265,84 @@ body.pc #printArea{display:flex;flex-direction:column;align-items:stretch;gap:0;
 </style>
 <style>.pc-card summary+div details>summary{cursor:pointer;font-size:.8rem;color:#59617d}.adv{display:grid;gap:8px;padding-top:8px}.bgbox label:has(input[type=checkbox]),.row label:has(input[type=checkbox]){display:flex;flex-direction:row;align-items:center;gap:6px}
 </style>
+<style>
+#tabs,#msheet,#photo .steps,.ptools,.pshade,.ps .done{display:none}
+nav #navAny svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+@media screen and (max-width:760px){
+ html{-webkit-tap-highlight-color:transparent}
+ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ header{position:static!important;padding:8px 12px;gap:8px}
+ html{scroll-padding-top:calc(34vh + 20px);scroll-padding-bottom:90px}
+ header .search input{padding:8px 14px;border-radius:999px}
+ .shell>nav,#wa{display:none!important}
+ main{padding:12px}
+ h1{font-size:1.35rem}h2{font-size:1.05rem}
+ button,select,input:not([type=checkbox]):not([type=range]){min-height:46px}
+ header button{min-height:40px}
+ input,select,textarea{font-size:16px}
+ input[type=range]{height:34px}
+ button:active{transform:scale(.95)}
+ .view:not(.hide){animation:rise .28s ease-out}
+ .hero{padding:16px;border-radius:18px}.hero p{font-size:.85rem}
+ .stats{grid-template-columns:repeat(4,1fr)!important;gap:6px!important}.stats .stat{padding:8px 4px;text-align:center;font-size:.68rem;line-height:1.3}.stats .stat b{font-size:1.05rem}
+ #services{grid-template-columns:repeat(3,1fr)!important;gap:8px}
+ #services .sv{flex-direction:column;justify-content:flex-start;text-align:center;padding:12px 4px;gap:8px;min-width:0;border-radius:18px}
+ #services .sv span{font-size:.74rem;line-height:1.25}#services .sv small{display:none}
+ #services .sv i{width:48px;height:48px;border-radius:16px;margin:0;flex:none}
+ .row>button{flex:1 1 40%}
+ #tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card,#fff);border-top:1px solid var(--line,#dfe2f0);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px #1a1f4a1f}
+ #tabs button{background:none;border:0;box-shadow:none;padding:0;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;font-size:.68rem;color:#6b7290}
+ #tabs i{display:grid;place-items:center;width:46px;height:30px;border-radius:999px;transition:background .25s,transform .25s}
+ #tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ #tabs .on{color:#4338ca}#tabs .on i{background:#e4e3ff}
+ #tabs [data-t=photo] i{width:52px;height:52px;margin-top:-24px;background:linear-gradient(135deg,#3446c8,#6d3ed0);color:#fff;box-shadow:0 6px 16px #4338ca66}
+ #msheet:not(.hide){display:flex;position:fixed;inset:0;z-index:29;background:#10143066;align-items:flex-end;padding-bottom:64px}
+ .mbox{background:var(--card,#fff);width:100%;max-height:74vh;overflow:auto;border-radius:24px 24px 0 0;padding:8px 14px 20px;animation:sheetup .28s ease-out}
+ .grab{width:44px;height:5px;border-radius:9px;background:#cfd3e6;margin:2px auto 10px}
+ .mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+ .mgrid button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:10px 2px;border:0;background:none;box-shadow:none;font-size:.74rem;line-height:1.25;animation:rise .3s ease-out both}
+ .mgrid i{display:grid;place-items:center;width:52px;height:52px;border-radius:17px}
+ .mgrid svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ /* passport */
+ #photo>h1,#photo>p{display:none}
+ #photo .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:10px}
+ #photo .steps button{padding:4px 2px;font-size:.72rem;border-radius:12px;min-height:42px}
+ #photo .steps .on{background:linear-gradient(135deg,#3446c8,#6d3ed0);color:#fff;border-color:transparent}
+ #photo .panel{overflow:visible;min-width:0;grid-template-columns:minmax(0,1fr)}#photo .ph{display:none}
+ #photo .bgbox{min-width:0;max-width:100%}
+ #photo [data-step]{display:none!important}
+ #photo[data-at=photo] [data-step=photo],#photo[data-at=fix] [data-step=fix]{display:grid!important}
+ #photo[data-at=bg] [data-step=bg]{display:block!important}
+ #photo[data-at=fix] .row[data-step]{display:flex!important}
+ #photo[data-at=print] .split>.panel:first-child,#photo:not([data-at=print]) .split>.panel:last-child{display:none}
+ #photo #ppc{position:sticky;top:6px;z-index:5;height:32vh!important;width:auto!important;max-width:100%;justify-self:center;margin:0 auto;display:block;background:#fff;box-shadow:0 8px 20px #1a1f4a33}
+ #photo .bgbox .sw{display:flex;flex-wrap:nowrap;overflow-x:auto;padding:6px 2px;gap:10px}
+ #photo .bgbox .sw button{flex:none;width:46px;min-width:46px;height:46px}#photo .bgbox .sw .orig{width:auto;padding:0 14px}
+ /* print screen */
+ body.pc{overflow:hidden}
+ #printArea .pbar{padding:8px 10px;gap:6px 10px}#printArea .pbar #pvClose{order:-1;min-height:40px}#printArea .pbar b{flex:1}#printArea .pbar .prstat{order:3}#printArea .pbar #pvCount{order:4;font-size:.75rem}
+ #printArea .pbody{display:flex!important;flex-direction:column;overflow:hidden!important;flex:1;min-height:0;position:relative}
+ #printArea .pmain{flex:1 1 auto!important;min-height:0;display:flex;flex-direction:column;order:1}
+ #printArea .pstage{flex:1 1 auto!important;height:auto!important;min-height:0;overflow:auto}
+ #printArea .ptools{display:grid;grid-template-columns:repeat(6,1fr);background:#fff;border-top:1px solid #dfe2f0}
+ .ptools button{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;box-shadow:none;padding:8px 0;font-size:.66rem;border-radius:0}
+ .ptools svg{width:22px;height:22px;fill:none;stroke:#4338ca;stroke-width:2;stroke-linejoin:round}
+ #printArea .pfoot{position:static!important;display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fff}
+ #printArea .pfoot .big{flex:1 0 100%;min-height:54px;font-size:1.05rem}#printArea .pfoot button:not(.big){flex:1;min-height:42px}#printArea .pfoot small{flex:1 0 100%;text-align:center;font-size:.7rem}
+ #printArea .ps{display:none!important}
+ #printArea .ps.lifted{display:block!important;position:fixed;left:0;right:0;bottom:0;top:auto;width:auto!important;max-height:72vh;overflow:auto!important;z-index:3;padding:0;background:none;order:3}
+ #printArea .ps.lifted .pc-card{display:none}#printArea .ps.lifted .pc-card.sheeted{display:block;border-radius:22px 22px 0 0;padding-bottom:env(safe-area-inset-bottom);animation:sheetup .25s ease-out}
+ #printArea .ps .done{display:block;width:100%}
+ #printArea .ps.lifted .pc-card.sheeted{width:100%;max-width:none;margin:0}
+ #printArea .ps .adv,#printArea .ps #qzOff details{display:none}
+ #toast{bottom:96px}
+ .stats{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ .pshade.on{display:block;position:fixed;inset:0;background:#10143066;z-index:2}
+}
+@media print{#tabs,#msheet,.ptools,.pshade{display:none!important}}
+@keyframes sheetup{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+@keyframes rise{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+</style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#3b46c4"></head>
 <body>
 <div id="app">
@@ -948,7 +1026,7 @@ function readiness(){if(KIOSK&&link.state!=="on")return{ok:true,tone:"ok",text:"
 function paintLink(){if(!PJ||!$("prStat"))return;const r=readiness(),on=link.state==="on";for(const id of["prStat","prStat2"]){$(id).className="prstat "+r.tone;$(id).textContent=r.text}
  $("qzOn").classList.toggle("hide",!on);$("onlyRow").classList.toggle("hide",!on);$("qzOff").classList.toggle("hide",on);
  if(on)$("qzList").innerHTML=opts(link.list.map(n=>[n,n+(offWords.test(link.status[n]||"")?"  (offline)":"")]),link.name);
- $("pvPrint").innerHTML="&#128438; Print now";$("pvHow").textContent=on?"Goes straight to "+link.name+". No other window opens.":KIOSK?"Goes straight to the default printer of this computer.":"Your computer's printer window opens next. Choose your printer there."}
+ $("pvPrint").innerHTML="&#128438; Print now";$("pvHow").textContent=on?"Goes straight to "+link.name+". No other window opens.":KIOSK?"Goes straight to the default printer of this computer.":matchMedia("(max-width:760px)").matches?"Your phone's print screen opens next. Share sends it to your printer's own app.":"Your computer's printer window opens next. Choose your printer there."}
 if(store().useQZ)setTimeout(()=>connectQZ(true),800);
 // one-click shortcut: Chrome started like this prints at once, with no window, on the default printer
 function shortcut(){const url=(location.href.split("#")[0].split("?")[0]+"?kiosk=1").replace(/%/g,"%%").replace(/"/g,"%%22");
@@ -959,7 +1037,7 @@ function closePrint(){document.body.classList.remove("pc");$("printArea").textCo
 const seg=(k,list)=>'<div class="seg" role="group">'+list.map(([v,t])=>'<button type="button" data-k="'+k+'" data-v="'+v+'">'+t+'</button>').join("")+'</div>';
 const pcard=(t,body,open)=>'<details class="pc-card"'+(open?" open":"")+'><summary>'+t+'</summary><div>'+body+'</div></details>';
 function printStudio(pages,name){if(!pages.length)return toast("Nothing to print yet");PJ={pages,name,cache:new Map(),zoom:1};const A=$("printArea"),s=store(),d=s.defaults||{};
- prn={paper:"auto",orient:"auto",pos:-1,dx:0,dy:0,scale:100,fit:false,copies:1,color:d.color||"color",mirror:false,lines:pages.some(p=>p.items.some(i=>i.line)),range:"",type:d.type||"plain",cw:100,ch:150,nup:"1",reverse:false,collate:true};
+ prn={paper:"auto",orient:"auto",pos:-1,dx:0,dy:0,scale:100,fit:false,copies:1,color:d.color||"color",mirror:false,lines:pages.some(p=>p.items.some(i=>i.line)),range:"",type:d.type||"plain",cw:100,ch:150,bri:0,con:0,nup:"1",reverse:false,collate:true};
  A.innerHTML='<div class="pbar"><b>&#128438; Print Centre</b><span id="prStat" class="prstat" role="status"></span><span id="pvCount"></span><button id="pvClose">&#10005; Close</button></div><div class="pbody"><aside class="ps">'+
  pcard("&#128424; Printer",'<p id="prStat2" class="prstat"></p><div id="qzOn" class="hide"><label class="fld">Printer<select id="qzList"></select></label><label class="fld">Two sided<select id="qzDuplex">'+opts([["one-sided","No"],["long-edge","Flip on long edge"],["short-edge","Flip on short edge"]],"one-sided")+'</select></label><label class="fld">Paper tray<input id="qzTray" placeholder="Automatic"></label><button type="button" id="qzRefresh">&#8635; Refresh printer list</button></div>'+
   '<div id="qzOff"><p><b>Nothing to download.</b> Connect the printer by USB or Bluetooth, press <b>Print now</b>, then choose your printer in the window that opens.</p><details><summary>Advanced (optional): print without that window</summary><div class="adv"><p>This needs a one-time setup on the computer. A website cannot install anything by itself.</p><button type="button" id="mkBat">&#8595; Direct print shortcut (uses default printer)</button><p>Or, if QZ Tray from qz.io is already installed:</p><button type="button" id="qzFind">&#128268; Connect QZ Tray</button></div></details></div>'+
@@ -967,18 +1045,18 @@ function printStudio(pages,name){if(!pages.length)return toast("Nothing to print
  pcard("&#128209; Copies and pages",'<label class="fld">Copies<span class="step"><button type="button" id="cMinus" aria-label="Fewer copies">&#8722;</button><input type="number" id="s_copies" min="1" max="100" value="1"><button type="button" id="cPlus" aria-label="More copies">+</button></span></label><label class="fld">Pages<input id="s_range" placeholder="All (or 1,3-4)"></label><label class="fld">Pages on one sheet<select id="s_nup">'+opts([["1","1"],["2","2"],["4","4"],["6","6"],["9","9"]],"1")+'</select></label><label><input type="checkbox" id="s_collate" checked> Collate copies</label><label><input type="checkbox" id="s_reverse"> Last page first</label>',true)+
  pcard("&#128196; Paper",'<label class="fld">Size<select id="s_paper">'+opts(PAPERS,"auto")+'</select></label><div class="two hide" id="custom"><label class="fld">Width mm<input type="number" id="s_cw" value="100"></label><label class="fld">Height mm<input type="number" id="s_ch" value="150"></label></div><label class="fld">Paper type<select id="s_type">'+opts([["plain","Plain paper"],["glossy","Glossy photo paper"],["matte","Matte photo paper"],["pvc","PVC card"],["sticker","Sticker sheet"]],prn.type)+'</select></label><p id="typeTip"></p><span class="fld">Orientation</span>'+seg("orient",[["auto","Auto"],["p","Portrait"],["l","Landscape"]]),true)+
  pcard("&#127919; Position and size",'<div class="pos" id="spos">'+[..."↖↑↗←●→↙↓↘"].map((a,i)=>'<button type="button" data-p="'+i+'" aria-label="Position '+(i+1)+'">'+a+'</button>').join("")+'</div><button type="button" id="posReset">As designed</button><div class="two"><label class="fld">Move right mm<input type="number" id="s_dx" value="0"></label><label class="fld">Move down mm<input type="number" id="s_dy" value="0"></label></div><label class="fld">Scale %<input type="number" id="s_scale" min="10" max="400" value="100"></label><label><input type="checkbox" id="s_fit"> Fit to paper</label>')+
- pcard("&#127912; Colour and finish",seg("color",[["color","Colour"],["gray","Black and white"]])+'<label><input type="checkbox" id="s_mirror"> Mirror image</label><label><input type="checkbox" id="s_lines"'+(prn.lines?" checked":"")+'> Cutting lines</label><button type="button" id="saveDef">&#9733; Remember colour and paper type</button>',true)+
+ pcard("&#127912; Colour and finish",seg("color",[["color","Colour"],["gray","Black and white"]])+'<label class="fld">Brightness<input type="range" id="s_bri" min="-40" max="40" value="0"></label><label class="fld">Text darkness<input type="range" id="s_con" min="0" max="60" value="0"></label><label><input type="checkbox" id="s_mirror"> Mirror image</label><label><input type="checkbox" id="s_lines"'+(prn.lines?" checked":"")+'> Cutting lines</label><button type="button" id="saveDef">&#9733; Remember colour and paper type</button><button type="button" id="resetAll">&#8634; Reset all print settings</button>',true)+
  pcard("&#128338; Recent prints",'<ul id="plog"></ul><button type="button" id="testPage">Print a test page</button>')+
  '</aside><div class="pmain"><p id="pvWarn" class="hide" role="alert"></p><div class="zoom"><button type="button" id="zOut" aria-label="Zoom out">&#8722;</button><button type="button" id="zFit">Fit</button><button type="button" id="zIn" aria-label="Zoom in">+</button></div><div class="pstage" id="pstage"></div><div class="pfoot"><button class="pri big" id="pvPrint"></button><button id="pvPdf">&#8595; PDF</button><button id="pvImg">&#8595; JPG</button><small id="pvHow"></small></div></div></div>';
  $("pvClose").onclick=closePrint;
- A.querySelectorAll('[id^="s_"]').forEach(i=>i.oninput=()=>{const k=i.id.slice(2);prn[k]=i.type==="checkbox"?i.checked:i.type==="number"?parseFloat(i.value)||0:i.value;if(k==="paper"&&i.value!=="auto"&&prn.pos<0&&PJ.pages[0].W<100)prn.pos=1;studioDraw()});
+ A.querySelectorAll('[id^="s_"]').forEach(i=>i.oninput=()=>{const k=i.id.slice(2);prn[k]=i.type==="checkbox"?i.checked:i.type==="number"||i.type==="range"?parseFloat(i.value)||0:i.value;if(k==="paper"&&i.value!=="auto"&&prn.pos<0&&PJ.pages[0].W<100)prn.pos=1;studioDraw()});
  A.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{prn[b.dataset.k]=b.dataset.v;studioDraw()});
  const step=n=>{$("s_copies").value=Math.max(1,Math.min(100,(parseInt($("s_copies").value)||1)+n));$("s_copies").oninput()};$("cMinus").onclick=()=>step(-1);$("cPlus").onclick=()=>step(1);
  A.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{prn.pos=+b.dataset.p;studioDraw()});$("posReset").onclick=()=>{prn.pos=-1;prn.dx=prn.dy=0;$("s_dx").value=$("s_dy").value=0;studioDraw()};
  $("zOut").onclick=()=>{PJ.zoom=Math.max(.4,PJ.zoom/1.25);studioDraw()};$("zIn").onclick=()=>{PJ.zoom=Math.min(5,PJ.zoom*1.25);studioDraw()};$("zFit").onclick=()=>{PJ.zoom=1;studioDraw()};
  $("qzFind").onclick=()=>connectQZ(false);$("qzRefresh").onclick=async()=>{try{await readPrinters();watchPrinters();toast(link.list.length+" printer(s) found")}catch{link.state="off";toast("The printer link was lost")}paintLink()};
  $("qzList").onchange=()=>{link.name=$("qzList").value;keep({printer:link.name});paintLink()};$("mkBat").onclick=shortcut;$("onlyLinked").onchange=()=>keep({only:$("onlyLinked").checked});
- $("saveDef").onclick=()=>{keep({defaults:{color:prn.color,type:prn.type}});toast("Saved for next time")};$("testPage").onclick=testPage;
+ $("resetAll").onclick=()=>{const p=PJ.pages,n=PJ.name;PJ=null;printStudio(p,n);toast("Print settings reset")};$("saveDef").onclick=()=>{keep({defaults:{color:prn.color,type:prn.type}});toast("Saved for next time")};$("testPage").onclick=testPage;
  $("pvPrint").onclick=printNow;$("pvPdf").onclick=async()=>{const p=await studioPDF();if(p)p.save(PJ.name+".pdf")};$("pvImg").onclick=saveJPG;
  document.body.classList.add("pc");paintLink();printLog();studioDraw();if(s.useQZ&&link.state!=="on")connectQZ(true)}
 async function printNow(){if(!PJ)return;const r=readiness(),only=link.state!=="off"&&$("onlyLinked").checked;
@@ -1006,8 +1084,8 @@ function arrange(){const src=pageList(prn.range,PJ.pages.length).map(n=>PJ.pages
 const copies=()=>Math.max(1,Math.min(100,Math.round(prn.copies)||1));
 // the sheets exactly as they will leave the printer
 const run=list=>{const n=copies();return prn.collate?Array.from({length:n},()=>list).flat():list.flatMap(p=>Array(n).fill(p))};
-function inked(u){const key=u+prn.color+prn.mirror;if(!PJ.cache.has(key))PJ.cache.set(key,(async()=>{if(prn.color==="color"&&!prn.mirror)return u;const i=new Image();i.src=u;await i.decode();const c=document.createElement("canvas"),x=c.getContext("2d");c.width=i.naturalWidth;c.height=i.naturalHeight;x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);
-  if(prn.color==="gray")x.filter="grayscale(1)";if(prn.mirror){x.translate(c.width,0);x.scale(-1,1)}x.drawImage(i,0,0);return c.toDataURL("image/jpeg",.95)})());return PJ.cache.get(key)}
+function inked(u){const key=u+prn.color+prn.mirror+" "+prn.bri+" "+prn.con;if(!PJ.cache.has(key))PJ.cache.set(key,(async()=>{if(prn.color==="color"&&!prn.mirror&&!prn.bri&&!prn.con)return u;const i=new Image();i.src=u;await i.decode();const c=document.createElement("canvas"),x=c.getContext("2d");c.width=i.naturalWidth;c.height=i.naturalHeight;x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);
+  const f=[prn.color==="gray"?"grayscale(1)":"",prn.bri?"brightness("+(100+prn.bri)+"%)":"",prn.con?"contrast("+(100+prn.con)+"%)":""].join(" ").trim();if(f)x.filter=f;if(prn.mirror){x.translate(c.width,0);x.scale(-1,1)}x.drawImage(i,0,0);return c.toDataURL("image/jpeg",.95)})());return PJ.cache.get(key)}
 const inkAll=list=>Promise.all(list.map(p=>Promise.all(p.items.map(i=>inked(i.u)))));
 async function studioDraw(){if(!PJ)return;const tick=++prnTick,list=arrange(),urls=await inkAll(list);if(tick!==prnTick||!PJ)return;
  const stage=$("pstage"),first=list[0],fit=Math.min(1,Math.max(120,stage.clientWidth-36)/(first.W*3.7795),Math.max(200,stage.clientHeight-36)/(first.H*3.7795));
@@ -1431,6 +1509,64 @@ addEventListener("beforeinstallprompt",e=>{e.preventDefault();installAsk=e;if($(
 {const fields=[...document.querySelectorAll("[data-r]")];let saved={};try{saved=get("aspResume")||{}}catch{}
  fields.forEach(f=>{if(saved[f.dataset.r])f.value=saved[f.dataset.r];f.addEventListener("input",()=>put("aspResume",Object.fromEntries(fields.map(o=>[o.dataset.r,o.value]))))});
  const b=document.createElement("button");b.type="button";b.textContent="New customer (clear form)";b.onclick=()=>{if(!confirm("Clear the whole resume form?"))return;fields.forEach(f=>f.value="");put("aspResume",{});rimg="";$("rphoto").value="";$("rphoto").dispatchEvent(new Event("cleared"));resume()};$("rp").after(b);resume()}
+
+// ===== Print Any File: photos and PDFs, like a printer app =====
+const anyIn=document.createElement("input");anyIn.type="file";anyIn.id="anyf";anyIn.accept="image/*,application/pdf";anyIn.multiple=true;anyIn.hidden=true;document.body.appendChild(anyIn);
+const askAny=()=>{anyIn.value="";anyIn.click()};
+anyIn.onchange=async()=>{const files=[...anyIn.files];if(!files.length)return;toast("Opening...");const pages=[];
+ const add=(u,pw,ph,full)=>{const land=pw>ph,W=land?297:210,H=land?210:297,m=full?0:5,k=Math.min((W-2*m)/pw,(H-2*m)/ph),w=pw*k,h=ph*k;pages.push({W,H,items:[{u,x:(W-w)/2,y:(H-h)/2,w,h}]})};
+ for(const f of files)try{if(f.type==="application/pdf"||/\.pdf$/i.test(f.name)){if(!window.pdfjsLib)throw new Error("no pdf reader");const task=pdfjsLib.getDocument({data:await f.arrayBuffer()});
+     task.onPassword=(give,why)=>{const p=prompt(why===2?"Wrong password. Try again:":"This PDF has a password:");if(p===null)task.destroy();else give(p)};const doc=await task.promise;
+     for(let n=1;n<=Math.min(doc.numPages,50);n++){const pg=await doc.getPage(n),v=pg.getViewport({scale:200/72}),c=document.createElement("canvas");c.width=v.width;c.height=v.height;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:x,viewport:v,intent:"print"}).promise;add(c.toDataURL("image/jpeg",.92),c.width,c.height,true)}}
+   else{const i=await createImageBitmap(f),k=Math.min(1,2400/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);add(c.toDataURL("image/jpeg",.93),c.width,c.height)}}
+  catch(e){console.error(e);toast(f.name+" could not be opened")}
+ if(pages.length)printStudio(pages,files.length===1?files[0].name.replace(/\.[^.]+$/,""):"print")};
+
+// ===== App layout: bottom bar, tool menu, phone print screen =====
+{const svg=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
+ const PRINT="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z",MENU="M4 6h16M4 12h16M4 18h16",MOON="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z",CHAT="M4 4h16v12H9l-5 4z";
+ // the same "print any file" on the computer menu and the home screen
+ const side=document.createElement("button");side.type="button";side.id="navAny";side.innerHTML=svg(PRINT)+"<span>Print Any File</span>";side.onclick=askAny;document.querySelector('nav [data-v="photo"]').before(side);
+ const tile=document.createElement("button");tile.className="sv";tile.id="svAny";tile.innerHTML='<i style="background:#be185d">'+svg(PRINT)+"</i><span>Print Any File<small>Photos and PDF</small></span>";tile.onclick=askAny;$("services").prepend(tile);
+
+ const bar=document.createElement("div");bar.id="tabs";bar.setAttribute("role","navigation");bar.setAttribute("aria-label","Main");
+ [["dash","Home",NI.dash],["states","Cards",NI.idm],["photo","Passport",NI.photo||NI.school],["print","Print",PRINT],["menu","Menu",MENU]].forEach(([v,t,d])=>{const b=document.createElement("button");b.type="button";b.dataset.t=v;b.innerHTML="<i>"+svg(d)+"</i><span>"+t+"</span>";bar.appendChild(b)});
+ document.body.appendChild(bar);
+ const sheet=document.createElement("div");sheet.id="msheet";sheet.className="hide";sheet.innerHTML='<div class="mbox" role="dialog" aria-label="All tools"><div class="grab"></div><h2>All tools</h2><div class="mgrid"></div></div>';document.body.appendChild(sheet);
+ const grid=sheet.querySelector(".mgrid"),item=(t,d,col,fn)=>{const b=document.createElement("button");b.type="button";b.innerHTML='<i style="background:'+col+'">'+svg(d)+"</i><span></span>";b.lastChild.textContent=t;b.style.animationDelay=grid.children.length*25+"ms";b.onclick=()=>{closeMenu();fn()};grid.appendChild(b)};
+ const openTool=v=>()=>{reset();stats();go(v)};
+ SV.forEach(([v,n,,ic,col])=>item(n,NI[ic],col,openTool(v)));item("Print Any File",PRINT,"#be185d",askAny);item("Crop History",NI.history,"#475569",openTool("history"));
+ item("Dark / Light",MOON,"#334155",()=>{const t=[...document.querySelectorAll("header button")].find(b=>/dark/i.test(b.textContent));t&&t.click()});item("WhatsApp Help",CHAT,"#128c4a",()=>$("wa").click());
+ const closeMenu=()=>sheet.classList.add("hide");sheet.onclick=e=>{if(e.target===sheet)closeMenu()};
+ bar.onclick=e=>{const b=e.target.closest("button");if(!b)return;const t=b.dataset.t;if(t==="menu")return sheet.classList.toggle("hide");closeMenu();if(t==="print")return askAny();openTool(t)()};
+ const mark=v=>bar.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.t===v));mark("dash");
+
+ // passport: one step on the screen at a time, with the photo always in view
+ const P=$("photo"),[left,right]=P.querySelectorAll(".panel"),put_=(el,s)=>{if(el)el.dataset.step=s};
+ put_($("pf").closest(".up"),"photo");put_($("pz").closest("label"),"photo");put_($("pname").closest(".three"),"photo");put_(P.querySelector(".bgbox"),"bg");put_($("pbri").closest("label"),"fix");put_($("pimp").closest(".row"),"fix");
+ const steps=document.createElement("div");steps.className="steps";steps.innerHTML=[["photo","1 Photo"],["bg","2 Background"],["fix","3 Improve"],["print","4 Print"]].map(([v,t])=>'<button type="button" data-s="'+v+'">'+t+"</button>").join("");P.querySelector(".split").before(steps);
+ const step=v=>{P.dataset.at=v;steps.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.s===v));if(v!=="bg"&&tool2!=="move")document.querySelector('[data-tool="move"]').click();sheetDraw()};
+ steps.onclick=e=>{const b=e.target.closest("button");if(b){step(b.dataset.s);scrollTo(0,0)}};step("photo");
+
+ // phone back button closes what is open instead of leaving the website
+ const goBase=go;let at="dash",backing=false;
+ go=v=>{goBase(v);mark(["dash","states","photo"].includes(v)?v:"menu");if(!backing&&v!==at)history.pushState({v},"");at=v};
+ const openBase=printStudio,closeBase=closePrint;
+ closePrint=()=>{if(history.state&&history.state.pc)history.back();else closeBase()};
+ printStudio=(pages,name)=>{const was=!!PJ;openBase(pages,name);if(!PJ)return;if(!was)history.pushState({v:at,pc:1},"");phonePrint()};
+ addEventListener("popstate",e=>{closeMenu();if(PJ)return closeBase();backing=true;reset();stats();go((e.state&&e.state.v)||"dash");backing=false});
+
+ // phone print screen: a row of option buttons, each opening its panel from the bottom
+ function phonePrint(){const A=$("printArea"),ps=A.querySelector(".ps"),cards=[...ps.querySelectorAll(".pc-card")],names=["Printer","Copies","Paper","Layout","Colour","History"],icons=[PRINT,"M9 9h11v11H9zM5 15H4V4h11v1","M6 3h9l4 4v14H6z",NI.states,"M12 3s7 7 7 11a7 7 0 0 1-14 0c0-4 7-11 7-11z",NI.history];
+  const tools=document.createElement("div");tools.className="ptools";const shade=document.createElement("div");shade.className="pshade";
+  const show=i=>{cards.forEach((c,j)=>{c.classList.toggle("sheeted",i===j);if(i===j)c.open=true});shade.classList.toggle("on",i>=0);ps.classList.toggle("lifted",i>=0)};
+  cards.forEach((c,i)=>{const b=document.createElement("button");b.type="button";b.innerHTML=svg(icons[i])+"<span>"+names[i]+"</span>";b.onclick=()=>show(i);tools.appendChild(b);
+   const done=document.createElement("button");done.type="button";done.className="pri wide done";done.textContent="Done";done.onclick=()=>show(-1);c.lastElementChild.appendChild(done)});
+  shade.onclick=()=>show(-1);A.querySelector(".pfoot").before(tools);A.querySelector(".pbody").appendChild(shade);
+  // send the finished PDF to the printer maker's app (HP, Canon, Epson), Bluetooth or WhatsApp
+  if(navigator.canShare&&navigator.canShare({files:[new File(["x"],"a.pdf",{type:"application/pdf"})]})){const b=document.createElement("button");b.type="button";b.id="pvShare";b.innerHTML="&#8599; Share";b.title="Send to a printer app";
+   b.onclick=async()=>{const p=await studioPDF();if(!p)return;try{await navigator.share({files:[new File([p.output("blob")],PJ.name+".pdf",{type:"application/pdf"})],title:PJ.name})}catch(e){if(e.name!=="AbortError")toast("Sharing is not possible here. Use PDF instead")}};$("pvPdf").before(b)}}
+}
 </script>
 </body>
 </html>
