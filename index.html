@@ -365,7 +365,7 @@ nav #navAny svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-widt
 #panbar{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:12px 14px;border-radius:18px;text-decoration:none;color:#fff;background:linear-gradient(110deg,#9f1239,#ea580c 55%,#f59e0b,#be123c);background-size:220% 100%;box-shadow:0 8px 22px #ea580c55;position:relative;overflow:hidden;cursor:pointer;animation:panflow 7s ease-in-out infinite;transition:transform .15s,box-shadow .15s}
 #panbar:hover{transform:translateY(-2px);box-shadow:0 12px 28px #ea580c77}#panbar:active{transform:scale(.98)}
 #panbar::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-90px;background:linear-gradient(90deg,#0000,#ffffff55,#0000);transform:skewX(-20deg);animation:shine 3s ease-in-out infinite}
-#panbar i{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:#ffffff2e;flex:none}#panbar svg{width:25px;height:25px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round}
+#panbar i{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:#ffffff2e;flex:none}#panbar svg{width:25px;height:25px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round}
 #panbar span{flex:1;min-width:0}#panbar b{display:block;font-size:1.08rem;line-height:1.2;text-shadow:0 1px 3px #0005}#panbar small{display:block;font-size:.76rem;font-weight:600;line-height:1.3}
 #panbar u{text-decoration:none;flex:none;background:#fff;color:#9f1239;font-weight:800;font-size:.82rem;border-radius:999px;padding:9px 14px;white-space:nowrap;animation:pancta 1.6s ease-in-out infinite}#panbar s{text-decoration:none;display:inline-block}
 .panel.bgr{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);max-width:820px}#bwork{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}#bwork.hide{display:none}
@@ -387,6 +387,10 @@ body.away #panbar{padding:6px 12px;margin-bottom:10px}body.away #panbar small{di
 @media print{#splash,#panbar,#stepnav{display:none!important}}
 @keyframes spOut{to{opacity:0;visibility:hidden}}@keyframes spPop{from{transform:scale(.3) rotate(-18deg);opacity:0}to{transform:none;opacity:1}}@keyframes spStar{50%{transform:scale(1.35) rotate(45deg)}}@keyframes spFill{from{transform:scaleX(0)}}@keyframes shine{0%,55%{left:-90px}100%{left:110%}}
 @media (prefers-reduced-motion:reduce){#panbar,#panbar u{animation:none}#panbar::after{display:none}}
+#panbar i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #ffffff99;border-top-color:transparent;animation:spTurn 1.8s linear infinite}#panbar i{border-radius:50%}
+#panbar u{position:relative}#panbar u::after{content:"";position:absolute;inset:0;border-radius:999px;border:2px solid #fff;animation:panring 1.6s ease-out infinite}
+@keyframes panring{to{transform:scale(1.28,1.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){#panbar i::after,#panbar u::after{animation:none;display:none}}
 @keyframes panflow{50%{background-position:100% 0}}@keyframes pancta{50%{transform:scale(1.08)}}
 #admin{position:fixed;inset:0;z-index:998;background:#070b2bcc;display:flex;align-items:center;justify-content:center;padding:18px}#admin[hidden],#admin [hidden]{display:none}
 #admin form{width:100%;max-width:340px;background:var(--card,#fff);border-radius:22px;padding:22px;display:grid;gap:10px;text-align:center;box-shadow:0 20px 60px #0008}
@@ -449,20 +453,90 @@ body.dark .btab,[data-theme=dark] .btab{background:#ffffff14}
 #acct{font-weight:700;border-radius:999px;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #aprice{display:inline-block;margin:0 0 10px;padding:6px 14px;border-radius:999px;background:#fff4cc;color:#7a4b00;font-weight:800;font-size:.85rem}
 .due{font-size:2.4rem;color:#c2410c}
-#apanel{position:fixed;inset:0;z-index:995;background:var(--bg,#f5f6fb);display:flex;flex-direction:column;overflow:auto}#apanel>form{margin:auto;max-width:360px}#akC{text-align:center;letter-spacing:.1em}
-.abox{width:100%;max-width:900px;margin:0 auto}.abox .ahead{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;background:linear-gradient(110deg,#111a56,#263a9e);color:#fff;z-index:2}.abox .ahead span{display:flex;gap:6px}.abox .ahead button{background:#ffffff22;color:#fff;border-color:#ffffff33}
-.abox .atab{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px}.abox .atab button.on{background:#1f3fae;color:#fff}.abody{padding:8px 12px 40px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
-.astats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.astats div{background:var(--card,#fff);border-radius:16px;padding:14px;border-top:4px solid #f59f00;box-shadow:0 4px 12px #1a1f4a14}.astats strong{display:block;font-size:1.5rem}.astats span{font-size:.76rem;color:#6b7290}
-.asw{display:flex;gap:10px;align-items:center;font-weight:700}
-#adList{display:grid;gap:10px}#adList article{background:var(--card,#fff);border-radius:16px;padding:12px;display:grid;gap:8px}#adList article[hidden]{display:none}#adList small{display:block;color:#6b7290;overflow-wrap:anywhere}#adList p{margin:0;font-size:.82rem}#adList span{display:flex;flex-wrap:wrap;gap:6px}#adList em{font-style:normal;font-size:.68rem;background:#e7f8ee;color:#11693b;border-radius:8px;padding:2px 7px}#adList .bad{color:#c62828}#adList em.bad{background:#fde8e8}.due2{color:#c2410c}
-.atable{overflow-x:auto;background:var(--card,#fff);border-radius:16px}.atable table{width:100%;font-size:.8rem;border-collapse:collapse}.atable th,.atable td{text-align:left;padding:8px;border-bottom:1px solid #e6e8f4;vertical-align:top}.atable small{display:block;color:#6b7290}
-.arow{display:flex;gap:8px}.arow input{width:130px}
-#adPr{display:grid;gap:6px}#adPr label{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card,#fff);border-radius:12px;padding:8px 12px;font-size:.86rem}#adPr input{width:96px;flex:none;text-align:right}
-.asave{position:sticky;bottom:10px;min-height:48px}
+#apanel{position:fixed;inset:0;z-index:995;height:100dvh;background:var(--bg,#f3f4fb)}#apanel svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+body.adm-open{overflow:hidden}body.adm-open #wa,body.adm-open #stepnav{display:none}
+.ashell{display:grid;grid-template-columns:250px minmax(0,1fr);height:100%}
+.aside{display:flex;flex-direction:column;gap:14px;padding:18px 14px;color:#fff;background:linear-gradient(180deg,#111a56,#070b2b);overflow:auto}
+.abrand{display:flex;gap:10px;align-items:center}#apanel .abrand svg,#apanel .ahead>svg{width:44px;height:44px;stroke:none;border-radius:50%}.abrand b{display:block;font-size:1.05rem}.abrand small{opacity:.6;font-size:.72rem}
+.atab,.afoot{display:grid;gap:6px}.afoot{margin-top:auto}
+.aside button{display:flex;align-items:center;gap:12px;justify-content:flex-start;width:100%;min-height:46px;padding:0 14px;border:0;box-shadow:none;border-radius:14px;background:none;color:#cfd5ff;font-weight:600}
+.aside button:hover{background:#ffffff14;color:#fff}.aside .atab button.on{background:linear-gradient(110deg,#f59f00,#ffd43b);color:#111a56}
+.aside .apub{background:#fff;color:#111a56;font-weight:800;justify-content:center;gap:8px;padding:0 8px;font-size:.84rem;white-space:nowrap}.aside .apub:hover{background:#ffe066;color:#111a56}.aside .aout{justify-content:center;font-size:.85rem}
+.amain{overflow:auto;overscroll-behavior:contain}
+.ahead{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:14px 24px;background:var(--card,#fff);border-bottom:1px solid #e3e6f3}#apanel .ahead>svg{display:none}
+.atitle{flex:1;min-width:0}.atitle h1{margin:0;font-size:1.35rem;line-height:1.2}.atitle small{display:block;color:#6b7290;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.around{display:grid;place-items:center;width:44px;height:44px;min-width:44px;padding:0;border-radius:50%}#apanel.loading .around svg{animation:spTurn .8s linear infinite}
+.apubm{display:none}
+.abody{max-width:1100px;margin:0 auto;padding:20px 24px 40px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.astats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.astat{background:var(--card,#fff);border-radius:20px;padding:16px;display:grid;gap:4px;box-shadow:0 6px 18px #1a1f4a12;animation:rise .35s ease both}.astat i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;color:#fff;margin-bottom:4px}.astat strong{font-size:1.7rem;line-height:1.1;overflow-wrap:anywhere}.astat span{font-size:.78rem;color:#6b7290;font-weight:600}
+.t1 i{background:linear-gradient(135deg,#be123c,#f97316)}.t2 i{background:linear-gradient(135deg,#1f3fae,#4c6ef5)}.t3 i{background:linear-gradient(135deg,#6d28d9,#a855f7)}.t4 i{background:linear-gradient(135deg,#0f7a44,#22c55e)}.t5 i{background:linear-gradient(135deg,#b45309,#f59f00)}
+.asw{display:flex;justify-content:space-between;align-items:center;gap:14px;background:var(--card,#fff);border-radius:18px;padding:14px 16px;box-shadow:0 6px 18px #1a1f4a12;cursor:pointer}.asw b{display:block}.asw small{color:#6b7290}
+.asw input{appearance:none;-webkit-appearance:none;flex:none;width:54px;height:30px;min-height:30px;border-radius:99px;background:#c7cbe0;position:relative;cursor:pointer;transition:background .2s;border:0;padding:0}.asw input::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 5px #0004;transition:transform .2s}.asw input:checked{background:#16a34a}.asw input:checked::after{transform:translateX(24px)}
+.acols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}.apanelbox{background:var(--card,#fff);border-radius:20px;padding:16px;box-shadow:0 6px 18px #1a1f4a12;display:grid;gap:4px}.apanelbox h3{margin:0 0 6px;font-size:.95rem}
+.aline{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #eceef7}.aline span{min-width:0}.aline b{display:block;font-size:.88rem}.aline small,.aline time{color:#6b7290;font-size:.74rem}.aline time{flex:none}.aline em{font-style:normal;font-weight:800;color:#c2410c}
+.aempty{text-align:center;padding:22px 10px}
+#adQ{width:100%}#adList{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px}
+#adList article{background:var(--card,#fff);border-radius:20px;padding:16px;display:grid;gap:12px;align-content:start;box-shadow:0 6px 18px #1a1f4a12}#adList article[hidden]{display:none}
+.auser{display:flex;gap:12px;align-items:flex-start}.auser>i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;flex:none;font-style:normal;font-weight:800;font-size:1.2rem;color:#fff;background:linear-gradient(135deg,#1f3fae,#6d3fd6)}.auser>div{min-width:0}.auser small{display:block;color:#6b7290;overflow-wrap:anywhere;font-size:.76rem}
+#adList em{font-style:normal;font-size:.68rem;background:#e7f8ee;color:#11693b;border-radius:8px;padding:2px 7px}#adList em.bad{background:#fde8e8;color:#c62828}
+#adList dl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0;background:#f3f4fb;border-radius:14px;padding:10px 4px;text-align:center}#adList dt{font-size:.66rem;color:#6b7290}#adList dd{margin:0;font-weight:800;font-size:.9rem;overflow-wrap:anywhere}.due2{color:#c2410c}
+.aacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.aacts button{min-height:42px;border-radius:12px;font-size:.82rem}.aacts .bad{color:#c62828}
+.atable{background:var(--card,#fff);border-radius:20px;padding:6px 10px;box-shadow:0 6px 18px #1a1f4a12}.atable table{width:100%;font-size:.84rem;border-collapse:collapse}.atable th,.atable td{text-align:left;padding:11px 8px;border-bottom:1px solid #eceef7;vertical-align:top}.atable small{display:block;color:#6b7290}
+.arow{display:flex;flex-wrap:wrap;gap:8px}.arow input{width:140px}
+#adPr{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}#adPr label{display:flex;align-items:center;gap:8px;background:var(--card,#fff);border-radius:14px;padding:8px 10px 8px 14px;font-size:.86rem;box-shadow:0 4px 12px #1a1f4a0f}#adPr span{flex:1}#adPr b{color:#6b7290}#adPr input{width:90px;flex:none;text-align:right}
+.asave{position:sticky;bottom:12px;min-height:50px;border-radius:999px}
+.abar{display:none}
+.askel{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.askel i{height:110px;border-radius:20px;background:linear-gradient(100deg,#e6e8f4 30%,#f6f7fd 50%,#e6e8f4 70%);background-size:220% 100%;animation:spShine 1.2s linear infinite}
+.akey{display:flex;min-height:100%;padding:16px;overflow:auto;background:radial-gradient(circle at 50% 20%,#263a9e,#111a56 50%,#070b2b)}.akey .acard input{width:100%}
+.ashield{display:grid;place-items:center;width:74px;height:74px;border-radius:50%;margin:0 auto;background:linear-gradient(135deg,#f59f00,#ffd43b);color:#111a56}#apanel .ashield svg{width:36px;height:36px}
+.akey button{min-height:46px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px}
+#acct.isadm{background:linear-gradient(110deg,#f59f00,#ffd43b);color:#111a56;border:0}
+.own,#auth.owner .pub,#auth.owner .atabs,#auth.owner #auPan,#auth.owner .up-only{display:none!important}#auth.owner .own{display:inline!important}
+.asplit{display:flex;margin:auto;width:100%;justify-content:center;position:relative}.ahero{display:none}#auX{min-height:42px;border-radius:999px}
+@media screen and (min-width:900px){#auth .asplit{max-width:820px;align-items:stretch}.ahero{display:flex;flex:1;flex-direction:column;justify-content:center;gap:14px;color:#fff;padding:34px;border-radius:26px 0 0 26px;background:#ffffff10;border:1px solid #ffffff22;text-align:left}.ahero h3{margin:0;font-size:1.8rem;line-height:1.2;color:#ffe066}.ahero ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}.ahero li::before{content:"\2713";color:#ffd43b;font-weight:800;margin-right:10px}#auth .asplit .acard{margin:0;border-radius:0 26px 26px 0}}
+@media screen and (max-width:899px){
+.ashell{display:flex;flex-direction:column}.aside{display:none}.amain{flex:1;min-height:0}
+.ahead{padding:10px 12px;color:#fff;border:0;background:linear-gradient(110deg,#111a56,#263a9e)}#apanel .ahead>svg{display:block;width:38px;height:38px;flex:none}.atitle h1{font-size:1.05rem;color:#fff}.atitle small{color:#cfd5ff;font-size:.7rem}
+.ahead .around{width:40px;height:40px;min-width:40px;background:#ffffff1f;color:#fff;border:0}
+.apubm{display:flex;align-items:center;gap:6px;flex:none;min-height:40px;padding:0 12px;border:0;border-radius:999px;background:#ffd43b;color:#111a56;font-weight:800;font-size:.76rem;white-space:nowrap}#apanel .apubm svg{width:17px;height:17px}
+.abody{padding:12px 12px 24px;gap:12px}
+.astats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.astat{padding:13px}.astat strong{font-size:1.45rem}
+.acols,#adList,#adPr,.askel{grid-template-columns:minmax(0,1fr)}
+.abar{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card,#fff);border-top:1px solid #e3e6f3;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.abar button{display:grid;justify-items:center;gap:2px;border:0;box-shadow:none;background:none;min-height:50px;padding:4px 0;font-size:.68rem;font-weight:700;color:#6b7290;border-radius:14px}#apanel .abar button.on{color:#1f3fae;background:#e6e9ff;box-shadow:none;border:0}
+.atable{padding:0;background:none;box-shadow:none}.atable thead{display:none}.atable table,.atable tbody{display:block}.atable tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;background:var(--card,#fff);border-radius:16px;padding:12px;margin-bottom:8px;box-shadow:0 4px 12px #1a1f4a12}
+.atable td{display:block;border:0;padding:0}.atable td[data-h=Who]{order:1;font-weight:700}.atable td[data-h=Price]{order:2;font-weight:800;text-align:right;color:#c2410c}.atable td[data-h=What]{order:3}.atable td[data-h=When]{order:4;text-align:right;color:#6b7290;font-size:.74rem}
+}
+@media screen and (max-width:340px){.apubm span{display:none}}
+body.dark #adList dl{background:#ffffff0f}
+@media (prefers-reduced-motion:reduce){.astat,.askel i,#apanel.loading .around svg{animation:none!important}}
 body.dark .atabs{background:#ffffff14}
 #auth input,#apanel input[type=search],#apanel input[type=password],#apanel input[type=number],#akC{border:1.5px solid #d5d9ec;border-radius:12px;padding:11px 12px;background:var(--card,#fff);color:inherit;font:inherit;min-height:44px;min-width:0}
 #auth input:focus,#apanel input:focus{outline:3px solid #1f3fae33;border-color:#1f3fae}#adQ{width:100%}
 @media screen and (max-width:760px){header .row{flex-wrap:nowrap;gap:6px!important}#acct,#theme{white-space:nowrap;padding:8px 10px;font-size:.78rem;min-height:36px}}
+/* login and sign up: solid, sharp, with round motion */
+#auth{background:radial-gradient(circle at 50% 22%,#2c43b0,#141f66 48%,#070b2b)}
+#auth .acard{background:#fff;color:#111538;border-radius:30px;padding:24px 22px;gap:12px;box-shadow:0 0 0 1px #ffffff,0 26px 60px #0008}
+#auth h2{font-size:1.55rem;font-weight:800;color:#111a56}#auth #auSub{font-size:.8rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#b45309}
+#auth .aring{width:132px;height:132px}#auth .aring span{width:96px;height:96px;display:block;animation:auFloat 3.2s ease-in-out infinite}#auth .aring span .lg{box-shadow:0 8px 22px #141f6655}
+#auth .aring i{inset:10px}#auth .aring i+i{inset:0;opacity:.35}
+.aring b{position:absolute;inset:0;border-radius:50%;animation:spTurn 3.6s linear infinite;pointer-events:none}.aring b::before{content:"";position:absolute;top:-5px;left:50%;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:#f59f00;box-shadow:0 0 10px #f59f00}
+.aring b:nth-of-type(2){animation-duration:5.2s;animation-direction:reverse}.aring b:nth-of-type(2)::before{background:#4c6ef5;box-shadow:0 0 10px #4c6ef5;width:9px;height:9px}
+.aring b:nth-of-type(3){animation-duration:7s;animation-delay:-2s}.aring b:nth-of-type(3)::before{background:#be123c;box-shadow:0 0 10px #be123c;width:7px;height:7px}
+.orbs i{border-width:1.5px;border-color:#ffffff2b;animation:auRing 6s ease-out infinite;width:360px!important;height:360px!important;left:50%!important;top:30%!important;right:auto!important;bottom:auto!important;margin:-180px;background:none!important}
+.orbs i:nth-child(2){animation-delay:-2s}.orbs i:nth-child(3){animation-delay:-4s}
+.orbs u{position:absolute;width:520px;height:520px;left:50%;top:30%;margin:-260px;border-radius:50%;border:1.5px dashed #ffd43b33;animation:spTurn 40s linear infinite}.orbs u+u{width:700px;height:700px;margin:-350px;border-color:#ffffff1c;animation-direction:reverse;animation-duration:60s}
+#auth .atabs{position:relative;background:#eceefa}#auth .atabs::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:linear-gradient(110deg,#1f3fae,#6d3fd6);box-shadow:0 6px 16px #3b3fd655;transition:transform .35s cubic-bezier(.3,1.4,.4,1)}
+#auth.signup .atabs::before{transform:translateX(100%)}#auth .atabs button{position:relative;min-height:42px}#auth .atabs button.on{background:none;color:#fff}#auth .atabs button:not(.on){color:#3f4668}
+#auF label{color:#232a52;font-size:.82rem}#auth #auF input{border:1.5px solid #c9cee8;border-radius:14px;min-height:50px;background:#fff;color:#111538;width:100%}#auth #auF input:focus{border-color:#1f3fae;outline:4px solid #1f3fae26}
+#auF>label,#auF #auGo{animation:rise .4s ease both}#auF>label:nth-of-type(2){animation-delay:.07s}#auF>label:nth-of-type(3){animation-delay:.14s}#auF #auGo{animation-delay:.2s;position:relative;overflow:hidden;background:linear-gradient(110deg,#1f3fae,#6d3fd6);color:#fff}
+#auGo::after{content:"";position:absolute;top:0;bottom:0;left:-80px;width:50px;background:linear-gradient(90deg,#0000,#ffffff66,#0000);transform:skewX(-20deg);animation:shine 2.8s ease-in-out infinite}
+#auth.busy #auGo{color:transparent}#auth.busy #auGo::before{content:"";position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;border-radius:50%;border:3px solid #ffffff55;border-top-color:#fff;animation:spTurn .7s linear infinite}
+#auth .eye button{border-radius:14px;min-width:64px;font-weight:700;color:#1f3fae}
+@media screen and (max-height:760px){#auth .aring{width:104px;height:104px}#auth .aring span{width:74px;height:74px}#auth .acard{gap:9px;padding:18px}#auth #auF input{min-height:44px}}
+@keyframes auFloat{50%{transform:translateY(-5px)}}@keyframes auRing{0%{transform:scale(.35);opacity:0}20%{opacity:1}100%{transform:scale(1.5);opacity:0}}
+@media (prefers-reduced-motion:reduce){#auth *,#auth *::before,#auth *::after{animation:none!important;transition:none!important}}
 @media print{#auth,#ablock,#amine,#apanel,#aprice{display:none!important}}
 @keyframes orb{50%{transform:translateY(26px) scale(1.08)}}@keyframes shake{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
 @media (prefers-reduced-motion:reduce){.orbs i,.aring i,.acard{animation:none!important}}
@@ -1828,48 +1902,46 @@ function lookAt(img){const k=Math.min(1,480/Math.max(img.width,img.height)),w=Ma
 
  // ---- login and sign up ----
  const gate=document.createElement("div");gate.id="auth";gate.hidden=true;
- gate.innerHTML=`<div class="orbs" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="acard" role="dialog" aria-modal="true" aria-labelledby="auT">
-  <div class="aring" aria-hidden="true"><i></i><i></i><span>${document.querySelector("header .logo svg")?.outerHTML.replace(/lgH/g,"lgA")||""}</span></div>
-  <h2 id="auT">ASP Card Studio</h2><p id="auSub">Apna Service Point</p>
+ gate.innerHTML=`<div class="orbs" aria-hidden="true"><i></i><i></i><i></i><u></u><u></u></div><div class="asplit"><div class="ahero" aria-hidden="true"><h3>Your complete print shop</h3><ul><li>Passport size photo</li><li>PVC and ID card printing</li><li>Background remover</li><li>Print from phone or computer</li></ul></div><div class="acard" role="dialog" aria-modal="true" aria-labelledby="auT">
+  <div class="aring" aria-hidden="true"><i></i><i></i><b></b><b></b><b></b><span>${document.querySelector("header .logo svg")?.outerHTML.replace(/lgH/g,"lgA")||""}</span></div>
+  <h2 id="auT"><span class="pub">ASP Card Studio</span><span class="own">Admin Login</span></h2><p id="auSub"><span class="pub">Apna Service Point</span><span class="own">Only for the shop owner</span></p>
   <div class="atabs" id="auTabs"><button type="button" data-m="in" class="on">Log in</button><button type="button" data-m="up">Sign up</button></div>
   <form id="auF" novalidate>
    <label class="up-only">Full name<input id="auName" autocomplete="name" maxlength="60"></label>
-   <label class="up-only">Mobile number<input id="auMob" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10"></label>
    <label>Email<input id="auMail" type="email" autocomplete="email"></label>
    <label>Password<span class="eye"><input id="auPass" type="password" autocomplete="current-password"><button type="button" id="auEye">Show</button></span></label>
    <p id="auErr" role="alert"></p>
    <button class="pri" id="auGo">Log in</button>
-   <p class="up-only mut">The shop owner can see your name, mobile number and which services you use.</p>
+   <p class="up-only mut">The shop owner can see your name, email and which services you use.</p>
   </form>
-  <a id="auPan" href="https://www.asponline.in/" target="_blank" rel="noopener">Open PAN Card without login &#8594;</a>
-  <button type="button" id="auX">Close</button></div>`;
+  <button type="button" id="auX">Back to Public Portal</button></div></div>`;
  const blocked=document.createElement("div");blocked.id="ablock";blocked.hidden=true;blocked.innerHTML='<div class="acard"><h2>Account blocked</h2><p>Please contact the shop owner.</p><button type="button" class="pri" id="abOut">Log out</button></div>';
  const adm=document.createElement("div");adm.id="apanel";adm.hidden=true;
  document.body.append(gate,blocked,adm);
  const setMode=m=>{mode=m;gate.classList.toggle("signup",m==="up");gate.querySelectorAll("[data-m]").forEach(b=>b.classList.toggle("on",b.dataset.m===m));$("auGo").textContent=m==="up"?"Create account":"Log in";$("auPass").autocomplete=m==="up"?"new-password":"current-password";$("auErr").textContent=""};
  const need=()=>!!(pub&&pub.require_login)&&!ses;
  function showGate(){gate.hidden=false;$("auX").hidden=need();setMode(mode)}
- function sync(){if(need())showGate();else if(!wantAdmin)gate.hidden=true;else $("auX").hidden=false;blocked.hidden=!(ses&&me&&me.blocked&&!me.is_admin);acct.textContent=ses?(me&&me.name?me.name.split(" ")[0]:"Account"):"Log in";chip()}
+ function sync(){if(need())showGate();else if(!wantAdmin)gate.hidden=true;else $("auX").hidden=false;blocked.hidden=!(ses&&me&&me.blocked&&!me.is_admin);acct.textContent=ses?(me?.is_admin?"Admin":me&&me.name?me.name.split(" ")[0]:"Account"):"Log in";acct.classList.toggle("isadm",!!me?.is_admin);chip()}
  gate.querySelector(".atabs").onclick=e=>{const b=e.target.closest("[data-m]");if(b)setMode(b.dataset.m)};
  $("auEye").onclick=()=>{const p=$("auPass");p.type=p.type==="password"?"text":"password";$("auEye").textContent=p.type==="password"?"Show":"Hide"};
  $("auX").onclick=()=>{gate.hidden=true;wantAdmin=false;clearHash()};
- $("auF").onsubmit=async e=>{e.preventDefault();const mail=$("auMail").value.trim(),pw=$("auPass").value,name=$("auName").value.trim(),mob=$("auMob").value.replace(/\D/g,""),err=t=>{$("auErr").textContent=t;$("auF").classList.remove("shake");void $("auF").offsetWidth;$("auF").classList.add("shake")};
-  if(mode==="up"&&name.length<2)return err("Write your name");if(mode==="up"&&!/^[6-9]\d{9}$/.test(mob))return err("Write a 10-digit mobile number");if(!/^\S+@\S+\.\S+$/.test(mail))return err("Write a correct email");if(pw.length<6)return err("Password needs at least 6 characters");
+ $("auF").onsubmit=async e=>{e.preventDefault();const mail=$("auMail").value.trim(),pw=$("auPass").value,name=$("auName").value.trim(),err=t=>{$("auErr").textContent=t;$("auF").classList.remove("shake");void $("auF").offsetWidth;$("auF").classList.add("shake")};
+  if(mode==="up"&&name.length<2)return err("Write your name");if(!/^\S+@\S+\.\S+$/.test(mail))return err("Write a correct email");if(pw.length<6)return err("Password needs at least 6 characters");
   $("auGo").disabled=true;gate.classList.add("busy");$("auErr").textContent="";
-  try{const r=mode==="up"?await req("/auth/v1/signup",{email:mail,password:pw,data:{name,mobile:mob}}):await req("/auth/v1/token?grant_type=password",{email:mail,password:pw});
+  try{const r=mode==="up"?await req("/auth/v1/signup",{email:mail,password:pw,data:{name}}):await req("/auth/v1/token?grant_type=password",{email:mail,password:pw});
    if(!r.access_token){setMode("in");err("Account made. Open the link sent to your email, then log in.");return}
    keep(r);await loadMe();$("auPass").value="";sync();if(wantAdmin){gate.hidden=true;openAdmin()}else toast("Welcome"+(me&&me.name?", "+me.name:""))}
   catch(x){err(/invalid login|invalid_grant|credentials/i.test(x.message)?"Email or password is wrong":/already|registered/i.test(x.message)?"This email already has an account. Log in.":x.message)}
   finally{$("auGo").disabled=false;gate.classList.remove("busy")}};
  async function loadMe(){if(!ses)return;try{const m=await rpc("asp_me");if(m){me=m;put("aspMe",m)}else keep(null)}catch(e){if(e.status===401)keep(null)}}
- const logout=async()=>{try{await fresh();await req("/auth/v1/logout",{},true)}catch{}keep(null);adm.hidden=true;wantAdmin=false;clearHash();setMode("in");sync()};
+ const logout=async()=>{try{await fresh();await req("/auth/v1/logout",{},true)}catch{}keep(null);adm.hidden=true;document.body.classList.remove("adm-open");data={};wantAdmin=false;clearHash();setMode("in");sync()};
  $("abOut").onclick=logout;
 
  // ---- account button and my account ----
  const acct=document.createElement("button");acct.type="button";acct.id="acct";const head=$("theme").parentElement;head.insertBefore(acct,$("theme"));
  const card=document.createElement("div");card.id="amine";card.hidden=true;document.body.appendChild(card);
- acct.onclick=async()=>{if(!ses){showGate();$("auX").hidden=false;return}await loadMe();sync();if(!ses)return;
-  card.innerHTML=`<div class="acard"><h2>${esc(me?.name||"My account")}</h2><p class="mut">${esc(me?.mobile)} &middot; ${esc(me?.email)}</p>${me?.is_admin?'<button type="button" class="pri" data-a="admin">Open admin panel</button>':`<p>Amount to pay</p><strong class="due">${rs(me?.due)}</strong>`}<button type="button" data-a="out">Log out</button><button type="button" data-a="x">Close</button></div>`;card.hidden=false};
+ acct.onclick=async()=>{if(!ses){showGate();$("auX").hidden=false;return}await loadMe();sync();if(!ses)return;if(me?.is_admin){openAdmin();return}
+  card.innerHTML=`<div class="acard"><h2>${esc(me?.name||"My account")}</h2><p class="mut">${esc(me?.email)}</p>${me?.is_admin?'<button type="button" class="pri" data-a="admin">Open admin panel</button>':`<p>Amount to pay</p><strong class="due">${rs(me?.due)}</strong>`}<button type="button" data-a="out">Log out</button><button type="button" data-a="x">Close</button></div>`;card.hidden=false};
  card.onclick=e=>{const a=e.target.closest("[data-a]")?.dataset.a;if(a||e.target===card)card.hidden=true;if(a==="out")logout();if(a==="admin")openAdmin()};
 
  // ---- price of the tool that is open, and counting each finished job once ----
@@ -1893,37 +1965,63 @@ function lookAt(img){const k=Math.min(1,480/Math.max(img.width,img.height)),w=Ma
 
  // ---- admin panel ----
  const clearHash=()=>{if(location.hash==="#admin")history.replaceState(history.state,"",location.pathname+location.search)};
- let tab="home",data={};
- async function openAdmin(){card.hidden=true;wantAdmin=true;if(!ses){showGate();$("auX").hidden=need();return}await loadMe();if(!ses){showGate();return}wantAdmin=false;gate.hidden=true;adm.hidden=false;
-  if(!me?.is_admin){adm.innerHTML=`<form class="acard" id="akF"><h2>Admin key</h2><p>Logged in as ${esc(me?.email)}. Enter your admin key to make this account the owner.</p><input id="akC" type="password" autocomplete="off" autocapitalize="characters" aria-label="Admin key"><p id="akE" role="alert"></p><button class="pri">Unlock</button><button type="button" data-x="close">Close</button></form>`;
+ let tab="home",data={},pushed=false,home=false;
+ const IC={home:"M3 11l9-8 9 8v10h-6v-6H9v6H3z",users:"M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M16 3.5a4 4 0 0 1 0 7.5M18 15c2.500.8 4 3 4 6",log:"M4 4h16v16H4zM8 9h8M8 13h8M8 17h5",price:"M7 5h10M7 9h10M7 5c8 0 8 8 0 8l8 7",back:"M10 6l-6 6 6 6M4 12h16",reload:"M20 11a8 8 0 1 0-2.300 6.700M20 5v6h-6",out:"M15 4h5v16h-5M10 8l-4 4 4 4M6 12h10",lock:"M6 11h12v10H6zM8 11V8a4 4 0 0 1 8 0v3"};
+ const ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
+ const logoSvg=id=>document.querySelector("header .logo svg")?.outerHTML.replace(/lgH/g,id)||"";
+ const TABS=[["home","Overview"],["users","Users"],["log","Activity"],["price","Prices"]];
+ // the phone's Back button closes the panel before it does anything else
+ addEventListener("popstate",e=>{if(!pushed)return;pushed=false;e.stopImmediatePropagation();adm.hidden=true;document.body.classList.remove("adm-open");sync();if(home){home=false;go("dash")}});
+ function show(){clearHash();adm.hidden=false;document.body.classList.add("adm-open");if(!pushed){history.pushState({v:viewNow()||"dash",adm:1},"");pushed=true}}
+ function leave(toHome){wantAdmin=false;home=!!toHome;adm.hidden=true;document.body.classList.remove("adm-open");gate.classList.remove("owner");clearHash();if(pushed)history.back();else{sync();if(toHome)go("dash")}}
+ async function openAdmin(){card.hidden=true;wantAdmin=true;if(!ses){ownerLogin();return}await loadMe();if(!ses){ownerLogin();return}wantAdmin=false;gate.hidden=true;gate.classList.remove("owner");show();
+  if(!me?.is_admin){adm.innerHTML=`<div class="akey"><form class="acard" id="akF"><div class="ashield">${ic("lock")}</div><h2>Owner verification</h2><p class="mut">Logged in as ${esc(me?.email)}. Enter your admin key once to make this account the owner.</p><input id="akC" type="password" autocomplete="off" autocapitalize="characters" placeholder="ASP-XXXX-XXXX-XXXX" aria-label="Admin key"><p id="akE" role="alert"></p><button class="pri">Unlock admin panel</button><button type="button" data-x="public">${ic("back")} Back to Public Portal</button></form></div>`;
    $("akF").onsubmit=async e=>{e.preventDefault();try{if(await rpc("asp_claim_admin",{p_code:$("akC").value})){await loadMe();sync();openAdmin()}else $("akE").textContent="Wrong key"}catch(x){$("akE").textContent=x.message}};return}
   load()}
- async function load(){adm.innerHTML=shell('<p class="mut">Loading&hellip;</p>');
+ function ownerLogin(){showGate();setMode("in");gate.classList.add("owner");$("auX").hidden=false}
+ $("auX").onclick=()=>{gate.hidden=true;gate.classList.remove("owner");wantAdmin=false;clearHash();if(need())showGate()};
+ async function load(){const first=!data.o;if(first)adm.innerHTML=shell('<div class="askel"><i></i><i></i><i></i><i></i></div>');adm.classList.add("loading");
   try{const[o,u,e,p]=await Promise.all([rpc("asp_admin_overview"),rpc("asp_admin_users"),rpc("asp_admin_events"),rpc("asp_public")]);data={o,u,e};pub=p;put("aspPub",p);draw()}
-  catch(x){adm.innerHTML=shell('<p>'+esc(x.message)+'</p><button type="button" class="pri" data-x="reload">Try again</button>')}}
- const shell=body=>`<div class="abox"><div class="ahead"><b>Admin Panel</b><span><button type="button" data-x="reload">&#8635; Refresh</button><button type="button" data-x="close">&#10005; Close</button></span></div><div class="atab">${[["home","Overview"],["users","Users"],["log","Activity"],["price","Prices"]].map(([k,n])=>`<button type="button" data-t="${k}" class="${k===tab?"on":""}">${n}</button>`).join("")}</div><div class="abody">${body}</div></div>`;
+  catch(x){adm.innerHTML=shell(`<div class="apanelbox"><p>${esc(x.message)}</p><button type="button" class="pri" data-x="reload">Try again</button></div>`)}
+  adm.classList.remove("loading")}
+ const navBtns=()=>TABS.map(([k,n])=>`<button type="button" data-t="${k}" class="${k===tab?"on":""}"${k===tab?' aria-current="page"':""}>${ic(k)}<span>${n}</span></button>`).join("");
+ const shell=body=>`<div class="ashell">
+  <div class="aside"><div class="abrand">${logoSvg("lgB")}<div><b>ASP Admin</b><small>Owner panel</small></div></div><div class="atab" role="navigation" aria-label="Admin">${navBtns()}</div>
+   <div class="afoot"><button type="button" class="apub" data-x="public">${ic("back")}<span>Back to Public Portal</span></button><button type="button" class="aout" data-x="logout">${ic("out")}<span>Log out</span></button></div></div>
+  <div class="amain"><div class="ahead">${logoSvg("lgC")}<div class="atitle"><h1>${TABS.find(t=>t[0]===tab)[1]}</h1><small>${esc(me?.name||me?.email)}</small></div><button type="button" class="around" data-x="reload" aria-label="Refresh">${ic("reload")}</button><button type="button" class="apubm" data-x="public">${ic("back")}<span>Public Portal</span></button></div>
+   <div class="abody">${body}</div></div>
+  <div class="abar" role="navigation" aria-label="Admin">${navBtns()}</div></div>`;
  const when=d=>new Date(d).toLocaleString("en-IN",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
+ const initial=x=>esc((x.name||x.email||"?").trim().charAt(0).toUpperCase());
+ const who=x=>x.name||x.mobile?x.name||x.mobile:"Visitor";
+ const what=x=>x.kind==="pan"?"Opened PAN Card link":nameOf(x.item);
+ const stat=(tone,icon,v,n)=>`<div class="astat ${tone}"><i>${ic(icon)}</i><strong>${v}</strong><span>${n}</span></div>`;
+ const empty=(t,d)=>`<div class="aempty"><b>${t}</b><p class="mut">${d}</p></div>`;
  function draw(){const{o,u,e}=data;let h="";
-  if(tab==="home")h=`<div class="astats">${[["PAN link taps",o.pan_total],["PAN taps today",o.pan_today],["Jobs today",o.jobs_today],["Work today",rs(o.value_today)],["All work",rs(o.value_total)],["Received",rs(o.paid_total)],["Still to receive",rs(o.value_total-o.paid_total)],["Users",o.users]].map(([n,v])=>`<div><strong>${v}</strong><span>${n}</span></div>`).join("")}</div>
-   <label class="asw"><input type="checkbox" id="adReq" ${o.require_login?"checked":""}> Login is required to use the website</label>`;
-  if(tab==="users")h=`<input id="adQ" type="search" placeholder="Search name, mobile or email"><div id="adList">${u.map(x=>`<article data-id="${x.id}" data-s="${esc((x.name+" "+x.mobile+" "+x.email).toLowerCase())}"><div><b>${esc(x.name||"(no name)")}</b>${x.is_admin?" <em>Owner</em>":""}${x.blocked?' <em class="bad">Blocked</em>':""}<small>${esc(x.mobile)} &middot; ${esc(x.email)}<br>Joined ${when(x.joined)}</small></div>
-    <p>PAN taps <b>${x.pan}</b> &middot; Jobs <b>${x.jobs}</b> &middot; Total <b>${rs(x.total)}</b> &middot; Paid <b>${rs(x.paid)}</b> &middot; Due <b class="due2">${rs(x.total-x.paid)}</b></p>
-    ${x.is_admin?"":`<span><button type="button" data-u="pay">Add payment</button><button type="button" data-u="block">${x.blocked?"Unblock":"Block"}</button><button type="button" data-u="pass">New password</button><button type="button" data-u="del" class="bad">Delete</button></span>`}</article>`).join("")||"<p>No users yet.</p>"}</div>`;
-  if(tab==="log")h=`<div class="atable"><table><thead><tr><th>When</th><th>Who</th><th>What</th><th>Price</th></tr></thead><tbody>${e.map(x=>`<tr><td>${when(x.at)}</td><td>${x.name||x.mobile?esc(x.name)+"<small>"+esc(x.mobile)+"</small>":"Visitor (not logged in)"}</td><td>${esc(x.kind==="pan"?"Opened PAN Card link":nameOf(x.item))}</td><td>${x.kind==="pan"?"-":rs(x.price)}</td></tr>`).join("")||'<tr><td colspan="4">Nothing yet.</td></tr>'}</tbody></table></div>`;
-  if(tab==="price")h=`<p class="mut">Write the price in rupees. 0 means free. Change it whenever you like.</p><div class="arow"><input id="adAll" type="number" min="0" placeholder="One price"><button type="button" data-x="cards">Put on all card tools</button></div><div id="adPr">${allItems().map(([i,n])=>`<label><span>${esc(n)}</span><input type="number" min="0" max="100000" inputmode="numeric" data-i="${esc(i)}" value="${Number(pub?.prices?.[i]||0)}"></label>`).join("")}</div><button type="button" class="pri asave" data-x="save">Save prices</button>`;
-  adm.innerHTML=shell(h);
+  if(tab==="home"){const dues=u.filter(x=>x.total-x.paid>0).sort((a,b)=>(b.total-b.paid)-(a.total-a.paid)).slice(0,5);
+   h=`<div class="astats">${stat("t1","log",o.pan_total,"PAN link taps")}${stat("t1","log",o.pan_today,"PAN taps today")}${stat("t2","users",o.users,"Users")}${stat("t2","home",o.jobs_today,"Jobs today")}${stat("t3","price",rs(o.value_today),"Work today")}${stat("t3","price",rs(o.value_total),"All work")}${stat("t4","price",rs(o.paid_total),"Received")}${stat("t5","price",rs(o.value_total-o.paid_total),"Still to receive")}</div>
+   <label class="asw"><span><b>Login required</b><small>Visitors must log in before using the tools</small></span><input type="checkbox" id="adReq" role="switch" ${o.require_login?"checked":""}></label>
+   <div class="acols"><section class="apanelbox"><h3>Latest activity</h3>${e.slice(0,6).map(x=>`<div class="aline"><span><b>${esc(who(x))}</b><small>${esc(what(x))}</small></span><time>${when(x.at)}</time></div>`).join("")||empty("Nothing yet","PAN taps and finished jobs will show here.")}</section>
+   <section class="apanelbox"><h3>Money to receive</h3>${dues.map(x=>`<div class="aline"><span><b>${esc(x.name||x.email)}</b><small>${esc(x.email)}</small></span><em>${rs(x.total-x.paid)}</em></div>`).join("")||empty("All clear","Nobody owes anything.")}</section></div>`}
+  if(tab==="users")h=`<input id="adQ" type="search" placeholder="Search name or email" aria-label="Search users"><div id="adList">${u.map(x=>`<article data-id="${x.id}" data-s="${esc((x.name+" "+x.mobile+" "+x.email).toLowerCase())}"><div class="auser"><i>${initial(x)}</i><div><b>${esc(x.name||"(no name)")}</b>${x.is_admin?" <em>Owner</em>":""}${x.blocked?' <em class="bad">Blocked</em>':""}<small>${esc(x.email)}</small><small>Joined ${when(x.joined)}</small></div></div>
+    <dl><div><dt>PAN taps</dt><dd>${x.pan}</dd></div><div><dt>Jobs</dt><dd>${x.jobs}</dd></div><div><dt>Total</dt><dd>${rs(x.total)}</dd></div><div><dt>Paid</dt><dd>${rs(x.paid)}</dd></div><div><dt>Due</dt><dd class="due2">${rs(x.total-x.paid)}</dd></div></dl>
+    ${x.is_admin?"":`<span class="aacts"><button type="button" data-u="pay">Add payment</button><button type="button" data-u="block">${x.blocked?"Unblock":"Block"}</button><button type="button" data-u="pass">New password</button><button type="button" data-u="del" class="bad">Delete</button></span>`}</article>`).join("")||empty("No users yet","People appear here when they sign up.")}</div>`;
+  if(tab==="log")h=e.length?`<div class="atable"><table><thead><tr><th>When</th><th>Who</th><th>What</th><th>Price</th></tr></thead><tbody>${e.map(x=>`<tr><td data-h="When">${when(x.at)}</td><td data-h="Who">${x.name||x.mobile?esc(x.name)+"<small>"+esc(x.mobile)+"</small>":"Visitor (not logged in)"}</td><td data-h="What">${esc(what(x))}</td><td data-h="Price">${x.kind==="pan"?"-":rs(x.price)}</td></tr>`).join("")}</tbody></table></div>`:empty("Nothing yet","PAN taps and finished jobs will show here.");
+  if(tab==="price")h=`<p class="mut">Price in rupees. 0 means free.</p><div class="arow"><input id="adAll" type="number" min="0" inputmode="numeric" placeholder="One price" aria-label="One price for all card tools"><button type="button" data-x="cards">Put on all card tools</button></div><div id="adPr">${allItems().map(([i,n])=>`<label><span>${esc(n)}</span><b>&#8377;</b><input type="number" min="0" max="100000" inputmode="numeric" data-i="${esc(i)}" value="${Number(pub?.prices?.[i]||0)}"></label>`).join("")}</div><button type="button" class="pri asave" data-x="save">Save prices</button>`;
+  const y=adm.querySelector(".amain")?.dataset.tab===tab?adm.querySelector(".amain").scrollTop:0;
+  adm.innerHTML=shell(h);const main=adm.querySelector(".amain");main.dataset.tab=tab;main.scrollTop=y;
   const q=$("adQ");if(q)q.oninput=()=>adm.querySelectorAll("#adList article").forEach(a=>a.hidden=!a.dataset.s.includes(q.value.toLowerCase()));
   const r=$("adReq");if(r)r.onchange=()=>act("asp_admin_require_login",{p_on:r.checked},r.checked?"Login is now required":"Website is open to everyone")}
- async function act(fn,args,okText){try{await rpc(fn,args);toast(okText);await load()}catch(x){toast(x.message);await load()}}
+ async function act(fn,args,okText){try{await rpc(fn,args);toast(okText)}catch(x){toast(x.message)}await load()}
  adm.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;const{x,t,u}=b.dataset;
-  if(x==="close"){adm.hidden=true;clearHash();sync()}else if(x==="reload")load();else if(t){tab=t;draw()}
-  else if(x==="cards"){const v=$("adAll").value;if(v!=="")adm.querySelectorAll('#adPr input[data-i^="card:"]').forEach(i=>i.value=v)}
+  if(x==="public")leave(true);else if(x==="logout"){leave(true);logout()}else if(x==="reload")load();else if(t){tab=t;draw()}
+  else if(x==="cards"){const v=$("adAll").value;if(v==="")return toast("Write a price first");adm.querySelectorAll('#adPr input[data-i^="card:"]').forEach(i=>i.value=v);toast("Now press Save prices")}
   else if(x==="save"){const p={};adm.querySelectorAll("#adPr input").forEach(i=>p[i.dataset.i]=Math.max(0,Math.min(100000,Number(i.value)||0)));act("asp_admin_set_prices",{p_prices:p},"Prices saved")}
-  else if(u){const id=b.closest("article").dataset.id,who=data.u.find(z=>z.id===id);
-   if(u==="pay"){const v=Number(prompt("Money received from "+who.name+" (rupees)",Math.max(0,who.total-who.paid)));if(v)act("asp_admin_payment",{p_user:id,p_amount:v},"Payment added")}
-   if(u==="block")act("asp_admin_block",{p_user:id,p_on:!who.blocked},who.blocked?"Unblocked":"Blocked");
-   if(u==="pass"){const v=prompt("New password for "+who.name+" (at least 6 characters)");if(v)act("asp_admin_password",{p_user:id,p_password:v},"Password changed")}
-   if(u==="del"&&confirm("Delete "+who.name+" for good?"))act("asp_admin_delete",{p_user:id},"User deleted")}});
+  else if(u){const id=b.closest("article").dataset.id,w=data.u.find(z=>z.id===id);
+   if(u==="pay"){const v=Number(prompt("Money received from "+w.name+" (rupees)",Math.max(0,w.total-w.paid)));if(v)act("asp_admin_payment",{p_user:id,p_amount:v},"Payment added")}
+   if(u==="block")act("asp_admin_block",{p_user:id,p_on:!w.blocked},w.blocked?"Unblocked":"Blocked");
+   if(u==="pass"){const v=prompt("New password for "+w.name+" (at least 6 characters)");if(v)act("asp_admin_password",{p_user:id,p_password:v},"Password changed")}
+   if(u==="del"&&confirm("Delete "+w.name+" for good?"))act("asp_admin_delete",{p_user:id},"User deleted")}});
  window.aspAdmin=openAdmin;
 
  // ---- start ----
@@ -2031,5 +2129,5 @@ if(matchMedia("(max-width:760px)").matches){$("q").placeholder="Search any tool"
  new MutationObserver(sync).observe(P,{attributes:true,attributeFilter:["data-at"]});sync();
  const onPage=()=>document.body.classList.toggle("stepping",!P.classList.contains("hide"));new MutationObserver(onPage).observe(P,{attributes:true,attributeFilter:["class"]});onPage()}
 </script>
-<script>window.ASP_VERSION="37709db1c0"</script></body>
+<script>window.ASP_VERSION="7cab36dedc"</script></body>
 </html>
