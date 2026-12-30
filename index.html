@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><script src="config.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ASP Card Studio - Card Crop, Passport Photo and PVC Print</title>
@@ -429,6 +429,43 @@ body.dark .btab,[data-theme=dark] .btab{background:#ffffff14}
 @media screen and (max-width:760px){#bdrop{padding:34px 14px}#bgc{max-height:46vh}.bview,.bpanel{padding:10px}.btags{margin:10px 0}}
 @keyframes scan{from{top:-64px}to{top:100%}}@keyframes bob{50%{transform:translateY(-7px)}}
 @media (prefers-reduced-motion:reduce){#bscan i,#bdrop i{animation:none}}
+</style>
+<style>
+#auth,#ablock,#amine{position:fixed;inset:0;z-index:990;display:flex;padding:16px;overflow:auto;background:radial-gradient(circle at 50% 20%,#263a9e,#111a56 50%,#070b2b)}
+#amine{background:#070b2bcc}#auth[hidden],#ablock[hidden],#amine[hidden],#apanel[hidden],#aprice[hidden],#auX[hidden]{display:none!important}
+.acard{position:relative;margin:auto;width:100%;max-width:370px;background:var(--card,#fff);color:var(--ink,#151a36);border-radius:26px;padding:22px;display:grid;gap:10px;text-align:center;box-shadow:0 30px 70px #0009;animation:rise .45s ease both}
+.acard h2,.acard p{margin:0}
+.orbs{position:absolute;inset:0;overflow:hidden;pointer-events:none}.orbs i{position:absolute;border-radius:50%;border:2px solid #ffd43b44;animation:orb 9s ease-in-out infinite}
+.orbs i:nth-child(1){width:220px;height:220px;left:-70px;top:-50px}.orbs i:nth-child(2){width:120px;height:120px;right:-30px;top:18%;animation-delay:-3s;background:#ffd43b14}.orbs i:nth-child(3){width:300px;height:300px;right:-120px;bottom:-110px;animation-delay:-5s}.orbs i:nth-child(4){width:80px;height:80px;left:8%;bottom:12%;animation-delay:-7s;background:#4c6ef533}
+.aring{position:relative;width:112px;height:112px;margin:0 auto;display:grid;place-items:center}
+.aring i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#f59f00,#fff3bf,#f59f0000 40%,#4c6ef5 65%,#f59f00);-webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,#0000 calc(100% - 5px),#000 calc(100% - 4px));animation:spTurn 2.4s linear infinite}
+.aring i+i{inset:-9px;opacity:.45;animation:spTurn 4s linear infinite reverse}
+#auth.busy .aring i{animation-duration:.6s}.aring span{width:88px;height:88px}.aring .lg{width:100%;height:100%;border-radius:50%}
+.atabs{display:grid;grid-template-columns:1fr 1fr;background:#eef0f8;border-radius:999px;padding:4px}.atabs button{border:0;background:none;box-shadow:none;border-radius:999px;color:#4a5170;font-weight:700}.atabs button.on{background:linear-gradient(110deg,#1f3fae,#6d3fd6);color:#fff}
+#auF{display:grid;gap:10px;text-align:left}#auF label{display:grid;gap:4px;font-size:.78rem;font-weight:700}#auF input{width:100%;font-size:1rem}
+#auth:not(.signup) .up-only{display:none}.eye{display:flex;gap:6px}.eye button{flex:none}
+#auErr,#akE{color:#c62828;font-weight:700;font-size:.82rem;min-height:1.1em;text-align:center}#auGo{min-height:48px;font-size:1rem;border-radius:999px}
+#auF.shake{animation:shake .35s}#auPan{font-size:.82rem;font-weight:700;color:#c2410c}
+#acct{font-weight:700;border-radius:999px;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#aprice{display:inline-block;margin:0 0 10px;padding:6px 14px;border-radius:999px;background:#fff4cc;color:#7a4b00;font-weight:800;font-size:.85rem}
+.due{font-size:2.4rem;color:#c2410c}
+#apanel{position:fixed;inset:0;z-index:995;background:var(--bg,#f5f6fb);display:flex;flex-direction:column;overflow:auto}#apanel>form{margin:auto;max-width:360px}#akC{text-align:center;letter-spacing:.1em}
+.abox{width:100%;max-width:900px;margin:0 auto}.abox .ahead{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;background:linear-gradient(110deg,#111a56,#263a9e);color:#fff;z-index:2}.abox .ahead span{display:flex;gap:6px}.abox .ahead button{background:#ffffff22;color:#fff;border-color:#ffffff33}
+.abox .atab{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px}.abox .atab button.on{background:#1f3fae;color:#fff}.abody{padding:8px 12px 40px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.astats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.astats div{background:var(--card,#fff);border-radius:16px;padding:14px;border-top:4px solid #f59f00;box-shadow:0 4px 12px #1a1f4a14}.astats strong{display:block;font-size:1.5rem}.astats span{font-size:.76rem;color:#6b7290}
+.asw{display:flex;gap:10px;align-items:center;font-weight:700}
+#adList{display:grid;gap:10px}#adList article{background:var(--card,#fff);border-radius:16px;padding:12px;display:grid;gap:8px}#adList article[hidden]{display:none}#adList small{display:block;color:#6b7290;overflow-wrap:anywhere}#adList p{margin:0;font-size:.82rem}#adList span{display:flex;flex-wrap:wrap;gap:6px}#adList em{font-style:normal;font-size:.68rem;background:#e7f8ee;color:#11693b;border-radius:8px;padding:2px 7px}#adList .bad{color:#c62828}#adList em.bad{background:#fde8e8}.due2{color:#c2410c}
+.atable{overflow-x:auto;background:var(--card,#fff);border-radius:16px}.atable table{width:100%;font-size:.8rem;border-collapse:collapse}.atable th,.atable td{text-align:left;padding:8px;border-bottom:1px solid #e6e8f4;vertical-align:top}.atable small{display:block;color:#6b7290}
+.arow{display:flex;gap:8px}.arow input{width:130px}
+#adPr{display:grid;gap:6px}#adPr label{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card,#fff);border-radius:12px;padding:8px 12px;font-size:.86rem}#adPr input{width:96px;flex:none;text-align:right}
+.asave{position:sticky;bottom:10px;min-height:48px}
+body.dark .atabs{background:#ffffff14}
+#auth input,#apanel input[type=search],#apanel input[type=password],#apanel input[type=number],#akC{border:1.5px solid #d5d9ec;border-radius:12px;padding:11px 12px;background:var(--card,#fff);color:inherit;font:inherit;min-height:44px;min-width:0}
+#auth input:focus,#apanel input:focus{outline:3px solid #1f3fae33;border-color:#1f3fae}#adQ{width:100%}
+@media screen and (max-width:760px){header .row{flex-wrap:nowrap;gap:6px!important}#acct,#theme{white-space:nowrap;padding:8px 10px;font-size:.78rem;min-height:36px}}
+@media print{#auth,#ablock,#amine,#apanel,#aprice{display:none!important}}
+@keyframes orb{50%{transform:translateY(26px) scale(1.08)}}@keyframes shake{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+@media (prefers-reduced-motion:reduce){.orbs i,.aring i,.acard{animation:none!important}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="app-192.png"><link rel="apple-touch-icon" href="app-mask-512.png"><meta name="theme-color" content="#0b123a"></head>
 <body>
@@ -1625,6 +1662,11 @@ addEventListener("beforeinstallprompt",e=>{e.preventDefault();installAsk=e;if($(
  fields.forEach(f=>{if(saved[f.dataset.r])f.value=saved[f.dataset.r];f.addEventListener("input",()=>put("aspResume",Object.fromEntries(fields.map(o=>[o.dataset.r,o.value]))))});
  const b=document.createElement("button");b.type="button";b.textContent="New customer (clear form)";b.onclick=()=>{if(!confirm("Clear the whole resume form?"))return;fields.forEach(f=>f.value="");put("aspResume",{});rimg="";$("rphoto").value="";$("rphoto").dispatchEvent(new Event("cleared"));resume()};$("rp").after(b);resume()}
 
+// a newer version of the website: offer it instead of staying on the old one
+if(location.protocol.startsWith("http")){const check=async()=>{try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
+   if(window.ASP_VERSION&&v&&v!==ASP_VERSION&&!$("newver")){const b=document.createElement("button");b.id="newver";b.type="button";b.textContent="New version ready \u2013 tap to update";b.onclick=()=>location.reload();b.style.cssText="position:fixed;left:50%;transform:translateX(-50%);top:10px;z-index:1000;background:#f59f00;color:#111;font-weight:800;border-radius:999px;padding:10px 18px;white-space:nowrap";document.body.appendChild(b)}}catch{}};
+ addEventListener("visibilitychange",()=>{if(!document.hidden)check()});setTimeout(check,6000)}
+
 // ===== Background Remover: finds out what was uploaded, then removes the background =====
 // what is in the picture?  person | sign (writing) | object (logo or thing on a plain backdrop) | clear (already cut out)
 function lookAt(img){const k=Math.min(1,480/Math.max(img.width,img.height)),w=Math.max(8,Math.round(img.width*k)),h=Math.max(8,Math.round(img.height*k)),s=scaled(img,w,h).getContext("2d").getImageData(0,0,w,h).data,N=w*h;
@@ -1769,20 +1811,142 @@ function lookAt(img){const k=Math.min(1,480/Math.max(img.width,img.height)),w=Ma
  $("bpass").onclick=need(()=>{const cv=white(result(true));reset();stats();go("photo");setBg("");let p=cv;try{p=frameFace(cv)}catch{}pcx=.5;pcy=.35;$("pz").value=1;newPhoto(p)});
 })();
 
+// ===== Accounts, prices and the owner's panel. Switches on once config.js holds the two Supabase values =====
+(()=>{const CF=window.ASP_CLOUD||{},URL_=String(CF.url||"").trim().replace(/\/+$/,"").replace(/\/rest\/v1$/,""),KEY=String(CF.key||"").trim();
+ if(!/^https:\/\/\S+/.test(URL_)||!KEY)return;
+ const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},put=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
+ let ses=get("aspSes",null),me=get("aspMe",null),pub=get("aspPub",null),mode="in",wantAdmin=false;
+ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),rs=n=>"\u20B9"+Number(n||0).toLocaleString("en-IN");
+ async function req(path,body,auth){const h={apikey:KEY,"Content-Type":"application/json"};if(auth&&ses)h.Authorization="Bearer "+ses.access_token;
+  let r;try{r=await fetch(URL_+path,{method:"POST",headers:h,body:JSON.stringify(body||{}),cache:"no-store",keepalive:path.endsWith("asp_log")})}catch{const e=new Error("No internet");e.offline=true;throw e}
+  const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch{}
+  if(!r.ok){const e=new Error(j&&(j.msg||j.message||j.error_description||j.error)||"Server error "+r.status);e.status=r.status;throw e}return j}
+ const keep=s=>{ses=s?{access_token:s.access_token,refresh_token:s.refresh_token,until:Date.now()+(s.expires_in||3600)*1000}:null;put("aspSes",ses);if(!s){me=null;put("aspMe",null)}};
+ let renewing=null;
+ async function fresh(){if(!ses||Date.now()<ses.until-60000)return;renewing=renewing||req("/auth/v1/token?grant_type=refresh_token",{refresh_token:ses.refresh_token}).then(keep).catch(e=>{if(!e.offline&&e.status<500)keep(null)}).finally(()=>renewing=null);await renewing}
+ const rpc=async(fn,args)=>{await fresh();return req("/rest/v1/rpc/"+fn,args,true)};
+
+ // ---- login and sign up ----
+ const gate=document.createElement("div");gate.id="auth";gate.hidden=true;
+ gate.innerHTML=`<div class="orbs" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="acard" role="dialog" aria-modal="true" aria-labelledby="auT">
+  <div class="aring" aria-hidden="true"><i></i><i></i><span>${document.querySelector("header .logo svg")?.outerHTML.replace(/lgH/g,"lgA")||""}</span></div>
+  <h2 id="auT">ASP Card Studio</h2><p id="auSub">Apna Service Point</p>
+  <div class="atabs" id="auTabs"><button type="button" data-m="in" class="on">Log in</button><button type="button" data-m="up">Sign up</button></div>
+  <form id="auF" novalidate>
+   <label class="up-only">Full name<input id="auName" autocomplete="name" maxlength="60"></label>
+   <label class="up-only">Mobile number<input id="auMob" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10"></label>
+   <label>Email<input id="auMail" type="email" autocomplete="email"></label>
+   <label>Password<span class="eye"><input id="auPass" type="password" autocomplete="current-password"><button type="button" id="auEye">Show</button></span></label>
+   <p id="auErr" role="alert"></p>
+   <button class="pri" id="auGo">Log in</button>
+   <p class="up-only mut">The shop owner can see your name, mobile number and which services you use.</p>
+  </form>
+  <a id="auPan" href="https://www.asponline.in/" target="_blank" rel="noopener">Open PAN Card without login &#8594;</a>
+  <button type="button" id="auX">Close</button></div>`;
+ const blocked=document.createElement("div");blocked.id="ablock";blocked.hidden=true;blocked.innerHTML='<div class="acard"><h2>Account blocked</h2><p>Please contact the shop owner.</p><button type="button" class="pri" id="abOut">Log out</button></div>';
+ const adm=document.createElement("div");adm.id="apanel";adm.hidden=true;
+ document.body.append(gate,blocked,adm);
+ const setMode=m=>{mode=m;gate.classList.toggle("signup",m==="up");gate.querySelectorAll("[data-m]").forEach(b=>b.classList.toggle("on",b.dataset.m===m));$("auGo").textContent=m==="up"?"Create account":"Log in";$("auPass").autocomplete=m==="up"?"new-password":"current-password";$("auErr").textContent=""};
+ const need=()=>!!(pub&&pub.require_login)&&!ses;
+ function showGate(){gate.hidden=false;$("auX").hidden=need();setMode(mode)}
+ function sync(){if(need())showGate();else if(!wantAdmin)gate.hidden=true;else $("auX").hidden=false;blocked.hidden=!(ses&&me&&me.blocked&&!me.is_admin);acct.textContent=ses?(me&&me.name?me.name.split(" ")[0]:"Account"):"Log in";chip()}
+ gate.querySelector(".atabs").onclick=e=>{const b=e.target.closest("[data-m]");if(b)setMode(b.dataset.m)};
+ $("auEye").onclick=()=>{const p=$("auPass");p.type=p.type==="password"?"text":"password";$("auEye").textContent=p.type==="password"?"Show":"Hide"};
+ $("auX").onclick=()=>{gate.hidden=true;wantAdmin=false;clearHash()};
+ $("auF").onsubmit=async e=>{e.preventDefault();const mail=$("auMail").value.trim(),pw=$("auPass").value,name=$("auName").value.trim(),mob=$("auMob").value.replace(/\D/g,""),err=t=>{$("auErr").textContent=t;$("auF").classList.remove("shake");void $("auF").offsetWidth;$("auF").classList.add("shake")};
+  if(mode==="up"&&name.length<2)return err("Write your name");if(mode==="up"&&!/^[6-9]\d{9}$/.test(mob))return err("Write a 10-digit mobile number");if(!/^\S+@\S+\.\S+$/.test(mail))return err("Write a correct email");if(pw.length<6)return err("Password needs at least 6 characters");
+  $("auGo").disabled=true;gate.classList.add("busy");$("auErr").textContent="";
+  try{const r=mode==="up"?await req("/auth/v1/signup",{email:mail,password:pw,data:{name,mobile:mob}}):await req("/auth/v1/token?grant_type=password",{email:mail,password:pw});
+   if(!r.access_token){setMode("in");err("Account made. Open the link sent to your email, then log in.");return}
+   keep(r);await loadMe();$("auPass").value="";sync();if(wantAdmin){gate.hidden=true;openAdmin()}else toast("Welcome"+(me&&me.name?", "+me.name:""))}
+  catch(x){err(/invalid login|invalid_grant|credentials/i.test(x.message)?"Email or password is wrong":/already|registered/i.test(x.message)?"This email already has an account. Log in.":x.message)}
+  finally{$("auGo").disabled=false;gate.classList.remove("busy")}};
+ async function loadMe(){if(!ses)return;try{const m=await rpc("asp_me");if(m){me=m;put("aspMe",m)}else keep(null)}catch(e){if(e.status===401)keep(null)}}
+ const logout=async()=>{try{await fresh();await req("/auth/v1/logout",{},true)}catch{}keep(null);adm.hidden=true;wantAdmin=false;clearHash();setMode("in");sync()};
+ $("abOut").onclick=logout;
+
+ // ---- account button and my account ----
+ const acct=document.createElement("button");acct.type="button";acct.id="acct";const head=$("theme").parentElement;head.insertBefore(acct,$("theme"));
+ const card=document.createElement("div");card.id="amine";card.hidden=true;document.body.appendChild(card);
+ acct.onclick=async()=>{if(!ses){showGate();$("auX").hidden=false;return}await loadMe();sync();if(!ses)return;
+  card.innerHTML=`<div class="acard"><h2>${esc(me?.name||"My account")}</h2><p class="mut">${esc(me?.mobile)} &middot; ${esc(me?.email)}</p>${me?.is_admin?'<button type="button" class="pri" data-a="admin">Open admin panel</button>':`<p>Amount to pay</p><strong class="due">${rs(me?.due)}</strong>`}<button type="button" data-a="out">Log out</button><button type="button" data-a="x">Close</button></div>`;card.hidden=false};
+ card.onclick=e=>{const a=e.target.closest("[data-a]")?.dataset.a;if(a||e.target===card)card.hidden=true;if(a==="out")logout();if(a==="admin")openAdmin()};
+
+ // ---- price of the tool that is open, and counting each finished job once ----
+ const ITEMS={photo:"Passport Photo",bgr:"Background Remover",resize:"Photo & Sign Resizer",topdf:"Image to PDF",resume:"Resume Maker",school:"ID Card Maker",sheet:"PVC Sheet Printing",anyf:"Print Any File"};
+ const allItems=()=>[...Object.entries(ITEMS),...TOOLS.map(t=>["card:"+t.n,t.n])];
+ const nameOf=i=>ITEMS[i]||i.replace(/^card:/,"");
+ const viewNow=()=>document.querySelector("section.view:not(.hide)")?.id;
+ const itemNow=()=>{const v=viewNow();return v==="work"?tool&&"card:"+tool.n:v==="pvcpage"?"sheet":ITEMS[v]?v:null};
+ const price=document.createElement("div");price.id="aprice";price.hidden=true;document.body.appendChild(price);
+ function chip(){const i=itemNow(),p=i&&pub?.prices?.[i];price.hidden=!(p>0);if(p>0){price.textContent="Price "+rs(p);const s=document.querySelector("section.view:not(.hide)");if(s&&price.parentElement!==s)s.prepend(price)}}
+ {const base=go;go=v=>{base(v);job++;chip()}}
+ let job=1,anyJob=false;const done=new Set();
+ const OUT="pvc printPvc dla4 printA4 dlf dlb pdl pprint zdl zprint tdl tprint rp a4b pvcAll spdf sprint sa4 bpng bjpg bprint bshare".split(" ");
+ async function record(item){const k=item+"#"+job;if(done.has(k)||me?.is_admin)return;done.add(k);const q=get("aspQueue",[]);q.push({p_kind:"use",p_item:item});put("aspQueue",q.slice(-200));flush()}
+ let flushing=false;
+ async function flush(){if(flushing)return;flushing=true;let q;while((q=get("aspQueue",[])).length){try{await rpc("asp_log",q[0])}catch(e){if(e.offline||e.status>=500)break}put("aspQueue",get("aspQueue",[]).slice(1))}flushing=false}
+ addEventListener("change",e=>{if(e.target.type==="file"){job++;anyJob=e.target.id==="anyf"}},true);addEventListener("drop",()=>job++,true);
+ addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;
+  if(OUT.includes(b.id)){const i=itemNow();if(i)record(i)}else if(anyJob&&(b.id==="pvPrint"||b.id==="pvPdf"))record("anyf")},true);
+ window.aspPan=()=>{if(!me?.is_admin)rpc("asp_log",{p_kind:"pan",p_item:"PAN Card link"}).catch(()=>{})};
+
+ // ---- admin panel ----
+ const clearHash=()=>{if(location.hash==="#admin")history.replaceState(history.state,"",location.pathname+location.search)};
+ let tab="home",data={};
+ async function openAdmin(){card.hidden=true;wantAdmin=true;if(!ses){showGate();$("auX").hidden=need();return}await loadMe();if(!ses){showGate();return}wantAdmin=false;gate.hidden=true;adm.hidden=false;
+  if(!me?.is_admin){adm.innerHTML=`<form class="acard" id="akF"><h2>Admin key</h2><p>Logged in as ${esc(me?.email)}. Enter your admin key to make this account the owner.</p><input id="akC" type="password" autocomplete="off" autocapitalize="characters" aria-label="Admin key"><p id="akE" role="alert"></p><button class="pri">Unlock</button><button type="button" data-x="close">Close</button></form>`;
+   $("akF").onsubmit=async e=>{e.preventDefault();try{if(await rpc("asp_claim_admin",{p_code:$("akC").value})){await loadMe();sync();openAdmin()}else $("akE").textContent="Wrong key"}catch(x){$("akE").textContent=x.message}};return}
+  load()}
+ async function load(){adm.innerHTML=shell('<p class="mut">Loading&hellip;</p>');
+  try{const[o,u,e,p]=await Promise.all([rpc("asp_admin_overview"),rpc("asp_admin_users"),rpc("asp_admin_events"),rpc("asp_public")]);data={o,u,e};pub=p;put("aspPub",p);draw()}
+  catch(x){adm.innerHTML=shell('<p>'+esc(x.message)+'</p><button type="button" class="pri" data-x="reload">Try again</button>')}}
+ const shell=body=>`<div class="abox"><div class="ahead"><b>Admin Panel</b><span><button type="button" data-x="reload">&#8635; Refresh</button><button type="button" data-x="close">&#10005; Close</button></span></div><div class="atab">${[["home","Overview"],["users","Users"],["log","Activity"],["price","Prices"]].map(([k,n])=>`<button type="button" data-t="${k}" class="${k===tab?"on":""}">${n}</button>`).join("")}</div><div class="abody">${body}</div></div>`;
+ const when=d=>new Date(d).toLocaleString("en-IN",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
+ function draw(){const{o,u,e}=data;let h="";
+  if(tab==="home")h=`<div class="astats">${[["PAN link taps",o.pan_total],["PAN taps today",o.pan_today],["Jobs today",o.jobs_today],["Work today",rs(o.value_today)],["All work",rs(o.value_total)],["Received",rs(o.paid_total)],["Still to receive",rs(o.value_total-o.paid_total)],["Users",o.users]].map(([n,v])=>`<div><strong>${v}</strong><span>${n}</span></div>`).join("")}</div>
+   <label class="asw"><input type="checkbox" id="adReq" ${o.require_login?"checked":""}> Login is required to use the website</label>`;
+  if(tab==="users")h=`<input id="adQ" type="search" placeholder="Search name, mobile or email"><div id="adList">${u.map(x=>`<article data-id="${x.id}" data-s="${esc((x.name+" "+x.mobile+" "+x.email).toLowerCase())}"><div><b>${esc(x.name||"(no name)")}</b>${x.is_admin?" <em>Owner</em>":""}${x.blocked?' <em class="bad">Blocked</em>':""}<small>${esc(x.mobile)} &middot; ${esc(x.email)}<br>Joined ${when(x.joined)}</small></div>
+    <p>PAN taps <b>${x.pan}</b> &middot; Jobs <b>${x.jobs}</b> &middot; Total <b>${rs(x.total)}</b> &middot; Paid <b>${rs(x.paid)}</b> &middot; Due <b class="due2">${rs(x.total-x.paid)}</b></p>
+    ${x.is_admin?"":`<span><button type="button" data-u="pay">Add payment</button><button type="button" data-u="block">${x.blocked?"Unblock":"Block"}</button><button type="button" data-u="pass">New password</button><button type="button" data-u="del" class="bad">Delete</button></span>`}</article>`).join("")||"<p>No users yet.</p>"}</div>`;
+  if(tab==="log")h=`<div class="atable"><table><thead><tr><th>When</th><th>Who</th><th>What</th><th>Price</th></tr></thead><tbody>${e.map(x=>`<tr><td>${when(x.at)}</td><td>${x.name||x.mobile?esc(x.name)+"<small>"+esc(x.mobile)+"</small>":"Visitor (not logged in)"}</td><td>${esc(x.kind==="pan"?"Opened PAN Card link":nameOf(x.item))}</td><td>${x.kind==="pan"?"-":rs(x.price)}</td></tr>`).join("")||'<tr><td colspan="4">Nothing yet.</td></tr>'}</tbody></table></div>`;
+  if(tab==="price")h=`<p class="mut">Write the price in rupees. 0 means free. Change it whenever you like.</p><div class="arow"><input id="adAll" type="number" min="0" placeholder="One price"><button type="button" data-x="cards">Put on all card tools</button></div><div id="adPr">${allItems().map(([i,n])=>`<label><span>${esc(n)}</span><input type="number" min="0" max="100000" inputmode="numeric" data-i="${esc(i)}" value="${Number(pub?.prices?.[i]||0)}"></label>`).join("")}</div><button type="button" class="pri asave" data-x="save">Save prices</button>`;
+  adm.innerHTML=shell(h);
+  const q=$("adQ");if(q)q.oninput=()=>adm.querySelectorAll("#adList article").forEach(a=>a.hidden=!a.dataset.s.includes(q.value.toLowerCase()));
+  const r=$("adReq");if(r)r.onchange=()=>act("asp_admin_require_login",{p_on:r.checked},r.checked?"Login is now required":"Website is open to everyone")}
+ async function act(fn,args,okText){try{await rpc(fn,args);toast(okText);await load()}catch(x){toast(x.message);await load()}}
+ adm.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;const{x,t,u}=b.dataset;
+  if(x==="close"){adm.hidden=true;clearHash();sync()}else if(x==="reload")load();else if(t){tab=t;draw()}
+  else if(x==="cards"){const v=$("adAll").value;if(v!=="")adm.querySelectorAll('#adPr input[data-i^="card:"]').forEach(i=>i.value=v)}
+  else if(x==="save"){const p={};adm.querySelectorAll("#adPr input").forEach(i=>p[i.dataset.i]=Math.max(0,Math.min(100000,Number(i.value)||0)));act("asp_admin_set_prices",{p_prices:p},"Prices saved")}
+  else if(u){const id=b.closest("article").dataset.id,who=data.u.find(z=>z.id===id);
+   if(u==="pay"){const v=Number(prompt("Money received from "+who.name+" (rupees)",Math.max(0,who.total-who.paid)));if(v)act("asp_admin_payment",{p_user:id,p_amount:v},"Payment added")}
+   if(u==="block")act("asp_admin_block",{p_user:id,p_on:!who.blocked},who.blocked?"Unblocked":"Blocked");
+   if(u==="pass"){const v=prompt("New password for "+who.name+" (at least 6 characters)");if(v)act("asp_admin_password",{p_user:id,p_password:v},"Password changed")}
+   if(u==="del"&&confirm("Delete "+who.name+" for good?"))act("asp_admin_delete",{p_user:id},"User deleted")}});
+ window.aspAdmin=openAdmin;
+
+ // ---- start ----
+ sync();
+ (async()=>{try{pub=await req("/rest/v1/rpc/asp_public",{});put("aspPub",pub)}catch(e){console.warn("accounts:",e.message)}await loadMe();sync();flush()})();
+ addEventListener("online",flush);
+ addEventListener("visibilitychange",async()=>{if(document.hidden)return;try{pub=await req("/rest/v1/rpc/asp_public",{});put("aspPub",pub)}catch{}await loadMe();sync()});
+})();
+
 // ===== PAN card link. How many people opened it is shown only to the owner =====
 {const main=document.querySelector("main"),a=document.createElement("a");a.id="panbar";a.href="https://www.asponline.in/";a.target="_blank";a.rel="noopener";
  a.innerHTML='<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM7 10h5M7 14h3M15 10h3v5h-3z"/></svg></i><span><b>PAN Card Online</b><small>New PAN &middot; Correction &middot; Reprint</small></span><u>Apply Now <s aria-hidden="true">&#8594;</s></u>';
  main.prepend(a);
- const API="https://abacus.jasoncameron.dev/",KEY="/asp-card-studio-suraj/pan-link",HASH="944b72b61c7f37af2f99a5075c1fbe40e6b0d5b85591c4844e7fab2f2b00c340";
+ const API="https://abacus.jasoncameron.dev/",KEY="/asp-card-studio-suraj/pan-link",HASH="ebc28a0c44a0b47ad838405f74f85d6dc5ebbfd08acf6ce67d4cad876b02d457";
  const owner=()=>{try{return localStorage.getItem("aspOwner")===HASH}catch{return false}};
- const hit=()=>{if(!owner())fetch(API+"hit"+KEY,{keepalive:true}).catch(()=>{})};  // the owner's own taps are not counted
+ const hit=()=>{if(window.aspPan)aspPan();else if(!owner())fetch(API+"hit"+KEY,{keepalive:true}).catch(()=>{})};  // the owner's own taps are not counted
  a.addEventListener("click",hit);a.addEventListener("auxclick",e=>{if(e.button===1)hit()});
  const box=document.createElement("div");box.id="admin";box.hidden=true;
- box.innerHTML='<form role="dialog" aria-modal="true" aria-labelledby="adT"><h2 id="adT">Owner panel</h2><div id="adIn"><p>Enter your admin code.</p><input id="adCode" type="password" autocomplete="off" autocapitalize="characters" aria-label="Admin code"><p id="adErr" role="alert"></p><button class="pri" id="adGo">Open</button></div><div id="adOut"><p>People who opened the PAN Card link</p><strong id="adN">&hellip;</strong><p class="mut">Your own taps on this device are not counted.</p><button type="button" class="pri" id="adNew">Refresh</button><button type="button" id="adLock">Lock admin on this device</button></div><button type="button" id="adX">Close</button></form>';
+ box.innerHTML='<form role="dialog" aria-modal="true" aria-labelledby="adT"><h2 id="adT">Owner panel</h2><div id="adIn"><p>Enter your admin code.</p><input id="adCode" type="password" autocomplete="off" autocapitalize="characters" aria-label="Admin code"><p id="adErr" role="alert"></p><button class="pri" id="adGo">Open</button></div><div id="adOut"><p>People who opened the PAN Card link</p><strong id="adN">&hellip;</strong><p class="mut">Your own taps on this device are not counted.</p><p class="mut">For login, user names and prices, finish the one-time setup (config.js).</p><button type="button" class="pri" id="adNew">Refresh</button><button type="button" id="adLock">Lock admin on this device</button></div><button type="button" id="adX">Close</button></form>';
  document.body.appendChild(box);
  const count=()=>{$("adN").textContent="\u2026";fetch(API+"get"+KEY,{cache:"no-store"}).then(async r=>{if(r.status===404)return 0;if(!r.ok)throw 0;return(await r.json()).value}).then(v=>$("adN").textContent=Number(v).toLocaleString("en-IN")).catch(()=>$("adN").textContent="No internet")};
  const paint=()=>{const on=owner();$("adIn").hidden=on;$("adOut").hidden=!on;$("adErr").textContent="";$("adCode").value="";if(on)count()};
- const open=()=>{box.hidden=false;paint();if(!owner())$("adCode").focus()},close=()=>{box.hidden=true;if(location.hash==="#admin")history.replaceState(history.state,"",location.pathname+location.search)};
+ const open=()=>{if(window.aspAdmin)return aspAdmin();box.hidden=false;paint();if(!owner())$("adCode").focus()},close=()=>{box.hidden=true;if(location.hash==="#admin")history.replaceState(history.state,"",location.pathname+location.search)};
  box.firstChild.onsubmit=async e=>{e.preventDefault();const t="asp-admin:"+$("adCode").value.toUpperCase().replace(/[^A-Z0-9]/g,"");
   try{const h=[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,"0")).join("");
    if(h!==HASH){$("adErr").textContent="Wrong code";return}localStorage.setItem("aspOwner",h);paint()}catch{$("adErr").textContent="Open the website with https to use this"}};
@@ -1867,5 +2031,5 @@ if(matchMedia("(max-width:760px)").matches){$("q").placeholder="Search any tool"
  new MutationObserver(sync).observe(P,{attributes:true,attributeFilter:["data-at"]});sync();
  const onPage=()=>document.body.classList.toggle("stepping",!P.classList.contains("hide"));new MutationObserver(onPage).observe(P,{attributes:true,attributeFilter:["class"]});onPage()}
 </script>
-</body>
+<script>window.ASP_VERSION="37709db1c0"</script></body>
 </html>
