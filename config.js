@@ -1,6 +1,5 @@
-// ASP Card Studio : paste the two values from Supabase between the quotes, then save.
-// Project Settings > API : "Project URL" and the "anon" (or "publishable") key. NEVER paste the service_role or secret key here.
+// ASP Card Studio : Supabase connection. Only the public (publishable) key belongs here, never a secret key.
 window.ASP_CLOUD={
-  url:"",
-  key:""
+  url:"https://yqiwiwhdcgyxedvuypke.supabase.co",
+  key:"sb_publishable_Ajru0_CiMoe74ImIwCjtSw_c8wISTDj"
 };
