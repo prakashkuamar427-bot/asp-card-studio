@@ -576,6 +576,10 @@ body.dark .atabs{background:#ffffff14}
 #adAuto input:not([type=checkbox]){border:1.5px solid #d5d9ec;border-radius:12px;min-height:46px;padding:10px 12px;width:100%;background:var(--card,#fff);color:inherit}
 .atag.auto{color:#b45309}#adReqs article.fake{border-color:#c62828}
 .pclock{margin:0 auto 8px;display:inline-block;padding:6px 14px;border-radius:99px;background:#eef0ff;color:#2b3bb0;font-weight:700;font-variant-numeric:tabular-nums}.pclock.low{background:#fdecec;color:#b91c1c}
+.pexact{font-weight:700;color:#b45309;margin:0 0 4px}.plive{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;margin:10px 0}
+.plive i{flex:none;width:10px;height:10px;border-radius:50%;background:#16a34a;animation:plive 1.2s ease-in-out infinite}@keyframes plive{50%{opacity:.25;transform:scale(.7)}}
+.plate summary{min-height:44px;cursor:pointer;font-weight:600}
+#adSms{display:grid;gap:10px}#adSms label{display:grid;gap:4px;font-weight:600;font-size:.85rem}#adSms input,#adSms textarea{border:1.5px solid #d5d9ec;border-radius:12px;padding:10px 12px;width:100%;background:var(--card,#fff);color:inherit;font-family:ui-monospace,monospace;font-size:.8rem}#adSms input{min-height:46px}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="app-192.png"><link rel="apple-touch-icon" href="app-mask-512.png"><meta name="theme-color" content="#0b123a"></head>
 <body>
@@ -4321,14 +4325,24 @@ var qrcode = function() {
   const price=priceOf(item),bal=Number(me?.balance||0),amt=Math.max(1,Math.ceil((price-bal)*100)/100),upi=pub?.upi_id;
   if(!upi)return sheet(`<h2>Payment needed</h2><p class="pamt">${rs(amt)}</p><p>Online payment is not set up yet. Please pay at the shop counter.</p><button type="button" class="pri" data-p="again">I have paid at the counter</button>`);
   // the server keeps the real clock; an old database without it shows no timer
-  let left=0;try{left=await rpc("asp_pay_start",{p_item:item})}catch(x){if(x.status!==404)return toast(x.message)}
+  let left=0,b=null;try{b=await rpc("asp_pay_begin",{p_item:item});left=b.left}catch(x){if(x.status!==404)return toast(x.message);try{left=await rpc("asp_pay_start",{p_item:item})}catch(y){if(y.status!==404)return toast(y.message)}}
   if(want!==mine)return;
+  if(b?.sms)return smsSheet(item,upi,b,price);
   const link="upi://pay?"+new URLSearchParams({pa:upi,pn:pub.upi_name||"ASP Card Studio",am:amt.toFixed(2),cu:"INR",tn:nameOf(item).slice(0,40)}).toString().replace(/\+/g,"%20").replace(/%40/g,"@");
   sheet(`<h2>Scan and pay</h2><p class="pamt">${rs(amt)}</p><p class="mut">${esc(nameOf(item))} costs ${rs(price)}${bal>0?", your balance "+rs(bal)+" is used":bal<0?", plus earlier due "+rs(-bal):""}</p>
    ${left?'<p class="pclock" id="pClock" role="timer"></p>':""}<div class="pqr">${qrSvg(link)}<i></i></div><p class="pupi">${esc(upi)} <button type="button" data-p="copy">Copy</button></p><a class="papp" href="${esc(link)}">Open UPI app</a>
    <label class="putr">After paying, write the 12-digit UTR / reference number<input id="pUtr" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="e.g. 4123 5678 9012"></label><p id="pErr" role="alert"></p><button type="button" class="pri" data-p="sent">I have paid</button>`);want.amt=amt;if(!left)return;
   const end=Date.now()+left*1000,tick=()=>{const s=Math.max(0,Math.round((end-Date.now())/1000)),el=$("pClock");if(!el||pay.hidden)return stopClock();if(!s)return expired(amt);el.textContent="QR expires in "+String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0");el.classList.toggle("low",s<=60)};clock=setInterval(tick,1000);tick()}
- function expired(amt){stopClock();sheet(`<div class="pfail">&#9203;</div><h2>QR expired</h2><p class="mut">Do not pay on the old QR. Get a new one.</p><button type="button" class="pri" data-p="again">Get new QR</button>
+ // bank SMS mode: this exact amount, with its paise, is what gets matched
+ function smsSheet(item,upi,b,price){stopPoll();const amt=Number(b.amount),show="\u20B9"+amt.toFixed(2);want.amt=amt;
+  const link="upi://pay?"+new URLSearchParams({pa:upi,pn:pub.upi_name||"ASP Card Studio",am:amt.toFixed(2),cu:"INR",tn:nameOf(item).slice(0,40)}).toString().replace(/\+/g,"%20").replace(/%40/g,"@");
+  sheet(`<h2>Scan and pay</h2><p class="pamt">${show}</p><p class="pexact">Pay exactly ${show}, with the paise</p><p class="mut">${esc(nameOf(item))} costs ${rs(price)}. The extra paise stay in your balance.</p>
+   <p class="pclock" id="pClock" role="timer"></p><div class="pqr">${qrSvg(link)}<i></i></div><p class="pupi">${esc(upi)} <button type="button" data-p="copy">Copy</button></p><a class="papp" href="${esc(link)}">Open UPI app</a>
+   <p class="plive"><i></i> Waiting for your payment. This screen changes by itself.</p>
+   <details class="plate"><summary>Paid but nothing happens?</summary><label class="putr">Write the 12-digit UTR. The shop will check it.<input id="pUtr" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="12-digit UTR"></label><p id="pErr" role="alert"></p><button type="button" data-p="sent">Send for checking</button></details>`);
+  const end=Date.now()+b.left*1000,tick=()=>{const s=Math.max(0,Math.round((end-Date.now())/1000)),el=$("pClock");if(pay.hidden)return stopClock();if(!s){stopClock();return expired(amt,true)}if(el){el.textContent="QR expires in "+String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0");el.classList.toggle("low",s<=60)}};clock=setInterval(tick,1000);tick();
+  let after=0;const look=async()=>{try{const st=await rpc("asp_order_status",{p_id:b.id});if(!timer)return;if(st==="paid"){stopPoll();stopClock();await loadMe();success(amt)}else if(Date.now()>end&&++after>60)stopPoll()}catch{}};timer=setInterval(look,3000)}
+ function expired(amt,listening){stopClock();if(!listening)stopPoll();sheet(`<div class="pfail">&#9203;</div><h2>QR expired</h2><p class="mut">Do not pay on the old QR. Get a new one.</p><button type="button" class="pri" data-p="again">Get new QR</button>
    <label class="putr">Already paid? Send the UTR. The shop will check it.<input id="pUtr" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="12-digit UTR"></label><p id="pErr" role="alert"></p><button type="button" data-p="sent">Send for checking</button>`)}
  function waiting(id,amt){stopPoll();stopClock();sheet(`<div class="pwait"><i></i><i></i><b>${rs(amt)}</b></div><h2>Checking your payment</h2><p class="mut">The shop is confirming it. Keep this screen open; it changes by itself.</p>`);
   const look=async()=>{try{const s=await rpc("asp_pay_status",{p_id:id});if(!timer)return;if(s==="ok"){stopPoll();await loadMe();success(amt)}else if(s==="no"){stopPoll();await loadMe();sheet(`<div class="pfail">&#10005;</div><h2>Payment not found</h2><p class="mut">The UTR number did not match. Check it in your UPI app and send again.</p><button type="button" class="pri" data-p="again">Try again</button>`)}}catch{}};
@@ -4364,7 +4378,7 @@ var qrcode = function() {
  function ownerLogin(){showGate();setMode("in");gate.classList.add("owner");$("auX").hidden=false}
  $("auX").onclick=()=>{gate.hidden=true;gate.classList.remove("owner");wantAdmin=false;clearHash();if(need())showGate()};
  async function load(){const first=!data.o;if(first)adm.innerHTML=shell('<div class="askel"><i></i><i></i><i></i><i></i></div>');adm.classList.add("loading");
-  try{const[o,u,e,p,r,a]=await Promise.all([rpc("asp_admin_overview"),rpc("asp_admin_users"),rpc("asp_admin_events"),rpc("asp_public"),rpc("asp_admin_requests").catch(x=>{if(x.status===404)return null;throw x}),rpc("asp_admin_settings").catch(x=>{if(x.status===404)return null;throw x})]);if(adm.hidden)return;data={o,u,e,r,a};pub=p;put("aspPub",p);draw()}
+  try{const[o,u,e,p,r,a,m]=await Promise.all([rpc("asp_admin_overview"),rpc("asp_admin_users"),rpc("asp_admin_events"),rpc("asp_public"),rpc("asp_admin_requests").catch(x=>{if(x.status===404)return null;throw x}),rpc("asp_admin_settings").catch(x=>{if(x.status===404)return null;throw x}),rpc("asp_admin_sms").catch(x=>{if(x.status===404)return null;throw x})]);if(adm.hidden)return;data={o,u,e,r,a,m,k:data.k};pub=p;put("aspPub",p);draw()}
   catch(x){if(/admin locked/i.test(x.message)){openAdmin();return}adm.innerHTML=shell(`<div class="apanelbox"><p>${esc(x.message)}</p><button type="button" class="pri" data-x="reload">Try again</button></div>`)}
   adm.classList.remove("loading")}
  const waitingCount=()=>(data.r||[]).filter(x=>x.status==="pending").length;
@@ -4390,11 +4404,16 @@ var qrcode = function() {
   if(tab==="pay"){const r=data.r;h=r===null?empty("One more step","Run the payment update file in Supabase > SQL Editor, then press Refresh."):
    `<form class="apanelbox" id="adUpi" novalidate><h3>Your UPI for receiving money</h3><input id="adUid" placeholder="yourname@bank" autocomplete="off" aria-label="Your UPI ID" value="${esc(pub?.upi_id)}"><input id="adUnm" placeholder="Name shown to payer" aria-label="Name shown to payer" value="${esc(pub?.upi_name)}">
     <label class="bcheck"><input type="checkbox" id="adFirst" ${pub?.pay_first?"checked":""}> Payment is needed before download or print</label><button class="pri">Save payment settings</button></form>
+    ${data.m?`<form class="apanelbox" id="adSms" novalidate><h3>Automatic approval by bank SMS</h3>
+     <p class="${data.m.on?"atag":"mut"}">${data.m.on?"ON":"OFF"}${data.m.on?data.m.seen?" \u00B7 last message "+new Date(data.m.seen).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+": "+esc(data.m.note):" \u00B7 no message has arrived yet":""}</p>
+     <label>Bank SMS sender (middle part of the name)<input id="adSnd" value="${esc(data.m.sender)}" autocomplete="off" autocapitalize="characters"></label>
+     ${data.k?`<p><b>Copy these into the SMS forwarder app now. The key is shown only once.</b></p>${[["URL",URL_+"/rest/v1/rpc/asp_sms"],["Headers",JSON.stringify({apikey:KEY})],["JSON body",'{"p_token":"'+data.k+'","p_from":"%from%","p_text":"%text%"}']].map(([l,v],i)=>`<label>${l}<textarea readonly rows="${i===2?4:2}" id="adF${i}">${esc(v)}</textarea></label><button type="button" data-copy="adF${i}">Copy ${l}</button>`).join("")}`:""}
+     <button class="pri">${data.m.on?"Make a new key":"Turn on and get the key"}</button>${data.m.on?'<button type="button" class="bad" data-sms="off">Turn off</button>':""}</form>`:""}
     ${data.a?`<form class="apanelbox" id="adAuto" novalidate><h3>Auto approve</h3><label class="bcheck"><input type="checkbox" id="adAon" ${data.a.auto_on?"checked":""}> Approve a new UTR at once, without waiting for me</label>
      <label>Largest single payment (\u20B9)<input id="adAmax" inputmode="numeric" value="${Number(data.a.auto_max)}"></label><label>Largest total in one day (\u20B9)<input id="adAday" inputmode="numeric" value="${Number(data.a.auto_day)}"></label>
      <p class="mut">The website cannot see your bank. A made-up number can pass. Match every "Auto" entry with your bank and press "Not received" for a false one.</p><button class="pri">Save auto approve</button></form>`:`<p class="mut">Run the new update file in Supabase to get auto approve and the stronger admin lock.</p>`}
     <p class="mut">Check the UTR number and amount in your own UPI app or bank.</p>
-    <div id="adReqs">${r.map(x=>`<article data-r="${x.id}" class="${x.status}"><div class="aline"><span><b>${esc(x.name||x.email)}</b><small>${esc(nameOf(x.item))} &middot; ${when(x.at)}</small></span><em>${rs(x.amount)}</em></div><p class="autr">UTR <b>${esc(x.utr)}</b></p>${x.status==="pending"?'<span class="aacts"><button type="button" class="pri" data-q="ok">Approve</button><button type="button" class="bad" data-q="no">Reject</button></span>':x.status==="ok"&&x.auto?'<p class="atag auto">Auto approved</p><span class="aacts"><button type="button" class="bad" data-q="fake">Not received</button></span>':`<p class="atag">${x.status==="ok"?"Approved":x.status==="fake"?"Money not received - account blocked":"Rejected"}</p>`}</article>`).join("")||empty("No payments yet","Customer payments will appear here.")}</div>`}
+    <div id="adReqs">${r.map(x=>`<article data-r="${x.id}" class="${x.status}"><div class="aline"><span><b>${esc(x.name||x.email)}</b><small>${esc(nameOf(x.item))} &middot; ${when(x.at)}</small></span><em>${rs(x.amount)}</em></div><p class="autr">${/^SMS/.test(x.utr)?"<b>Confirmed by bank SMS</b>":`UTR <b>${esc(x.utr)}</b>`}</p>${x.status==="pending"?'<span class="aacts"><button type="button" class="pri" data-q="ok">Approve</button><button type="button" class="bad" data-q="no">Reject</button></span>':x.status==="ok"&&x.auto?'<p class="atag auto">Auto approved</p><span class="aacts"><button type="button" class="bad" data-q="fake">Not received</button></span>':`<p class="atag">${x.status==="ok"?"Approved":x.status==="fake"?"Money not received - account blocked":"Rejected"}</p>`}</article>`).join("")||empty("No payments yet","Customer payments will appear here.")}</div>`}
   if(tab==="users")h=`<input id="adQ" type="search" placeholder="Search name or email" aria-label="Search users"><div id="adList">${u.map(x=>`<article data-id="${x.id}" data-s="${esc((x.name+" "+x.mobile+" "+x.email).toLowerCase())}"><div class="auser"><i>${initial(x)}</i><div><b>${esc(x.name||"(no name)")}</b>${x.is_admin?" <em>Owner</em>":""}${x.blocked?' <em class="bad">Blocked</em>':""}<small>${esc(x.email)}</small><small>Joined ${when(x.joined)}</small></div></div>
     <dl><div><dt>PAN taps</dt><dd>${x.pan}</dd></div><div><dt>Jobs</dt><dd>${x.jobs}</dd></div><div><dt>Total</dt><dd>${rs(x.total)}</dd></div><div><dt>Paid</dt><dd>${rs(x.paid)}</dd></div><div><dt>Due</dt><dd class="due2">${rs(x.total-x.paid)}</dd></div></dl>
     ${x.is_admin?"":`<span class="aacts"><button type="button" data-u="pay">Add payment</button><button type="button" data-u="block">${x.blocked?"Unblock":"Block"}</button><button type="button" data-u="pass">New password</button><button type="button" data-u="del" class="bad">Delete</button></span>`}</article>`).join("")||empty("No users yet","People appear here when they sign up.")}</div>`;
@@ -4403,6 +4422,9 @@ var qrcode = function() {
   const y=adm.querySelector(".amain")?.dataset.tab===tab?adm.querySelector(".amain").scrollTop:0;
   adm.innerHTML=shell(h);const main=adm.querySelector(".amain");main.dataset.tab=tab;main.scrollTop=y;
   const f=$("adUpi");if(f)f.onsubmit=e=>{e.preventDefault();act("asp_admin_pay_settings",{p_upi:$("adUid").value,p_name:$("adUnm").value,p_first:$("adFirst").checked},"Payment settings saved")};
+  const sf=$("adSms");if(sf){sf.onsubmit=async e=>{e.preventDefault();if(data.m.on&&!confirm("The old key stops working. Continue?"))return;try{data.k=await rpc("asp_admin_sms_key",{p_sender:$("adSnd").value});toast("Turned on. Copy the three boxes.");await load()}catch(x){toast(x.message)}};
+   sf.onclick=async e=>{const c=e.target.closest("[data-copy]");if(c){const t=$(c.dataset.copy);try{await navigator.clipboard.writeText(t.value);toast("Copied")}catch{t.select();toast("Press and hold to copy")}}
+    if(e.target.closest("[data-sms]")&&confirm("Turn off automatic approval by SMS?")){data.k=null;act("asp_admin_sms_off",{},"Turned off")}}}
   const af=$("adAuto");if(af)af.onsubmit=e=>{e.preventDefault();act("asp_admin_auto",{p_on:$("adAon").checked,p_max:Number($("adAmax").value),p_day:Number($("adAday").value)},"Auto approve saved")};
   const q=$("adQ");if(q)q.oninput=()=>adm.querySelectorAll("#adList article").forEach(a=>a.hidden=!a.dataset.s.includes(q.value.toLowerCase()));
   const r=$("adReq");if(r)r.onchange=()=>act("asp_admin_require_login",{p_on:r.checked},r.checked?"Login is now required":"Website is open to everyone")}
@@ -4420,7 +4442,7 @@ var qrcode = function() {
    if(u==="block")act("asp_admin_block",{p_user:id,p_on:!w.blocked},w.blocked?"Unblocked":"Blocked");
    if(u==="pass"){const v=prompt("New password for "+w.name+" (at least 6 characters)");if(v)act("asp_admin_password",{p_user:id,p_password:v},"Password changed")}
    if(u==="del"&&confirm("Delete "+w.name+" for good?"))act("asp_admin_delete",{p_user:id},"User deleted")}});
- setInterval(async()=>{if(adm.hidden||document.hidden||!data.r)return;try{const r=await rpc("asp_admin_requests"),before=waitingCount();if(JSON.stringify(r)===JSON.stringify(data.r))return;data.r=r;if(waitingCount()>before){toast("New payment to check");if(navigator.vibrate)navigator.vibrate(150)}if(!document.activeElement?.closest("#adUpi,#adAuto,#adPr,#adQ"))draw()}catch(x){if(/admin locked/i.test(x.message))openAdmin()}},6000);
+ setInterval(async()=>{if(adm.hidden||document.hidden||!data.r)return;try{const r=await rpc("asp_admin_requests"),before=waitingCount();if(JSON.stringify(r)===JSON.stringify(data.r))return;data.r=r;if(waitingCount()>before){toast("New payment to check");if(navigator.vibrate)navigator.vibrate(150)}if(!document.activeElement?.closest("#adUpi,#adSms,#adAuto,#adPr,#adQ"))draw()}catch(x){if(/admin locked/i.test(x.message))openAdmin()}},6000);
  window.aspAdmin=openAdmin;
 
  // ---- start ----
@@ -4527,5 +4549,5 @@ if(matchMedia("(max-width:760px)").matches){$("q").placeholder="Search any tool"
  new MutationObserver(sync).observe(P,{attributes:true,attributeFilter:["data-at"]});sync();
  const onPage=()=>document.body.classList.toggle("stepping",!P.classList.contains("hide"));new MutationObserver(onPage).observe(P,{attributes:true,attributeFilter:["class"]});onPage()}
 </script>
-<script>window.ASP_VERSION="f80d9646bb"</script></body>
+<script>window.ASP_VERSION="f19f58d2b6"</script></body>
 </html>
