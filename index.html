@@ -514,7 +514,7 @@ body.adm-open{overflow:hidden}body.adm-open #wa,body.adm-open #stepnav{display:n
 .abody{padding:12px 12px 24px;gap:12px}
 .astats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.astat{padding:13px}.astat strong{font-size:1.45rem}
 .acols,#adList,#adPr,.askel{grid-template-columns:minmax(0,1fr)}
-.abar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card,#fff);border-top:1px solid #e3e6f3;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.abar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--card,#fff);border-top:1px solid #e3e6f3;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
 .abar button{display:grid;justify-items:center;gap:2px;border:0;box-shadow:none;background:none;min-height:50px;padding:4px 0;font-size:.68rem;font-weight:700;color:#6b7290;border-radius:14px}#apanel .abar button.on{color:#1f3fae;background:#e6e9ff;box-shadow:none;border:0}
 .atable{padding:0;background:none;box-shadow:none}.atable thead{display:none}.atable table,.atable tbody{display:block}.atable tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;background:var(--card,#fff);border-radius:16px;padding:12px;margin-bottom:8px;box-shadow:0 4px 12px #1a1f4a12}
 .atable td{display:block;border:0;padding:0}.atable td[data-h=Who]{order:1;font-weight:700}.atable td[data-h=Price]{order:2;font-weight:800;text-align:right;color:#c2410c}.atable td[data-h=What]{order:3}.atable td[data-h=When]{order:4;text-align:right;color:#6b7290;font-size:.74rem}
@@ -617,6 +617,11 @@ article.tc .art>.ptag{position:absolute;left:8px;bottom:8px;box-shadow:0 2px 8px
 article.tc{cursor:pointer}
 @media screen and (max-width:420px){header #helpbtn{padding:0 14px;font-size:.85rem}}
 @media (prefers-reduced-motion:reduce){#helpbtn,#helpbtn svg,#ahelp .hbox,#ahelp #hlog p{animation:none}}
+#auth .fp-only{display:none}#auth.forgot .fp-only{display:block}#auth.forgot .pw-only,#auth.forgot .up-only,#auth.forgot #auTabs{display:none}#auth.signup #auFp,#auth.owner.signup #auFp{display:none}
+#auFp{min-height:48px;background:none;border:0;color:#3a45c9;font:600 .95rem inherit;font-family:inherit;text-decoration:underline;cursor:pointer}body.dark #auFp{color:#a5b0ff}
+#amine .acard input,#apanel .apanelbox input:not([type=checkbox]){display:block;width:100%;box-sizing:border-box;min-height:48px;margin:0 0 10px}
+#apanel .apanelbox h4{margin:14px 0 4px}#apanel .inbox{margin-bottom:12px}.plate12{background:#fff4d6;color:#6a4a00;border-radius:12px;padding:12px;font-weight:600}.plate12[hidden]{display:none}
+@media(max-width:700px){#apanel .abar button{min-width:0;flex:1;padding-inline:2px}#apanel .abar span{font-size:.66rem}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="app-192.png"><link rel="apple-touch-icon" href="app-mask-512.png"><meta name="theme-color" content="#0b123a"></head>
 <body>
@@ -4286,24 +4291,28 @@ var qrcode = function() {
   <form id="auF" novalidate>
    <label class="up-only">Full name<input id="auName" autocomplete="name" maxlength="60"></label>
    <label>Email<input id="auMail" type="email" autocomplete="email"></label>
-   <label>Password<span class="eye"><input id="auPass" type="password" autocomplete="current-password"><button type="button" id="auEye">Show</button></span></label>
-   <p id="auErr" role="alert"></p>
-   <button class="pri" id="auGo">Log in</button>
+   <label class="pw-only">Password<span class="eye"><input id="auPass" type="password" autocomplete="current-password"><button type="button" id="auEye">Show</button></span></label>
+   <label class="fp-only">Your WhatsApp mobile number<input id="auPhone" inputmode="numeric" autocomplete="tel" maxlength="14"></label><p id="auErr" role="alert"></p>
+   <button class="pri" id="auGo">Log in</button><button type="button" id="auFp">Forgot password?</button>
    <p class="up-only mut">The shop owner can see your name, email and which services you use.</p>
   </form>
   <button type="button" id="auX">Back to Public Portal</button></div></div>`;
  const blocked=document.createElement("div");blocked.id="ablock";blocked.hidden=true;blocked.innerHTML='<div class="acard"><h2>Account blocked</h2><p>Please contact the shop owner.</p><button type="button" class="pri" id="abOut">Log out</button></div>';
  const adm=document.createElement("div");adm.id="apanel";adm.hidden=true;
  document.body.append(gate,blocked,adm);
- const setMode=m=>{mode=m;gate.classList.toggle("signup",m==="up");gate.querySelectorAll("[data-m]").forEach(b=>b.classList.toggle("on",b.dataset.m===m));$("auGo").textContent=m==="up"?"Create account":"Log in";$("auPass").autocomplete=m==="up"?"new-password":"current-password";$("auErr").textContent=""};
+ const setMode=m=>{mode=m;gate.classList.toggle("signup",m==="up");gate.classList.toggle("forgot",m==="fp");$("auFp").textContent=m==="fp"?"Back to log in":"Forgot password?";gate.querySelectorAll("[data-m]").forEach(b=>b.classList.toggle("on",b.dataset.m===m));$("auGo").textContent=m==="up"?"Create account":m==="fp"?"Ask for a new password":"Log in";$("auPass").autocomplete=m==="up"?"new-password":"current-password";$("auErr").textContent=""};
  const need=()=>!!(pub&&pub.require_login)&&!ses;
  function showGate(){gate.hidden=false;$("auX").hidden=need();setMode(mode)}
  function sync(){if(need())showGate();else if(!wantAdmin)gate.hidden=true;else $("auX").hidden=false;blocked.hidden=!(ses&&me&&me.blocked&&!me.is_admin);acct.textContent=ses?(me&&me.name?me.name.split(" ")[0]:"Account"):"Log in";chip()}
+ $("auFp").onclick=()=>setMode(mode==="fp"?"in":"fp");
  gate.querySelector(".atabs").onclick=e=>{const b=e.target.closest("[data-m]");if(b)setMode(b.dataset.m)};
  $("auEye").onclick=()=>{const p=$("auPass");p.type=p.type==="password"?"text":"password";$("auEye").textContent=p.type==="password"?"Show":"Hide"};
  $("auX").onclick=()=>{gate.hidden=true;wantAdmin=false;clearHash()};
  $("auF").onsubmit=async e=>{e.preventDefault();const mail=$("auMail").value.trim(),pw=$("auPass").value,name=$("auName").value.trim(),err=t=>{$("auErr").textContent=t;$("auF").classList.remove("shake");void $("auF").offsetWidth;$("auF").classList.add("shake")};
-  if(mode==="up"&&name.length<2)return err("Write your name");if(!/^\S+@\S+\.\S+$/.test(mail))return err("Write a correct email");if(pw.length<6)return err("Password needs at least 6 characters");
+  if(mode==="up"&&name.length<2)return err("Write your name");if(!/^\S+@\S+\.\S+$/.test(mail))return err("Write a correct email");
+  if(mode==="fp"){const ph=$("auPhone").value.replace(/\D/g,"");if(ph.length<10)return err("Write your 10-digit mobile number");$("auGo").disabled=true;
+   try{await req("/rest/v1/rpc/asp_forgot",{p_email:mail,p_phone:ph});setMode("in");$("auErr").textContent="Request sent. The shop will check it and send you a new password on WhatsApp."}catch(x){err(x.status===404?"Please ask at the shop for a new password":x.message)}finally{$("auGo").disabled=false}return}
+  if(pw.length<6)return err("Password needs at least 6 characters");
   $("auGo").disabled=true;gate.classList.add("busy");$("auErr").textContent="";
   try{const r=mode==="up"?await req("/auth/v1/signup",{email:mail,password:pw,data:{name}}):await req("/auth/v1/token?grant_type=password",{email:mail,password:pw});
    if(!r.access_token){setMode("in");err("Account made. Open the link sent to your email, then log in.");return}
@@ -4318,8 +4327,12 @@ var qrcode = function() {
  const acct=document.createElement("button");acct.type="button";acct.id="acct";const head=$("theme").parentElement;head.insertBefore(acct,$("theme"));
  const card=document.createElement("div");card.id="amine";card.hidden=true;document.body.appendChild(card);
  acct.onclick=async()=>{if(!ses){showGate();$("auX").hidden=false;return}await loadMe();sync();if(!ses)return;
-  card.innerHTML=`<div class="acard"><h2>${esc(me?.name||"My account")}</h2><p class="mut">${esc(me?.email)}</p>${me?.is_admin?'':`<p>${Number(me?.balance)<0?"Amount to pay":"Your balance"}</p><strong class="due">${rs(Math.abs(me?.balance??me?.due??0))}</strong>`}<button type="button" data-a="out">Log out</button><button type="button" data-a="x">Close</button></div>`;card.hidden=false};
- card.onclick=e=>{const a=e.target.closest("[data-a]")?.dataset.a;if(a||e.target===card)card.hidden=true;if(a==="out")logout()};
+  card.innerHTML=`<div class="acard"><h2>${esc(me?.name||"My account")}</h2><p class="mut">${esc(me?.email)}</p>${me?.free?'<p class="mut">Owner account: free use</p>':`<p>${Number(me?.balance)<0?"Amount to pay":"Your balance"}</p><strong class="due">${rs(Math.abs(me?.balance??me?.due??0))}</strong>`}<button type="button" data-a="pw">Change password</button><button type="button" data-a="out">Log out</button><button type="button" data-a="x">Close</button></div>`;card.hidden=false};
+ card.onclick=e=>{const a=e.target.closest("[data-a]")?.dataset.a;if(a==="pw"){card.innerHTML=`<form class="acard" id="cpF" novalidate><h2>Change password</h2>${pwFields("cp")}<p id="cpE" role="alert"></p><button class="pri">Save new password</button><button type="button" data-a="x">Cancel</button></form>`;$("cpF").onsubmit=ev=>{ev.preventDefault();changePw("cp",()=>card.hidden=true)};return}if(a||e.target===card)card.hidden=true;if(a==="out")logout()};
+ const pwFields=k=>`<input id="${k}O" type="password" autocomplete="current-password" placeholder="Current password" aria-label="Current password"><input id="${k}N" type="password" autocomplete="new-password" placeholder="New password (6 or more)" aria-label="New password"><input id="${k}R" type="password" autocomplete="new-password" placeholder="New password again" aria-label="New password again">`;
+ async function changePw(k,then){const o=$(k+"O").value,n=$(k+"N").value,err=t=>{const e=$(k+"E");if(e)e.textContent=t};
+  if(n.length<6)return err("The new password needs at least 6 characters");if(n!==$(k+"R").value)return err("The two new passwords are not the same");
+  try{if(await rpc("asp_change_password",{p_old:o,p_new:n})){toast("Password changed");then()}else err("The current password is wrong")}catch(x){err(x.status===404?"The shop has not switched this on yet":x.message)}}
 
  // ---- price of the tool that is open, and counting each finished job once ----
  const ITEMS={photo:"Passport Photo",bgr:"Background Remover",resize:"Photo & Sign Resizer",topdf:"Image to PDF",resume:"Resume Maker",school:"ID Card Maker",sheet:"PVC Sheet Printing",anyf:"Print Any File"};
@@ -4329,7 +4342,7 @@ var qrcode = function() {
  const baseName=n=>TOOLS.find(t=>toolName(t)===n)?.n||n;
  const itemNow=()=>{const v=viewNow();return v==="work"?tool&&"card:"+baseName(tool.n):v==="pvcpage"?"sheet":ITEMS[v]?v:null};
  const price=document.createElement("div");price.id="aprice";price.hidden=true;document.body.appendChild(price);
- function chip(){const i=itemNow(),p=i&&pub?.prices?.[i];if(viewNow()==="work")$("submit").textContent="Create card \u00B7 "+(p>0?me?.is_admin?"Free for owner":rs(p):"Free");price.hidden=!(p>0);if(p>0){price.textContent="Price "+rs(p);const s=document.querySelector("section.view:not(.hide)");if(s&&price.parentElement!==s)s.prepend(price)}}
+ function chip(){const i=itemNow(),p=i&&pub?.prices?.[i];if(viewNow()==="work")$("submit").textContent="Create card \u00B7 "+(p>0?me?.free?"Free for owner":rs(p):"Free");price.hidden=!(p>0);if(p>0){price.textContent=me?.free?"Free for owner":"Price "+rs(p);const s=document.querySelector("section.view:not(.hide)");if(s&&price.parentElement!==s)s.prepend(price)}}
  {const base=go;go=v=>{base(v);job++;chip();freshPub()}}
  // every tool shows its price on the public pages
  function tags(){const put_=(host,text,paid)=>{let s=host.querySelector(":scope>.ptag");if(!s){s=document.createElement("span");s.className="ptag";host.appendChild(s)}s.textContent=text;s.classList.toggle("paid",paid)};
@@ -4341,12 +4354,12 @@ var qrcode = function() {
  setInterval(()=>{if(!document.hidden)freshPub()},30000);addEventListener("focus",()=>freshPub());
  let job=1,anyJob=false;const done=new Set();
  const OUT="a4 pvc printPvc dla4 printA4 dlf dlb pdl pprint zdl zprint tdl tprint rp a4b pvcAll spdf sprint sa4 bpng bjpg bprint bshare".split(" ");
- async function record(item){const k=item+"#"+job;if(done.has(k)||me?.is_admin)return;done.add(k);const q=get("aspQueue",[]);q.push({p_kind:"use",p_item:item});put("aspQueue",q.slice(-200));flush()}
+ async function record(item){const k=item+"#"+job;if(done.has(k)||me?.free)return;done.add(k);const q=get("aspQueue",[]);q.push({p_kind:"use",p_item:item});put("aspQueue",q.slice(-200));flush()}
  let flushing=false;
  async function flush(){if(flushing)return;flushing=true;let q;while((q=get("aspQueue",[])).length){try{await rpc("asp_log",q[0])}catch(e){if(e.offline||e.status>=500)break}put("aspQueue",get("aspQueue",[]).slice(1))}flushing=false}
  addEventListener("change",e=>{if(e.target.type==="file"){job++;anyJob=e.target.id==="anyf"}},true);addEventListener("drop",()=>job++,true);
  // with "payment before use" on, nothing leaves the site until the price has been paid
- const priceOf=i=>Number(pub?.prices?.[i]||0),mustPay=i=>pub?.pay_first===true&&priceOf(i)>0&&!me?.is_admin;
+ const priceOf=i=>Number(pub?.prices?.[i]||0),mustPay=i=>pub?.pay_first===true&&priceOf(i)>0&&!me?.free;
  // a card is made only after it is paid for
  window.aspHold=()=>{const i=itemNow();return!!i&&i.startsWith("card:")&&mustPay(i)&&!done.has(i+"#"+job)};
  addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;
@@ -4367,7 +4380,7 @@ var qrcode = function() {
  function qrSvg(text){const q=qrcode(0,"M");q.addData(text);q.make();const n=q.getModuleCount();let d="";for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x+2} ${y+2}h1v1h-1z`;return`<svg viewBox="0 0 ${n+4} ${n+4}" shape-rendering="crispEdges" role="img" aria-label="UPI QR code"><rect width="100%" height="100%" fill="#fff"/><path fill="#0b0f2e" d="${d}"/></svg>`}
  let want=null;
  let clock=0;const stopClock=()=>{clearInterval(clock);clock=0};
- async function paySheet(item,key,btn){const mine=want={item,key,btn};stopClock();if(me?.pending)return waiting(me.pending.id,me.pending.amount);
+ async function paySheet(item,key,btn){const mine=want={item,key,btn};stopClock();if(me?.pending)return waiting(me.pending.id,me.pending.amount,"",me.pending.age);
   if(!pub?.upi_id)try{pub=await rpc("asp_public")}catch{}
   if(want!==mine)return;
   const price=priceOf(item),bal=Number(me?.balance||0),amt=Math.max(1,Math.ceil((price-bal)*100)/100),upi=pub?.upi_id;
@@ -4397,8 +4410,9 @@ var qrcode = function() {
   let after=0;const look=async()=>{try{const st=await rpc("asp_order_status",{p_id:b.id});if(!timer)return;if(st==="paid"){stopPoll();stopClock();await loadMe();success(amt)}else if(Date.now()>end&&++after>60)stopPoll()}catch{}};timer=setInterval(look,3000)}
  function expired(amt,listening){stopClock();if(!listening)stopPoll();sheet(`<div class="pfail">&#9203;</div><h2>QR expired</h2><p class="mut">Do not pay on the old QR. Get a new one.</p><button type="button" class="pri" data-p="again">Get new QR</button>
    <label class="putr">Already paid? Send the UTR. The shop will check it.<input id="pUtr" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="12-digit UTR"></label><p id="pErr" role="alert"></p><button type="button" data-p="sent">Send for checking</button>`)}
- function waiting(id,amt,utr){stopPoll();stopClock();sheet(`<div class="pwait"><i></i><i></i><b>${rs(amt)}</b></div><h2>Checking your payment</h2><p class="mut">Tell the shop on WhatsApp, then keep this screen open. It changes by itself.</p><a class="hwa pwa" target="_blank" rel="noopener" href="${esc(waLink(amt,utr,nameOf(want?.item||itemNow()||""),id))}">Send to the shop on WhatsApp</a>`);
-  const look=async()=>{try{const s=await rpc("asp_pay_status",{p_id:id});if(!timer)return;if(s==="ok"){stopPoll();await loadMe();success(amt)}else if(s==="no"){stopPoll();await loadMe();sheet(`<div class="pfail">&#10005;</div><h2>Payment not found</h2><p class="mut">The UTR number did not match. Check it in your UPI app and send again.</p><button type="button" class="pri" data-p="again">Try again</button>`)}}catch{}};
+ const LATE="The shop has not checked it yet. If the money has reached the shop, it will be added within 12 hours. You can close this screen; your payment stays saved.";
+ function waiting(id,amt,utr,age){stopPoll();stopClock();const from=Date.now()-(age||0)*1000;sheet(`<div class="pwait"><i></i><i></i><b>${rs(amt)}</b></div><h2>Checking your payment</h2>${pub?.alerts?'<p class="mut">Your payment details are with the shop. This screen changes by itself.</p>':`<p class="mut">Tell the shop on WhatsApp, then keep this screen open. It changes by itself.</p><a class="hwa pwa" target="_blank" rel="noopener" href="${esc(waLink(amt,utr,nameOf(want?.item||itemNow()||""),id))}">Send to the shop on WhatsApp</a>`}<p class="plate12" id="pLate" hidden>${LATE}</p>`);
+  const look=async()=>{try{const l=$("pLate");if(l)l.hidden=Date.now()-from<18e5;const s=await rpc("asp_pay_status",{p_id:id});if(!timer)return;if(s==="ok"){stopPoll();await loadMe();success(amt)}else if(s==="no"){stopPoll();await loadMe();sheet(`<div class="pfail">&#10005;</div><h2>Payment not found</h2><p class="mut">The UTR number did not match. Check it in your UPI app and send again.</p><button type="button" class="pri" data-p="again">Try again</button>`)}}catch{}};
   timer=setInterval(look,4000);look()}
  function success(amt){sheet(`<div class="pok"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><path d="M29 52l14 14 29-31"/></svg><i></i><i></i></div><h2>Payment complete</h2><p class="mut">${rs(amt)} received. Balance ${rs(me?.balance)}.</p><button type="button" class="pri" data-p="go">Continue</button>`);if(navigator.vibrate)navigator.vibrate([60,40,90])}
  pay.addEventListener("click",async ev=>{const b=ev.target.closest("[data-p]");if(!b)return;const p=b.dataset.p;
@@ -4427,36 +4441,39 @@ var qrcode = function() {
  const menu=()=>{ask("");chips(MENU)};
  const stopHelp=()=>{clearInterval(hpoll);hpoll=0};
  function openHelp(amount){stopHelp();help.hidden=false;document.body.classList.add("help-open");if(!hpushed){history.pushState(history.state,"");hpushed=true}
-  help.innerHTML=`<div class="hbox" role="dialog" aria-modal="true" aria-label="Help assistant"><header><button type="button" class="hback" data-h="close">&#8592; Back</button><i class="hav" aria-hidden="true">ASP</i><div><b>ASP Help Assistant</b><small><u></u> Automatic helper, replies at once</small></div></header><div id="hlog" aria-live="polite"></div><div class="hfoot"><div id="hchips"></div><form id="hform"><input id="hin" autocomplete="off" aria-label="Type your message"><button class="pri">Send</button></form></div></div>`;
+  help.innerHTML=`<div class="hbox" role="dialog" aria-modal="true" aria-label="Help desk"><header><button type="button" class="hback" data-h="close">&#8592; Back</button><i class="hav" aria-hidden="true">ASP</i><div><b>ASP Help Desk</b><small><u></u> Payment and tool help</small></div></header><div id="hlog" aria-live="polite"></div><div class="hfoot"><div id="hchips"></div><form id="hform"><input id="hin" autocomplete="off" aria-label="Type your message"><button class="pri">Send</button></form></div></div>`;
   $("hform").onsubmit=e=>{e.preventDefault();answer($("hin").value.trim())};
-  say("Hi, I am the ASP Help Assistant, an automatic helper. Tap a button or type your question.");menu();hutr="";if(amount){hamt=amount;startPaid(amount)}}
+  say("Hello! How can I help you? Tap a button or type your question.");menu();hutr="";if(amount){hamt=amount;startPaid(amount)}}
  const waLink=(amt,utr,item,id)=>"https://wa.me/"+WA+"?text="+encodeURIComponent(["ASP payment complaint","Name: "+(me?.name||""),"Amount: \u20B9"+Number(amt).toFixed(2),utr?"UTR: "+utr:"UTR: sent in the website","For: "+item,"Time: "+new Date().toLocaleString("en-IN"),"Approve: "+location.origin+location.pathname+"?approve="+id].join("\n"));
- function follow(id,amt,utr,item){stopHelp();const a=document.createElement("a");a.className="hwa";a.target="_blank";a.rel="noopener";a.href=waLink(amt,utr,item,id);a.textContent="Send to the shop on WhatsApp";hlog().appendChild(a);
-  say("Tap the green button and press send in WhatsApp. When the shop approves, I will tell you here.");chips([["menu","Back"]]);ask("");
-  const look=async()=>{try{const s=await rpc("asp_pay_status",{p_id:id});if(!hpoll)return;if(s==="ok"){stopHelp();await loadMe();say("Payment approved. Your balance is "+rs(me?.balance)+". Close this and press your button again.");chips([["close","Continue"]])}else if(s==="no"){stopHelp();await loadMe();say("The shop could not find this payment. Check the UTR number and try again.");chips([["paid","Try again"],["menu","Back"]])}}catch{}};
+ function follow(id,amt,utr,item,age){stopHelp();const from=Date.now()-(age||0)*1000;let told=false;
+  if(pub?.alerts)say("Your payment details are with the shop. When it is approved I will tell you here.");
+  else{waButton("Send to the shop on WhatsApp",waLink(amt,utr,item,id));say("Tap the green button and press send in WhatsApp. When the shop approves, I will tell you here.")}chips([["menu","Back"]]);ask("");
+  const look=async()=>{try{if(!told&&Date.now()-from>=18e5){told=true;say(LATE)}const s=await rpc("asp_pay_status",{p_id:id});if(!hpoll)return;if(s==="ok"){stopHelp();await loadMe();say("Payment approved. Your balance is "+rs(me?.balance)+". Close this and press your button again.");chips([["close","Continue"]])}else if(s==="no"){stopHelp();await loadMe();say("The shop could not find this payment. Check the UTR number and try again.");chips([["paid","Try again"],["menu","Back"]])}}catch{}};
   hpoll=setInterval(look,4000);look()}
  async function startPaid(amount){chips([["menu","Back"]]);
   if(!ses){say("Please log in first, then open Help again.");return chips([["login","Log in"],["menu","Back"]])}
   await loadMe();
-  if(me?.pending){say("Your complaint for "+rs(me.pending.amount)+" is already with the shop.");return follow(me.pending.id,me.pending.amount,"",nameOf(want?.item||itemNow()||""))}
+  if(me?.pending){say("Your complaint for "+rs(me.pending.amount)+" is already with the shop.");return follow(me.pending.id,me.pending.amount,"",nameOf(want?.item||itemNow()||""),me.pending.age)}
   if(amount){hamt=amount;say("Write the 12-digit UTR number from your UPI app for \u20B9"+Number(amount).toFixed(2)+".");ask("utr","12-digit UTR")}
   else{say("How much did you pay? Write the amount, like 10.37");ask("amt","Amount paid")}}
  // words people actually type, in English or Hinglish
- const WORDS=[["how",/(how|kaise|kese).*(pay|payment|bhej)|(pay|payment).*(how|kaise|kese)/i],["paid",/paid|paise? *(kat|gaya|gye|diya|bhej)|payment|complain|shikayat|not (working|showing)|nahi? *(aaya|hua|mila)|utr|refund|deduct/i],["status",/status|pending|approv|kab (hoga|tak)|wait/i],
+ const WORDS=[["bot",/\b(bot|robot|human|insaa?n|machine|real person|artificial)\b|\b(are you|r u|kya (aap|tum)).*\b(ai|real)\b/i],["how",/(how|kaise|kese).*(pay|payment|bhej)|(pay|payment).*(how|kaise|kese)/i],["paid",/paid|paise? *(kat|gaya|gye|diya|bhej)|payment|complain|shikayat|not (working|showing)|nahi? *(aaya|hua|mila)|utr|refund|deduct/i],["status",/status|pending|approv|kab (hoga|tak)|wait/i],
   ["price",/price|rate|daam|dam\b|kitna|cost|charge|fee/i],["how",/how.*pay|kaise.*(pay|bhej|de)|qr|scan|upi/i],["card",/card|aadhaa?r|pan\b|voter|ration|licen[cs]e|abha|kaise ban/i],
   ["photo",/photo|passport|background|bg\b/i],["print",/print|download|pdf|save/i],["shop",/shop|owner|contact|call|number|whats? *app|baat/i],["hi",/^(hi+|hello|hey|namaste|namaskar)\b/i]];
- const INFO={how:"Choose your tool and press its button. A QR code opens. Pay exactly the amount shown, with the paise. Then write the 12-digit UTR from your UPI app and send it to the shop on WhatsApp.",
+ const INFO={how:"Choose your tool and press its button. A QR code opens. Pay exactly the amount shown, with the paise. Then write the 12-digit UTR from your UPI app and press send.",
   card:"Open All Cards, choose the card, add the PDF or photos of your own card, then press Create card. Download or print from the right side.",
   photo:"Open Passport Size Photo, add a photo, choose the paper and how many you want. To change only the background, use Background Remover.",
   print:"After your tool is ready, press the PDF button to save it or the Print button to print. If it asks for payment, pay first; after approval press the button again.",
+  bot:"I am an automatic assistant, not a person. The shop owner checks payments himself.",
   hi:"Hello! Ask me about payment, prices, cards, photos or printing."};
  function waButton(text,href){const a=document.createElement("a");a.className="hwa";a.target="_blank";a.rel="noopener";a.href=href;a.textContent=text;hlog().appendChild(a);hlog().scrollTop=1e6}
  async function intent(k){
   if(k==="paid")return startPaid(0);
   if(k==="status"){if(!ses){say("Please log in first.");return chips([["login","Log in"],["menu","Back"]])}
-   await loadMe();if(me?.pending){say("Your payment of \u20B9"+Number(me.pending.amount).toFixed(2)+" is waiting for the shop.");return follow(me.pending.id,me.pending.amount,"",nameOf(want?.item||itemNow()||""))}
+   await loadMe();if(me?.pending){say("Your payment of \u20B9"+Number(me.pending.amount).toFixed(2)+" is waiting for the shop.");return follow(me.pending.id,me.pending.amount,"",nameOf(want?.item||itemNow()||""),me.pending.age)}
    say("No payment is waiting. Your balance is "+rs(me?.balance)+".");return chips(MENU)}
   if(k==="price"){const l=Object.entries(pub?.prices||{}).filter(([,p])=>p>0);say(l.length?l.map(([i,p])=>nameOf(i)+": "+rs(p)).join("\n"):"All tools are free right now.");return chips(MENU)}
+  if(k==="shop"&&pub?.alerts){if(!ses){say("Please log in first.");return chips([["login","Log in"],["menu","Back"]])}say("Write your message for the shop.");chips([["menu","Back"]]);ask("msg","Your message");$("hin").inputMode="text";return}
   if(k==="shop"){say("You can message the shop here.");waButton("Message the shop on WhatsApp","https://wa.me/"+WA+"?text="+encodeURIComponent("Hello, I need help with ASP Card Studio."));return chips(MENU)}
   say(INFO[k]||"I did not understand. Tap a button below, or talk to the shop.");chips(MENU)}
  async function send(){const item=want?.item||itemNow()||"";ask("");
@@ -4464,6 +4481,7 @@ var qrcode = function() {
    if(await rpc("asp_pay_status",{p_id:id})==="ok"){await loadMe();say("Payment approved. Close this and press your button again.");return chips([["close","Continue"]])}
    say("Your complaint is saved.");follow(id,hamt,u,nameOf(item)||"Not chosen")}catch(x){hutr="";say(x.message);chips([["paid","Try again"],["menu","Back"]])}}
  async function answer(v){if(!v)return;say(v,true);$("hin").value="";
+  if(hstep==="msg"){ask("");try{await rpc("asp_message",{p_text:v});say("Your message is with the shop.")}catch(x){say(x.message)}return chips(MENU)}
   const digits=(v.match(/(\d[ -]?){12,}/)||[""])[0].replace(/\D/g,"");
   if(hstep&&!/\d/.test(v)){ask("");hutr="";const w=WORDS.find(([,r])=>r.test(v));return intent(w?w[0]:"")}
   if(hstep==="amt"){const n=Number(v.replace(/[^\d.]/g,""));if(!(n>=1&&n<=100000))return say("Write only the amount, like 10.37");hamt=n;if(hutr)return send();say("Now write the 12-digit UTR number from your UPI app.");return ask("utr","12-digit UTR")}
@@ -4485,10 +4503,10 @@ var qrcode = function() {
  // ---- admin panel ----
  const clearHash=()=>{if(location.hash==="#admin")history.replaceState(history.state,"",location.pathname+location.search)};
  let tab="home",data={},pushed=false,home=false;
- const IC={pay:"M3 6h18v12H3zM3 10h18M7 15h4",home:"M3 11l9-8 9 8v10h-6v-6H9v6H3z",users:"M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M16 3.5a4 4 0 0 1 0 7.5M18 15c2.500.8 4 3 4 6",log:"M4 4h16v16H4zM8 9h8M8 13h8M8 17h5",price:"M7 5h10M7 9h10M7 5c8 0 8 8 0 8l8 7",back:"M10 6l-6 6 6 6M4 12h16",reload:"M20 11a8 8 0 1 0-2.300 6.700M20 5v6h-6",out:"M15 4h5v16h-5M10 8l-4 4 4 4M6 12h10",lock:"M6 11h12v10H6zM8 11V8a4 4 0 0 1 8 0v3"};
+ const IC={pay:"M3 6h18v12H3zM3 10h18M7 15h4",home:"M3 11l9-8 9 8v10h-6v-6H9v6H3z",users:"M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M16 3.5a4 4 0 0 1 0 7.5M18 15c2.500.8 4 3 4 6",log:"M4 4h16v16H4zM8 9h8M8 13h8M8 17h5",price:"M7 5h10M7 9h10M7 5c8 0 8 8 0 8l8 7",back:"M10 6l-6 6 6 6M4 12h16",reload:"M20 11a8 8 0 1 0-2.300 6.700M20 5v6h-6",out:"M15 4h5v16h-5M10 8l-4 4 4 4M6 12h10",lock:"M6 11h12v10H6zM8 11V8a4 4 0 0 1 8 0v3",set:"M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6"};
  const ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
  const logoSvg=id=>document.querySelector("header .logo svg")?.outerHTML.replace(/lgH/g,id)||"";
- const TABS=[["home","Overview"],["pay","Payments"],["users","Users"],["log","Activity"],["price","Prices"]];
+ const TABS=[["home","Overview"],["pay","Payments"],["users","Users"],["log","Activity"],["price","Prices"],["set","Settings"]];
  // the phone's Back button closes the panel before it does anything else
  addEventListener("popstate",e=>{if(!pushed)return;pushed=false;e.stopImmediatePropagation();adm.hidden=true;lockAdmin();document.body.classList.remove("adm-open");sync();if(home){home=false;go("dash")}});
  function show(){clearHash();adm.hidden=false;document.body.classList.add("adm-open");if(!pushed){history.pushState({v:viewNow()||"dash",adm:1},"");pushed=true}}
@@ -4503,11 +4521,12 @@ var qrcode = function() {
  function ownerLogin(){showGate();setMode("in");gate.classList.add("owner");$("auX").hidden=false}
  $("auX").onclick=()=>{gate.hidden=true;gate.classList.remove("owner");wantAdmin=false;clearHash();if(need())showGate()};
  async function load(){const first=!data.o;if(first)adm.innerHTML=shell('<div class="askel"><i></i><i></i><i></i><i></i></div>');adm.classList.add("loading");
-  try{const[o,u,e,p,r,a,m]=await Promise.all([rpc("asp_admin_overview"),rpc("asp_admin_users"),rpc("asp_admin_events"),rpc("asp_public"),rpc("asp_admin_requests").catch(x=>{if(x.status===404)return null;throw x}),rpc("asp_admin_settings").catch(x=>{if(x.status===404)return null;throw x}),rpc("asp_admin_sms").catch(x=>{if(x.status===404)return null;throw x})]);if(adm.hidden)return;data={o,u,e,r,a,m,k:data.k};pub=p;put("aspPub",p);draw()}
+  try{const opt=f=>rpc(f).catch(x=>{if(x.status===404)return null;throw x});
+   const[o,u,e,p,r,a,m,ib,al]=await Promise.all([rpc("asp_admin_overview"),rpc("asp_admin_users"),rpc("asp_admin_events"),rpc("asp_public"),rpc("asp_admin_requests").catch(x=>{if(x.status===404)return null;throw x}),rpc("asp_admin_settings").catch(x=>{if(x.status===404)return null;throw x}),opt("asp_admin_sms"),opt("asp_admin_inbox"),opt("asp_admin_alerts")]);if(adm.hidden)return;data={o,u,e,r,a,m,ib,al,k:data.k};pub=p;put("aspPub",p);draw()}
   catch(x){if(/admin locked/i.test(x.message)){openAdmin();return}adm.innerHTML=shell(`<div class="apanelbox"><p>${esc(x.message)}</p><button type="button" class="pri" data-x="reload">Try again</button></div>`)}
   adm.classList.remove("loading")}
  const waitingCount=()=>(data.r||[]).filter(x=>x.status==="pending").length;
- const navBtns=()=>TABS.map(([k,n])=>`<button type="button" data-t="${k}" class="${k===tab?"on":""}"${k===tab?' aria-current="page"':""}>${ic(k)}<span>${n}</span>${k==="pay"&&waitingCount()?`<sup>${waitingCount()}</sup>`:""}</button>`).join("");
+ const navBtns=()=>TABS.map(([k,n])=>`<button type="button" data-t="${k}" class="${k===tab?"on":""}"${k===tab?' aria-current="page"':""}>${ic(k)}<span>${n}</span>${k==="pay"&&waitingCount()?`<sup>${waitingCount()}</sup>`:""}${k==="users"&&data.ib?.length?`<sup>${data.ib.length}</sup>`:""}</button>`).join("");
  const shell=body=>`<div class="ashell">
   <div class="aside"><div class="abrand">${logoSvg("lgB")}<div><b>ASP Admin</b><small>Owner panel</small></div></div><div class="atab" role="navigation" aria-label="Admin">${navBtns()}</div>
    <div class="afoot"><button type="button" class="apub" data-x="public">${ic("back")}<span>Back to Public Portal</span></button><button type="button" class="aout" data-x="logout">${ic("out")}<span>Log out</span></button></div></div>
@@ -4540,9 +4559,20 @@ var qrcode = function() {
     ${data.a?.auto_on?'<p class="awarn">Auto approve is ON: a made-up UTR can pass. Untick it above and press Save auto approve.</p>':""}
     <p class="mut">Match the amount, with its paise, and the time in your bank SMS before you press Approve.</p>
     <div id="adReqs">${r.map(x=>`<article data-r="${x.id}" class="${x.status}"><div class="aline"><span><b>${esc(x.name||x.email)}</b><small>${esc(nameOf(x.item))} &middot; ${when(x.at)}</small></span><em>${rs(x.amount)}</em></div><p class="autr">${/^SMS/.test(x.utr)?"<b>Confirmed by bank SMS</b>":`UTR <b>${esc(x.utr)}</b>`}</p>${x.status==="pending"?'<span class="aacts"><button type="button" class="pri" data-q="ok">Approve</button><button type="button" class="bad" data-q="no">Reject</button></span>':x.status==="ok"&&x.auto?'<p class="atag auto">Auto approved</p><span class="aacts"><button type="button" class="bad" data-q="fake">Not received</button></span>':`<p class="atag">${x.status==="ok"?"Approved":x.status==="fake"?"Money not received - account blocked":"Rejected"}</p>`}</article>`).join("")||empty("No payments yet","Customer payments will appear here.")}</div>`}
-  if(tab==="users")h=`<input id="adQ" type="search" placeholder="Search name or email" aria-label="Search users"><div id="adList">${u.map(x=>`<article data-id="${x.id}" data-s="${esc((x.name+" "+x.mobile+" "+x.email).toLowerCase())}"><div class="auser"><i>${initial(x)}</i><div><b>${esc(x.name||"(no name)")}</b>${x.is_admin?" <em>Owner</em>":""}${x.blocked?' <em class="bad">Blocked</em>':""}<small>${esc(x.email)}</small><small>Joined ${when(x.joined)}</small></div></div>
+  if(tab==="users")h=(data.ib||[]).map(x=>`<div class="apanelbox inbox" data-m="${x.id}"><h3>${x.kind==="reset"?"Forgot password":"Message"}</h3><p><b>${esc(x.name||x.email)}</b><br><small>${esc(x.email)} &middot; ${when(x.at)}</small></p>${x.kind==="reset"?`<p>Mobile: <b>${esc(x.phone)}</b></p><p class="awarn">${x.uid?"Anyone can type another person's email. Give the password only if you know this customer and this number.":"No account has this email."}</p>`:`<p>${esc(x.body)}</p>`}<span class="aacts">${x.kind==="reset"&&x.uid?'<button type="button" class="pri" data-m-act="reset">Set new password</button>':""}<button type="button" data-m-act="done">Done</button></span></div>`).join("")+`<p class="mut">Only an account you make an owner here uses the tools free.</p><input id="adQ" type="search" placeholder="Search name or email" aria-label="Search users"><div id="adList">${u.map(x=>`<article data-id="${x.id}" data-s="${esc((x.name+" "+x.mobile+" "+x.email).toLowerCase())}"><div class="auser"><i>${initial(x)}</i><div><b>${esc(x.name||"(no name)")}</b>${x.free?" <em>Owner &middot; free</em>":""}${x.is_admin?" <em>Admin</em>":""}${x.blocked?' <em class="bad">Blocked</em>':""}<small>${esc(x.email)}</small><small>Joined ${when(x.joined)}</small></div></div>
     <dl><div><dt>PAN taps</dt><dd>${x.pan}</dd></div><div><dt>Jobs</dt><dd>${x.jobs}</dd></div><div><dt>Total</dt><dd>${rs(x.total)}</dd></div><div><dt>Paid</dt><dd>${rs(x.paid)}</dd></div><div><dt>Due</dt><dd class="due2">${rs(x.total-x.paid)}</dd></div></dl>
+    ${data.ib===null?"":`<span class="aacts"><button type="button" data-u="free">${x.free?"Remove free use":"Make owner (free use)"}</button></span>`}
     ${x.is_admin?"":`<span class="aacts"><button type="button" data-u="pay">Add payment</button><button type="button" data-u="block">${x.blocked?"Unblock":"Block"}</button><button type="button" data-u="pass">New password</button><button type="button" data-u="del" class="bad">Delete</button></span>`}</article>`).join("")||empty("No users yet","People appear here when they sign up.")}</div>`;
+  if(tab==="set")h=data.al===null?empty("One more step","Run the new update file in Supabase > SQL Editor, then press Refresh."):
+   `<form class="apanelbox" id="adKey" novalidate><h3>Change admin key</h3><input id="akO" type="password" autocomplete="off" placeholder="Current admin key" aria-label="Current admin key"><input id="akN" type="password" autocomplete="off" placeholder="New admin key (8 or more letters and digits)" aria-label="New admin key"><input id="akR" type="password" autocomplete="off" placeholder="New admin key again" aria-label="New admin key again"><p class="mut">Capital and small letters count as the same. Other accounts lose admin rights.</p><p id="akE2" role="alert"></p><button class="pri">Save new admin key</button></form>
+    <form class="apanelbox" id="adPw" novalidate><h3>Change my login password</h3>${pwFields("ap")}<p id="apE" role="alert"></p><button class="pri">Save new password</button></form>
+    <form class="apanelbox" id="adAl" novalidate><h3>Alerts on your phone</h3><p class="${data.al.tg||data.al.wa?"atag":"mut"}">Telegram: ${data.al.tg?"ON":"OFF"} &middot; WhatsApp: ${data.al.wa?"ON":"OFF"}${data.al.last?" &middot; last send: "+(data.al.last==="200"?"OK":esc(data.al.last)):""}</p>
+     <p class="mut">A new payment sends a message at once, a reminder after 1 minute and one after 30 minutes.</p>
+     <h4>Telegram (free)</h4><p class="mut">In Telegram open @BotFather, send /newbot and copy the token. Then open your new bot, press Start, and press Find my chat ID.</p>
+     <input id="alTok" type="password" autocomplete="off" placeholder="${data.al.tg?"Token saved (leave empty to keep)":"Bot token"}" aria-label="Telegram bot token"><input id="alChat" inputmode="numeric" autocomplete="off" placeholder="Chat ID" value="${esc(data.al.chat)}" aria-label="Telegram chat ID"><button type="button" data-al="find">Find my chat ID</button>
+     <h4>WhatsApp (CallMeBot, free for your own number)</h4><p class="mut">Get an API key from callmebot.com. It may be closed to new numbers; leave empty if you have no key.</p>
+     <input id="alPh" inputmode="numeric" autocomplete="off" placeholder="Your WhatsApp number" value="${esc(data.al.phone)}" aria-label="WhatsApp number"><input id="alKey" type="password" autocomplete="off" placeholder="${data.al.wa?"Key saved (leave empty to keep)":"CallMeBot API key"}" aria-label="CallMeBot API key">
+     <button class="pri">Save alerts</button>${data.al.tg||data.al.wa?'<button type="button" data-al="test">Send test alert</button><button type="button" class="bad" data-al="off">Turn off alerts</button>':""}</form>`;
   if(tab==="log")h=e.length?`<div class="atable"><table><thead><tr><th>When</th><th>Who</th><th>What</th><th>Price</th></tr></thead><tbody>${e.map(x=>`<tr><td data-h="When">${when(x.at)}</td><td data-h="Who">${x.name||x.mobile?esc(x.name)+"<small>"+esc(x.mobile)+"</small>":"Visitor (not logged in)"}</td><td data-h="What">${esc(what(x))}</td><td data-h="Price">${x.kind==="pan"?"-":rs(x.price)}</td></tr>`).join("")}</tbody></table></div>`:empty("Nothing yet","PAN taps and finished jobs will show here.");
   if(tab==="price")h=`<p class="mut">Price in rupees. 0 means free.</p><div class="arow"><input id="adAll" type="number" min="0" inputmode="numeric" placeholder="One price" aria-label="One price for all card tools"><button type="button" data-x="cards">Put on all card tools</button></div><div id="adPr">${allItems().map(([i,n])=>`<label><span>${esc(n)}</span><b>&#8377;</b><input type="number" min="0" max="100000" inputmode="numeric" data-i="${esc(i)}" value="${Number(pub?.prices?.[i]||0)}"></label>`).join("")}</div><button type="button" class="pri asave" data-x="save">Save prices</button>`;
   const y=adm.querySelector(".amain")?.dataset.tab===tab?adm.querySelector(".amain").scrollTop:0;
@@ -4554,9 +4584,18 @@ var qrcode = function() {
     if(e.target.closest("[data-sms]")&&confirm("Turn off automatic approval by SMS?")){data.k=null;act("asp_admin_sms_off",{},"Turned off")}}}
   const mk=marked&&adm.querySelector(`#adReqs [data-r="${Number(marked)}"]`);if(mk){marked=null;mk.classList.add("marked");setTimeout(()=>mk.scrollIntoView({block:"center",behavior:"smooth"}),300)}
   const af=$("adAuto");if(af)af.onsubmit=e=>{e.preventDefault();act("asp_admin_auto",{p_on:$("adAon").checked,p_max:Number($("adAmax").value),p_day:Number($("adAday").value)},"Auto approve saved")};
+  const kf=$("adKey");if(kf)kf.onsubmit=async e=>{e.preventDefault();const o=$("akO").value,n=$("akN").value,err=t=>$("akE2").textContent=t,c=x=>x.replace(/[^a-z0-9]/gi,"").toUpperCase();
+   if(c(n).length<8)return err("The new key needs at least 8 letters or digits");if(c(n)!==c($("akR").value))return err("The two new keys are not the same");
+   try{if(await rpc("asp_admin_change_key",{p_old:o,p_new:n})){toast("Admin key changed. Keep it safe.");kf.reset();err("")}else err("The current key is wrong")}catch(x){err(x.message)}};
+  const wf=$("adPw");if(wf)wf.onsubmit=e=>{e.preventDefault();changePw("ap",()=>wf.reset())};
+  const lf=$("adAl");if(lf){lf.onsubmit=e=>{e.preventDefault();act("asp_admin_alerts_set",{p_tg_token:$("alTok").value,p_tg_chat:$("alChat").value,p_wa_phone:$("alPh").value,p_wa_key:$("alKey").value,p_site:location.origin+location.pathname},"Alerts saved")};
+   lf.onclick=async e=>{const k=e.target.closest("[data-al]")?.dataset.al;if(!k)return;
+    if(k==="find"){const t=$("alTok").value.trim();if(!t)return toast("Paste the bot token first");try{const j=await(await fetch("https://api.telegram.org/bot"+encodeURIComponent(t).replace("%3A",":")+"/getUpdates",{cache:"no-store"})).json();const m=(j.result||[]).map(u=>u.message?.chat).filter(c=>c&&c.type==="private").pop();if(m){$("alChat").value=m.id;toast("Found: "+(m.first_name||m.id)+". Now press Save alerts.")}else toast(j.ok?"Open your bot, press Start, then try again":"That token is wrong")}catch{toast("Could not reach Telegram")}}
+    if(k==="test")act("asp_admin_alert_test",{},"Test sent. Check your phone.");
+    if(k==="off"&&confirm("Turn off all alerts?"))act("asp_admin_alerts_off",{},"Alerts off")}}
   const q=$("adQ");if(q)q.oninput=()=>adm.querySelectorAll("#adList article").forEach(a=>a.hidden=!a.dataset.s.includes(q.value.toLowerCase()));
   const r=$("adReq");if(r)r.onchange=()=>act("asp_admin_require_login",{p_on:r.checked},r.checked?"Login is now required":"Website is open to everyone")}
- async function act(fn,args,okText){try{await rpc(fn,args);toast(okText);freshPub(true)}catch(x){toast(x.message)}await load()}
+ async function act(fn,args,okText){try{await rpc(fn,args);toast(okText);if(fn==="asp_admin_free"){await loadMe();chip()}freshPub(true)}catch(x){toast(x.message)}await load()}
  adm.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;const{x,t,u}=b.dataset;
   if(x==="public")leave(true);else if(x==="logout"){leave(true);logout()}else if(x==="reload")load();else if(t){tab=t;draw()}
   else if(x==="cards"){const v=$("adAll").value;if(v==="")return toast("Write a price first");adm.querySelectorAll('#adPr input[data-i^="card:"]').forEach(i=>i.value=v);toast("Now press Save prices")}
@@ -4565,12 +4604,18 @@ var qrcode = function() {
    if(yes){const v=prompt("Amount you really received from "+(row.name||row.email)+" (UTR "+row.utr+")",row.amount);if(v!==null&&Number(v)>0)act("asp_admin_decide",{p_id:id,p_ok:true,p_amount:Number(v)},"Approved")}
    else if(b.dataset.q==="fake"){if(confirm("Money not received? "+rs(row.amount)+" is taken back and this account is blocked."))act("asp_admin_decide",{p_id:id,p_ok:false,p_amount:null},"Taken back and blocked")}
    else if(confirm("Reject this payment?"))act("asp_admin_decide",{p_id:id,p_ok:false,p_amount:null},"Rejected")}
+  else if(b.dataset.mAct){const id=Number(b.closest("[data-m]").dataset.m),x=data.ib.find(z=>z.id===id);
+   if(b.dataset.mAct==="done")return act("asp_admin_inbox_done",{p_id:id},"Cleared");
+   const v=prompt("New password for "+(x.name||x.email)+" (at least 6 characters)");if(!v)return;if(v.length<6)return toast("At least 6 characters");
+   (async()=>{try{await rpc("asp_admin_password",{p_user:x.uid,p_password:v});const ph=x.phone.length===10?"91"+x.phone:x.phone;
+    const a=b.closest("[data-m]");a.querySelector(".aacts").innerHTML=`<a class="hwa" target="_blank" rel="noopener" href="${esc("https://wa.me/"+ph+"?text="+encodeURIComponent("ASP Card Studio: your new password is "+v+" . After logging in, change it from your account button."))}">Send it on WhatsApp</a><button type="button" data-m-act="done">Done</button>`;toast("Password changed")}catch(e){toast(e.message)}})()}
   else if(u){const id=b.closest("article").dataset.id,w=data.u.find(z=>z.id===id);
+   if(u==="free"&&(w.free||confirm("Let "+(w.name||w.email)+" use every tool free?")))act("asp_admin_free",{p_user:id,p_on:!w.free},w.free?"Free use removed":"Made owner");
    if(u==="pay"){const v=Number(prompt("Money received from "+w.name+" (rupees)",Math.max(0,w.total-w.paid)));if(v)act("asp_admin_payment",{p_user:id,p_amount:v},"Payment added")}
    if(u==="block")act("asp_admin_block",{p_user:id,p_on:!w.blocked},w.blocked?"Unblocked":"Blocked");
    if(u==="pass"){const v=prompt("New password for "+w.name+" (at least 6 characters)");if(v)act("asp_admin_password",{p_user:id,p_password:v},"Password changed")}
    if(u==="del"&&confirm("Delete "+w.name+" for good?"))act("asp_admin_delete",{p_user:id},"User deleted")}});
- setInterval(async()=>{if(adm.hidden||document.hidden||!data.r)return;try{const r=await rpc("asp_admin_requests"),before=waitingCount();if(JSON.stringify(r)===JSON.stringify(data.r))return;data.r=r;if(waitingCount()>before){toast("New payment to check");if(navigator.vibrate)navigator.vibrate(150)}if(!document.activeElement?.closest("#adUpi,#adSms,#adAuto,#adPr,#adQ"))draw()}catch(x){if(/admin locked/i.test(x.message))openAdmin()}},6000);
+ setInterval(async()=>{if(adm.hidden||document.hidden||!data.r)return;try{const r=await rpc("asp_admin_requests"),before=waitingCount();if(JSON.stringify(r)===JSON.stringify(data.r))return;data.r=r;if(waitingCount()>before){toast("New payment to check");if(navigator.vibrate)navigator.vibrate(150)}if(!document.activeElement?.closest("#adUpi,#adSms,#adAuto,#adPr,#adQ,#adKey,#adPw,#adAl")&&tab!=="set")draw()}catch(x){if(/admin locked/i.test(x.message))openAdmin()}},6000);
  window.aspAdmin=openAdmin;
 
  // ---- start ----
@@ -4677,5 +4722,5 @@ if(matchMedia("(max-width:760px)").matches){$("q").placeholder="Search any tool"
  new MutationObserver(sync).observe(P,{attributes:true,attributeFilter:["data-at"]});sync();
  const onPage=()=>document.body.classList.toggle("stepping",!P.classList.contains("hide"));new MutationObserver(onPage).observe(P,{attributes:true,attributeFilter:["class"]});onPage()}
 </script>
-<script>window.ASP_VERSION="5a4154f86a"</script></body>
+<script>window.ASP_VERSION="952def03d8"</script></body>
 </html>
