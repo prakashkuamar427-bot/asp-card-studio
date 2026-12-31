@@ -342,6 +342,14 @@ nav #navAny svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-widt
 @media print{#tabs,#msheet,.ptools,.pshade{display:none!important}}
 @keyframes sheetup{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
 @keyframes rise{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+/* small install button: the arrow drops, a light passes over it */
+#install.instbtn{display:inline-flex;align-items:center;gap:8px;justify-self:start;align-self:flex-start;width:auto;min-height:44px;margin:0 0 12px;padding:8px 18px;border:0;border-radius:99px;background:linear-gradient(115deg,#3346c8 40%,#8b6cf0 50%,#3346c8 60%) 100% 0/300% 100%;color:#fff;font:700 .9rem/1 inherit;font-family:inherit;box-shadow:0 8px 18px #3346c844;animation:instsheen 3.2s ease-in-out infinite}
+#install.instbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#install.instbtn path{animation:instdrop 1.6s cubic-bezier(.22,1,.36,1) infinite}
+#install.instbtn:active{transform:scale(.96)}
+@keyframes instsheen{0%,30%{background-position:100% 0}80%,100%{background-position:0 0}}
+@keyframes instdrop{0%{transform:translateY(-3px);opacity:.4}45%,100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){#install.instbtn,#install.instbtn path{animation:none}}
 </style>
 <style>
 .logo{display:flex;align-items:center;gap:9px;line-height:1.1}.logo .lg{width:38px;height:38px;flex:none;filter:drop-shadow(0 3px 6px #4338ca55)}.logo small{display:block;font-size:.62rem;font-weight:600;letter-spacing:.08em;color:#6b7290;text-transform:uppercase}
@@ -397,6 +405,9 @@ body.away #panbar{padding:6px 12px;margin-bottom:10px}body.away #panbar small{di
 #admin h2,#admin p{margin:0}#adIn,#adOut{display:grid;gap:10px}#adCode{text-align:center;letter-spacing:.18em;font-size:1.1rem}#adErr{color:#c62828;font-weight:700;min-height:1.2em}#adN{font-size:3.2rem;line-height:1.1;color:#1f3fae}
 header .logo{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 @media screen and (max-width:430px){#panbar i{display:none}#panbar{gap:8px}#panbar b{font-size:1.02rem;white-space:nowrap}#panbar small{font-size:.7rem}#panbar u{padding:8px 11px;font-size:.76rem}}
+
+header .logo{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}header .logo *{pointer-events:none}
+@media screen and (max-width:360px){#panbar span{min-width:0}#panbar b{font-size:.92rem!important;white-space:normal!important}#panbar small{font-size:.64rem!important}#panbar u{padding:7px 9px!important;font-size:.7rem!important}}
 </style>
 <style>
 #bgr{max-width:1100px}
@@ -560,6 +571,10 @@ body.dark .atabs{background:#ffffff14}
 @media print{#apay,#auth,#ablock,#amine,#apanel,#aprice{display:none!important}}
 @keyframes orb{50%{transform:translateY(26px) scale(1.08)}}@keyframes shake{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
 @media (prefers-reduced-motion:reduce){.orbs i,.aring i,.acard{animation:none!important}}
+
+#adAuto{gap:10px}#adAuto label{display:grid;gap:4px;font-weight:600;font-size:.85rem}#adAuto .bcheck{display:flex;gap:8px;align-items:center}
+#adAuto input:not([type=checkbox]){border:1.5px solid #d5d9ec;border-radius:12px;min-height:46px;padding:10px 12px;width:100%;background:var(--card,#fff);color:inherit}
+.atag.auto{color:#b45309}#adReqs article.fake{border-color:#c62828}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="app-192.png"><link rel="apple-touch-icon" href="app-mask-512.png"><meta name="theme-color" content="#0b123a"></head>
 <body>
@@ -1738,7 +1753,7 @@ render();cashUI();photo();
 // ===== Works offline and installs like an app (only when opened as a website) =====
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(e=>console.warn(e));
 let installAsk=null;
-addEventListener("beforeinstallprompt",e=>{e.preventDefault();installAsk=e;if($("install"))return;const b=document.createElement("button");b.id="install";b.type="button";b.className="pri wide";b.textContent="\u2B07 Install this website as an app";b.onclick=async()=>{await installAsk.prompt();b.remove()};$("services").before(b)});
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();installAsk=e;if($("install"))return;const b=document.createElement("button");b.id="install";b.type="button";b.className="instbtn";b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>Install app</span>';b.onclick=async()=>{await installAsk.prompt();b.remove()};$("services").before(b)});
 
 // ===== Image to PDF: change page order and turn pages =====
 {const base=tUI;tUI=function(){base();[...$("tlist").children].forEach((d,i)=>{const row=document.createElement("div");row.className="row center";row.style.margin="0";
@@ -4241,7 +4256,7 @@ var qrcode = function() {
  const setMode=m=>{mode=m;gate.classList.toggle("signup",m==="up");gate.querySelectorAll("[data-m]").forEach(b=>b.classList.toggle("on",b.dataset.m===m));$("auGo").textContent=m==="up"?"Create account":"Log in";$("auPass").autocomplete=m==="up"?"new-password":"current-password";$("auErr").textContent=""};
  const need=()=>!!(pub&&pub.require_login)&&!ses;
  function showGate(){gate.hidden=false;$("auX").hidden=need();setMode(mode)}
- function sync(){if(need())showGate();else if(!wantAdmin)gate.hidden=true;else $("auX").hidden=false;blocked.hidden=!(ses&&me&&me.blocked&&!me.is_admin);acct.textContent=ses?(me?.is_admin?"Admin":me&&me.name?me.name.split(" ")[0]:"Account"):"Log in";acct.classList.toggle("isadm",!!me?.is_admin);chip()}
+ function sync(){if(need())showGate();else if(!wantAdmin)gate.hidden=true;else $("auX").hidden=false;blocked.hidden=!(ses&&me&&me.blocked&&!me.is_admin);acct.textContent=ses?(me&&me.name?me.name.split(" ")[0]:"Account"):"Log in";chip()}
  gate.querySelector(".atabs").onclick=e=>{const b=e.target.closest("[data-m]");if(b)setMode(b.dataset.m)};
  $("auEye").onclick=()=>{const p=$("auPass");p.type=p.type==="password"?"text":"password";$("auEye").textContent=p.type==="password"?"Show":"Hide"};
  $("auX").onclick=()=>{gate.hidden=true;wantAdmin=false;clearHash()};
@@ -4254,15 +4269,15 @@ var qrcode = function() {
   catch(x){err(/invalid login|invalid_grant|credentials/i.test(x.message)?"Email or password is wrong":/already|registered/i.test(x.message)?"This email already has an account. Log in.":x.message)}
   finally{$("auGo").disabled=false;gate.classList.remove("busy")}};
  async function loadMe(){if(!ses)return;try{const m=await rpc("asp_me");if(m){me=m;put("aspMe",m)}else keep(null)}catch(e){if(e.status===401)keep(null)}}
- const logout=async()=>{try{await fresh();await req("/auth/v1/logout",{},true)}catch{}keep(null);adm.hidden=true;document.body.classList.remove("adm-open");data={};wantAdmin=false;clearHash();setMode("in");sync()};
+ const logout=async()=>{try{await rpc("asp_admin_lock")}catch{}try{await fresh();await req("/auth/v1/logout",{},true)}catch{}keep(null);adm.hidden=true;adm.innerHTML="";document.body.classList.remove("adm-open");data={};wantAdmin=false;clearHash();setMode("in");sync()};
  $("abOut").onclick=logout;
 
  // ---- account button and my account ----
  const acct=document.createElement("button");acct.type="button";acct.id="acct";const head=$("theme").parentElement;head.insertBefore(acct,$("theme"));
  const card=document.createElement("div");card.id="amine";card.hidden=true;document.body.appendChild(card);
- acct.onclick=async()=>{if(!ses){showGate();$("auX").hidden=false;return}await loadMe();sync();if(!ses)return;if(me?.is_admin){openAdmin();return}
-  card.innerHTML=`<div class="acard"><h2>${esc(me?.name||"My account")}</h2><p class="mut">${esc(me?.email)}</p>${me?.is_admin?'<button type="button" class="pri" data-a="admin">Open admin panel</button>':`<p>${Number(me?.balance)<0?"Amount to pay":"Your balance"}</p><strong class="due">${rs(Math.abs(me?.balance??me?.due??0))}</strong>`}<button type="button" data-a="out">Log out</button><button type="button" data-a="x">Close</button></div>`;card.hidden=false};
- card.onclick=e=>{const a=e.target.closest("[data-a]")?.dataset.a;if(a||e.target===card)card.hidden=true;if(a==="out")logout();if(a==="admin")openAdmin()};
+ acct.onclick=async()=>{if(!ses){showGate();$("auX").hidden=false;return}await loadMe();sync();if(!ses)return;
+  card.innerHTML=`<div class="acard"><h2>${esc(me?.name||"My account")}</h2><p class="mut">${esc(me?.email)}</p>${me?.is_admin?'':`<p>${Number(me?.balance)<0?"Amount to pay":"Your balance"}</p><strong class="due">${rs(Math.abs(me?.balance??me?.due??0))}</strong>`}<button type="button" data-a="out">Log out</button><button type="button" data-a="x">Close</button></div>`;card.hidden=false};
+ card.onclick=e=>{const a=e.target.closest("[data-a]")?.dataset.a;if(a||e.target===card)card.hidden=true;if(a==="out")logout()};
 
  // ---- price of the tool that is open, and counting each finished job once ----
  const ITEMS={photo:"Passport Photo",bgr:"Background Remover",resize:"Photo & Sign Resizer",topdf:"Image to PDF",resume:"Resume Maker",school:"ID Card Maker",sheet:"PVC Sheet Printing",anyf:"Print Any File"};
@@ -4326,18 +4341,21 @@ var qrcode = function() {
  const logoSvg=id=>document.querySelector("header .logo svg")?.outerHTML.replace(/lgH/g,id)||"";
  const TABS=[["home","Overview"],["pay","Payments"],["users","Users"],["log","Activity"],["price","Prices"]];
  // the phone's Back button closes the panel before it does anything else
- addEventListener("popstate",e=>{if(!pushed)return;pushed=false;e.stopImmediatePropagation();adm.hidden=true;document.body.classList.remove("adm-open");sync();if(home){home=false;go("dash")}});
+ addEventListener("popstate",e=>{if(!pushed)return;pushed=false;e.stopImmediatePropagation();adm.hidden=true;lockAdmin();document.body.classList.remove("adm-open");sync();if(home){home=false;go("dash")}});
  function show(){clearHash();adm.hidden=false;document.body.classList.add("adm-open");if(!pushed){history.pushState({v:viewNow()||"dash",adm:1},"");pushed=true}}
- function leave(toHome){wantAdmin=false;home=!!toHome;adm.hidden=true;document.body.classList.remove("adm-open");gate.classList.remove("owner");clearHash();if(pushed)history.back();else{sync();if(toHome)go("dash")}}
- async function openAdmin(){card.hidden=true;wantAdmin=true;if(!ses){ownerLogin();return}await loadMe();if(!ses){ownerLogin();return}wantAdmin=false;gate.hidden=true;gate.classList.remove("owner");show();
-  if(!me?.is_admin){adm.innerHTML=`<div class="akey"><form class="acard" id="akF"><div class="ashield">${ic("lock")}</div><h2>Owner verification</h2><p class="mut">Logged in as ${esc(me?.email)}. Enter your admin key once to make this account the owner.</p><input id="akC" type="password" autocomplete="off" autocapitalize="characters" placeholder="ASP-XXXX-XXXX-XXXX" aria-label="Admin key"><p id="akE" role="alert"></p><button class="pri">Unlock admin panel</button><button type="button" data-x="public">${ic("back")} Back to Public Portal</button></form></div>`;
-   $("akF").onsubmit=async e=>{e.preventDefault();try{if(await rpc("asp_claim_admin",{p_code:$("akC").value})){await loadMe();sync();openAdmin()}else $("akE").textContent="Wrong key"}catch(x){$("akE").textContent=x.message}};return}
-  load()}
+ function leave(toHome){wantAdmin=false;home=!!toHome;adm.hidden=true;lockAdmin();document.body.classList.remove("adm-open");gate.classList.remove("owner");clearHash();if(pushed)history.back();else{sync();if(toHome)go("dash")}}
+ const lockAdmin=()=>{data={};adm.innerHTML="";if(ses)rpc("asp_admin_lock").catch(()=>{})};
+ async function openAdmin(){card.hidden=true;wantAdmin=true;if(!ses){ownerLogin();return}await loadMe();if(!ses){ownerLogin();return}wantAdmin=false;gate.hidden=true;gate.classList.remove("owner");data={};show();
+  // the admin key is asked every single time, and the server checks it
+  adm.innerHTML=`<div class="akey"><form class="acard" id="akF"><div class="ashield">${ic("lock")}</div><h2>Owner verification</h2><p class="mut">Enter your admin key.</p><input id="akC" type="password" autocomplete="off" autocapitalize="characters" placeholder="ASP-XXXX-XXXX-XXXX" aria-label="Admin key"><p id="akE" role="alert"></p><button class="pri">Unlock admin panel</button><button type="button" data-x="public">${ic("back")} Back to Public Portal</button></form></div>`;
+  $("akF").onsubmit=async e=>{e.preventDefault();const code=$("akC").value;$("akC").value="";try{
+    const ok=await rpc("asp_admin_unlock",{p_code:code}).catch(x=>{if(x.status===404)return rpc("asp_claim_admin",{p_code:code});throw x});
+    if(ok){await loadMe();sync();load()}else $("akE").textContent="Wrong key"}catch(x){$("akE").textContent=x.message}}}
  function ownerLogin(){showGate();setMode("in");gate.classList.add("owner");$("auX").hidden=false}
  $("auX").onclick=()=>{gate.hidden=true;gate.classList.remove("owner");wantAdmin=false;clearHash();if(need())showGate()};
  async function load(){const first=!data.o;if(first)adm.innerHTML=shell('<div class="askel"><i></i><i></i><i></i><i></i></div>');adm.classList.add("loading");
-  try{const[o,u,e,p,r]=await Promise.all([rpc("asp_admin_overview"),rpc("asp_admin_users"),rpc("asp_admin_events"),rpc("asp_public"),rpc("asp_admin_requests").catch(x=>{if(x.status===404)return null;throw x})]);data={o,u,e,r};pub=p;put("aspPub",p);draw()}
-  catch(x){adm.innerHTML=shell(`<div class="apanelbox"><p>${esc(x.message)}</p><button type="button" class="pri" data-x="reload">Try again</button></div>`)}
+  try{const[o,u,e,p,r,a]=await Promise.all([rpc("asp_admin_overview"),rpc("asp_admin_users"),rpc("asp_admin_events"),rpc("asp_public"),rpc("asp_admin_requests").catch(x=>{if(x.status===404)return null;throw x}),rpc("asp_admin_settings").catch(x=>{if(x.status===404)return null;throw x})]);if(adm.hidden)return;data={o,u,e,r,a};pub=p;put("aspPub",p);draw()}
+  catch(x){if(/admin locked/i.test(x.message)){openAdmin();return}adm.innerHTML=shell(`<div class="apanelbox"><p>${esc(x.message)}</p><button type="button" class="pri" data-x="reload">Try again</button></div>`)}
   adm.classList.remove("loading")}
  const waitingCount=()=>(data.r||[]).filter(x=>x.status==="pending").length;
  const navBtns=()=>TABS.map(([k,n])=>`<button type="button" data-t="${k}" class="${k===tab?"on":""}"${k===tab?' aria-current="page"':""}>${ic(k)}<span>${n}</span>${k==="pay"&&waitingCount()?`<sup>${waitingCount()}</sup>`:""}</button>`).join("");
@@ -4362,8 +4380,11 @@ var qrcode = function() {
   if(tab==="pay"){const r=data.r;h=r===null?empty("One more step","Run the payment update file in Supabase > SQL Editor, then press Refresh."):
    `<form class="apanelbox" id="adUpi" novalidate><h3>Your UPI for receiving money</h3><input id="adUid" placeholder="yourname@bank" autocomplete="off" aria-label="Your UPI ID" value="${esc(pub?.upi_id)}"><input id="adUnm" placeholder="Name shown to payer" aria-label="Name shown to payer" value="${esc(pub?.upi_name)}">
     <label class="bcheck"><input type="checkbox" id="adFirst" ${pub?.pay_first?"checked":""}> Payment is needed before download or print</label><button class="pri">Save payment settings</button></form>
-    <p class="mut">Check the UTR number and amount in your own UPI app or bank before you press Approve.</p>
-    <div id="adReqs">${r.map(x=>`<article data-r="${x.id}" class="${x.status}"><div class="aline"><span><b>${esc(x.name||x.email)}</b><small>${esc(nameOf(x.item))} &middot; ${when(x.at)}</small></span><em>${rs(x.amount)}</em></div><p class="autr">UTR <b>${esc(x.utr)}</b></p>${x.status==="pending"?'<span class="aacts"><button type="button" class="pri" data-q="ok">Approve</button><button type="button" class="bad" data-q="no">Reject</button></span>':`<p class="atag">${x.status==="ok"?"Approved":"Rejected"}</p>`}</article>`).join("")||empty("No payments yet","Customer payments will appear here.")}</div>`}
+    ${data.a?`<form class="apanelbox" id="adAuto" novalidate><h3>Auto approve</h3><label class="bcheck"><input type="checkbox" id="adAon" ${data.a.auto_on?"checked":""}> Approve a new UTR at once, without waiting for me</label>
+     <label>Largest single payment (\u20B9)<input id="adAmax" inputmode="numeric" value="${Number(data.a.auto_max)}"></label><label>Largest total in one day (\u20B9)<input id="adAday" inputmode="numeric" value="${Number(data.a.auto_day)}"></label>
+     <p class="mut">The website cannot see your bank. A made-up number can pass. Match every "Auto" entry with your bank and press "Not received" for a false one.</p><button class="pri">Save auto approve</button></form>`:`<p class="mut">Run the new update file in Supabase to get auto approve and the stronger admin lock.</p>`}
+    <p class="mut">Check the UTR number and amount in your own UPI app or bank.</p>
+    <div id="adReqs">${r.map(x=>`<article data-r="${x.id}" class="${x.status}"><div class="aline"><span><b>${esc(x.name||x.email)}</b><small>${esc(nameOf(x.item))} &middot; ${when(x.at)}</small></span><em>${rs(x.amount)}</em></div><p class="autr">UTR <b>${esc(x.utr)}</b></p>${x.status==="pending"?'<span class="aacts"><button type="button" class="pri" data-q="ok">Approve</button><button type="button" class="bad" data-q="no">Reject</button></span>':x.status==="ok"&&x.auto?'<p class="atag auto">Auto approved</p><span class="aacts"><button type="button" class="bad" data-q="fake">Not received</button></span>':`<p class="atag">${x.status==="ok"?"Approved":x.status==="fake"?"Money not received - account blocked":"Rejected"}</p>`}</article>`).join("")||empty("No payments yet","Customer payments will appear here.")}</div>`}
   if(tab==="users")h=`<input id="adQ" type="search" placeholder="Search name or email" aria-label="Search users"><div id="adList">${u.map(x=>`<article data-id="${x.id}" data-s="${esc((x.name+" "+x.mobile+" "+x.email).toLowerCase())}"><div class="auser"><i>${initial(x)}</i><div><b>${esc(x.name||"(no name)")}</b>${x.is_admin?" <em>Owner</em>":""}${x.blocked?' <em class="bad">Blocked</em>':""}<small>${esc(x.email)}</small><small>Joined ${when(x.joined)}</small></div></div>
     <dl><div><dt>PAN taps</dt><dd>${x.pan}</dd></div><div><dt>Jobs</dt><dd>${x.jobs}</dd></div><div><dt>Total</dt><dd>${rs(x.total)}</dd></div><div><dt>Paid</dt><dd>${rs(x.paid)}</dd></div><div><dt>Due</dt><dd class="due2">${rs(x.total-x.paid)}</dd></div></dl>
     ${x.is_admin?"":`<span class="aacts"><button type="button" data-u="pay">Add payment</button><button type="button" data-u="block">${x.blocked?"Unblock":"Block"}</button><button type="button" data-u="pass">New password</button><button type="button" data-u="del" class="bad">Delete</button></span>`}</article>`).join("")||empty("No users yet","People appear here when they sign up.")}</div>`;
@@ -4372,6 +4393,7 @@ var qrcode = function() {
   const y=adm.querySelector(".amain")?.dataset.tab===tab?adm.querySelector(".amain").scrollTop:0;
   adm.innerHTML=shell(h);const main=adm.querySelector(".amain");main.dataset.tab=tab;main.scrollTop=y;
   const f=$("adUpi");if(f)f.onsubmit=e=>{e.preventDefault();act("asp_admin_pay_settings",{p_upi:$("adUid").value,p_name:$("adUnm").value,p_first:$("adFirst").checked},"Payment settings saved")};
+  const af=$("adAuto");if(af)af.onsubmit=e=>{e.preventDefault();act("asp_admin_auto",{p_on:$("adAon").checked,p_max:Number($("adAmax").value),p_day:Number($("adAday").value)},"Auto approve saved")};
   const q=$("adQ");if(q)q.oninput=()=>adm.querySelectorAll("#adList article").forEach(a=>a.hidden=!a.dataset.s.includes(q.value.toLowerCase()));
   const r=$("adReq");if(r)r.onchange=()=>act("asp_admin_require_login",{p_on:r.checked},r.checked?"Login is now required":"Website is open to everyone")}
  async function act(fn,args,okText){try{await rpc(fn,args);toast(okText)}catch(x){toast(x.message)}await load()}
@@ -4381,13 +4403,14 @@ var qrcode = function() {
   else if(x==="save"){const p={};adm.querySelectorAll("#adPr input").forEach(i=>p[i.dataset.i]=Math.max(0,Math.min(100000,Number(i.value)||0)));act("asp_admin_set_prices",{p_prices:p},"Prices saved")}
   else if(b.dataset.q){const id=Number(b.closest("article").dataset.r),row=data.r.find(z=>z.id===id),yes=b.dataset.q==="ok";
    if(yes){const v=prompt("Amount you really received from "+(row.name||row.email)+" (UTR "+row.utr+")",row.amount);if(v!==null&&Number(v)>0)act("asp_admin_decide",{p_id:id,p_ok:true,p_amount:Number(v)},"Approved")}
+   else if(b.dataset.q==="fake"){if(confirm("Money not received? "+rs(row.amount)+" is taken back and this account is blocked."))act("asp_admin_decide",{p_id:id,p_ok:false,p_amount:null},"Taken back and blocked")}
    else if(confirm("Reject this payment?"))act("asp_admin_decide",{p_id:id,p_ok:false,p_amount:null},"Rejected")}
   else if(u){const id=b.closest("article").dataset.id,w=data.u.find(z=>z.id===id);
    if(u==="pay"){const v=Number(prompt("Money received from "+w.name+" (rupees)",Math.max(0,w.total-w.paid)));if(v)act("asp_admin_payment",{p_user:id,p_amount:v},"Payment added")}
    if(u==="block")act("asp_admin_block",{p_user:id,p_on:!w.blocked},w.blocked?"Unblocked":"Blocked");
    if(u==="pass"){const v=prompt("New password for "+w.name+" (at least 6 characters)");if(v)act("asp_admin_password",{p_user:id,p_password:v},"Password changed")}
    if(u==="del"&&confirm("Delete "+w.name+" for good?"))act("asp_admin_delete",{p_user:id},"User deleted")}});
- setInterval(async()=>{if(adm.hidden||document.hidden||!data.r)return;try{const r=await rpc("asp_admin_requests"),before=waitingCount();data.r=r;if(waitingCount()===before)return;if(waitingCount()>before){toast("New payment to check");if(navigator.vibrate)navigator.vibrate(150)}if(!document.activeElement?.closest("#adUpi,#adPr,#adQ"))draw()}catch{}},6000);
+ setInterval(async()=>{if(adm.hidden||document.hidden||!data.r)return;try{const r=await rpc("asp_admin_requests"),before=waitingCount();if(JSON.stringify(r)===JSON.stringify(data.r))return;data.r=r;if(waitingCount()>before){toast("New payment to check");if(navigator.vibrate)navigator.vibrate(150)}if(!document.activeElement?.closest("#adUpi,#adAuto,#adPr,#adQ"))draw()}catch(x){if(/admin locked/i.test(x.message))openAdmin()}},6000);
  window.aspAdmin=openAdmin;
 
  // ---- start ----
@@ -4398,8 +4421,8 @@ var qrcode = function() {
 })();
 
 // ===== PAN card link. How many people opened it is shown only to the owner =====
-{const main=document.querySelector("main"),a=document.createElement("a");a.id="panbar";a.href="https://www.asponline.in/";a.target="_blank";a.rel="noopener";
- a.innerHTML='<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM7 10h5M7 14h3M15 10h3v5h-3z"/></svg></i><span><b>PAN Card Online</b><small>New PAN &middot; Correction &middot; Reprint</small></span><u>Apply Now <s aria-hidden="true">&#8594;</s></u>';
+{const main=document.querySelector("main"),a=document.createElement("a");a.id="panbar";a.href="https://www.asponline.in/";
+ a.innerHTML='<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM7 10h5M7 14h3M15 10h3v5h-3z"/></svg></i><span><b>Apply PAN Card</b><small>New PAN &middot; Correction &middot; Reprint</small></span><u><s aria-hidden="true">&#8592;</s> Back &amp; Apply PAN</u>';
  main.prepend(a);
  const API="https://abacus.jasoncameron.dev/",KEY="/asp-card-studio-suraj/pan-link",HASH="ebc28a0c44a0b47ad838405f74f85d6dc5ebbfd08acf6ce67d4cad876b02d457";
  const owner=()=>{try{return localStorage.getItem("aspOwner")===HASH}catch{return false}};
@@ -4416,10 +4439,9 @@ var qrcode = function() {
    if(h!==HASH){$("adErr").textContent="Wrong code";return}localStorage.setItem("aspOwner",h);paint()}catch{$("adErr").textContent="Open the website with https to use this"}};
  $("adNew").onclick=count;$("adLock").onclick=()=>{try{localStorage.removeItem("aspOwner")}catch{}paint()};$("adX").onclick=close;box.onclick=e=>{if(e.target===box)close()};
  addEventListener("keydown",e=>{if(e.key==="Escape"&&!box.hidden)close()});
- // two ways in: add #admin to the address, or (in the installed app) press and hold the logo for 2 seconds
- addEventListener("hashchange",()=>{if(location.hash==="#admin")open()});if(location.hash==="#admin")open();
+ // the only way in: press and hold the logo for 5 seconds
  const L=document.querySelector("header .logo");let t=0;const stop=()=>clearTimeout(t);
- if(L){L.addEventListener("pointerdown",()=>{stop();t=setTimeout(open,1800)});["pointerup","pointerleave","pointercancel"].forEach(n=>L.addEventListener(n,stop));L.addEventListener("contextmenu",e=>e.preventDefault())}}
+ if(L){L.addEventListener("pointerdown",()=>{stop();t=setTimeout(open,5000)});["pointerup","pointerleave","pointercancel"].forEach(n=>L.addEventListener(n,stop));L.addEventListener("contextmenu",e=>e.preventDefault())}}
 
 // inside a tool the PAN card strip is kept slim, so that it takes no room from the buttons
 {const base=go;go=v=>{base(v);document.body.classList.toggle("away",v!=="dash")}}
@@ -4495,5 +4517,5 @@ if(matchMedia("(max-width:760px)").matches){$("q").placeholder="Search any tool"
  new MutationObserver(sync).observe(P,{attributes:true,attributeFilter:["data-at"]});sync();
  const onPage=()=>document.body.classList.toggle("stepping",!P.classList.contains("hide"));new MutationObserver(onPage).observe(P,{attributes:true,attributeFilter:["class"]});onPage()}
 </script>
-<script>window.ASP_VERSION="2e90f1c1a2"</script></body>
+<script>window.ASP_VERSION="4b89e31732"</script></body>
 </html>
