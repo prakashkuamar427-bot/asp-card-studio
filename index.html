@@ -575,6 +575,7 @@ body.dark .atabs{background:#ffffff14}
 #adAuto{gap:10px}#adAuto label{display:grid;gap:4px;font-weight:600;font-size:.85rem}#adAuto .bcheck{display:flex;gap:8px;align-items:center}
 #adAuto input:not([type=checkbox]){border:1.5px solid #d5d9ec;border-radius:12px;min-height:46px;padding:10px 12px;width:100%;background:var(--card,#fff);color:inherit}
 .atag.auto{color:#b45309}#adReqs article.fake{border-color:#c62828}
+.pclock{margin:0 auto 8px;display:inline-block;padding:6px 14px;border-radius:99px;background:#eef0ff;color:#2b3bb0;font-weight:700;font-variant-numeric:tabular-nums}.pclock.low{background:#fdecec;color:#b91c1c}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="app-192.png"><link rel="apple-touch-icon" href="app-mask-512.png"><meta name="theme-color" content="#0b123a"></head>
 <body>
@@ -4313,19 +4314,26 @@ var qrcode = function() {
  const sheet=body=>{pay.innerHTML=`<div class="acard" role="dialog" aria-modal="true" aria-label="Payment"><button type="button" class="px" data-p="x" aria-label="Close">&#10005;</button>${body}</div>`;pay.hidden=false};
  function qrSvg(text){const q=qrcode(0,"M");q.addData(text);q.make();const n=q.getModuleCount();let d="";for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x+2} ${y+2}h1v1h-1z`;return`<svg viewBox="0 0 ${n+4} ${n+4}" shape-rendering="crispEdges" role="img" aria-label="UPI QR code"><rect width="100%" height="100%" fill="#fff"/><path fill="#0b0f2e" d="${d}"/></svg>`}
  let want=null;
- function paySheet(item,key,btn){want={item,key,btn};if(me?.pending)return waiting(me.pending.id,me.pending.amount);
+ let clock=0;const stopClock=()=>{clearInterval(clock);clock=0};
+ async function paySheet(item,key,btn){const mine=want={item,key,btn};stopClock();if(me?.pending)return waiting(me.pending.id,me.pending.amount);
   const price=priceOf(item),bal=Number(me?.balance||0),amt=Math.max(1,Math.ceil((price-bal)*100)/100),upi=pub?.upi_id;
   if(!upi)return sheet(`<h2>Payment needed</h2><p class="pamt">${rs(amt)}</p><p>Online payment is not set up yet. Please pay at the shop counter.</p><button type="button" class="pri" data-p="again">I have paid at the counter</button>`);
+  // the server keeps the real clock; an old database without it shows no timer
+  let left=0;try{left=await rpc("asp_pay_start",{p_item:item})}catch(x){if(x.status!==404)return toast(x.message)}
+  if(want!==mine)return;
   const link="upi://pay?"+new URLSearchParams({pa:upi,pn:pub.upi_name||"ASP Card Studio",am:amt.toFixed(2),cu:"INR",tn:nameOf(item).slice(0,40)}).toString().replace(/\+/g,"%20").replace(/%40/g,"@");
   sheet(`<h2>Scan and pay</h2><p class="pamt">${rs(amt)}</p><p class="mut">${esc(nameOf(item))} costs ${rs(price)}${bal>0?", your balance "+rs(bal)+" is used":bal<0?", plus earlier due "+rs(-bal):""}</p>
-   <div class="pqr">${qrSvg(link)}<i></i></div><p class="pupi">${esc(upi)} <button type="button" data-p="copy">Copy</button></p><a class="papp" href="${esc(link)}">Open UPI app</a>
-   <label class="putr">After paying, write the 12-digit UTR / reference number<input id="pUtr" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="e.g. 4123 5678 9012"></label><p id="pErr" role="alert"></p><button type="button" class="pri" data-p="sent">I have paid</button>`);want.amt=amt}
- function waiting(id,amt){stopPoll();sheet(`<div class="pwait"><i></i><i></i><b>${rs(amt)}</b></div><h2>Checking your payment</h2><p class="mut">The shop is confirming it. Keep this screen open; it changes by itself.</p>`);
+   ${left?'<p class="pclock" id="pClock" role="timer"></p>':""}<div class="pqr">${qrSvg(link)}<i></i></div><p class="pupi">${esc(upi)} <button type="button" data-p="copy">Copy</button></p><a class="papp" href="${esc(link)}">Open UPI app</a>
+   <label class="putr">After paying, write the 12-digit UTR / reference number<input id="pUtr" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="e.g. 4123 5678 9012"></label><p id="pErr" role="alert"></p><button type="button" class="pri" data-p="sent">I have paid</button>`);want.amt=amt;if(!left)return;
+  const end=Date.now()+left*1000,tick=()=>{const s=Math.max(0,Math.round((end-Date.now())/1000)),el=$("pClock");if(!el||pay.hidden)return stopClock();if(!s)return expired(amt);el.textContent="QR expires in "+String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0");el.classList.toggle("low",s<=60)};clock=setInterval(tick,1000);tick()}
+ function expired(amt){stopClock();sheet(`<div class="pfail">&#9203;</div><h2>QR expired</h2><p class="mut">Do not pay on the old QR. Get a new one.</p><button type="button" class="pri" data-p="again">Get new QR</button>
+   <label class="putr">Already paid? Send the UTR. The shop will check it.<input id="pUtr" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="12-digit UTR"></label><p id="pErr" role="alert"></p><button type="button" data-p="sent">Send for checking</button>`)}
+ function waiting(id,amt){stopPoll();stopClock();sheet(`<div class="pwait"><i></i><i></i><b>${rs(amt)}</b></div><h2>Checking your payment</h2><p class="mut">The shop is confirming it. Keep this screen open; it changes by itself.</p>`);
   const look=async()=>{try{const s=await rpc("asp_pay_status",{p_id:id});if(!timer)return;if(s==="ok"){stopPoll();await loadMe();success(amt)}else if(s==="no"){stopPoll();await loadMe();sheet(`<div class="pfail">&#10005;</div><h2>Payment not found</h2><p class="mut">The UTR number did not match. Check it in your UPI app and send again.</p><button type="button" class="pri" data-p="again">Try again</button>`)}}catch{}};
   timer=setInterval(look,4000);look()}
  function success(amt){sheet(`<div class="pok"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><path d="M29 52l14 14 29-31"/></svg><i></i><i></i></div><h2>Payment complete</h2><p class="mut">${rs(amt)} received. Balance ${rs(me?.balance)}.</p><button type="button" class="pri" data-p="go">Continue</button>`);if(navigator.vibrate)navigator.vibrate([60,40,90])}
  pay.addEventListener("click",async ev=>{const b=ev.target.closest("[data-p]");if(!b)return;const p=b.dataset.p;
-  if(p==="x"){stopPoll();pay.hidden=true}
+  if(p==="x"){stopPoll();stopClock();pay.hidden=true}
   if(p==="copy"){try{await navigator.clipboard.writeText(pub.upi_id);toast("UPI ID copied")}catch{toast(pub.upi_id)}}
   if(p==="sent"){const utr=$("pUtr").value.replace(/\D/g,"");if(utr.length!==12){$("pErr").textContent="Write all 12 digits of the UTR number";return}b.disabled=true;
    try{const id=await rpc("asp_pay_submit",{p_amount:want.amt,p_utr:utr,p_item:want.item});waiting(id,want.amt)}catch(x){$("pErr").textContent=x.message;b.disabled=false}}
@@ -4517,5 +4525,5 @@ if(matchMedia("(max-width:760px)").matches){$("q").placeholder="Search any tool"
  new MutationObserver(sync).observe(P,{attributes:true,attributeFilter:["data-at"]});sync();
  const onPage=()=>document.body.classList.toggle("stepping",!P.classList.contains("hide"));new MutationObserver(onPage).observe(P,{attributes:true,attributeFilter:["class"]});onPage()}
 </script>
-<script>window.ASP_VERSION="4b89e31732"</script></body>
+<script>window.ASP_VERSION="2560c013c9"</script></body>
 </html>
