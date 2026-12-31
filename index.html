@@ -580,6 +580,18 @@ body.dark .atabs{background:#ffffff14}
 .plive i{flex:none;width:10px;height:10px;border-radius:50%;background:#16a34a;animation:plive 1.2s ease-in-out infinite}@keyframes plive{50%{opacity:.25;transform:scale(.7)}}
 .plate summary{min-height:44px;cursor:pointer;font-weight:600}
 #adSms{display:grid;gap:10px}#adSms label{display:grid;gap:4px;font-weight:600;font-size:.85rem}#adSms input,#adSms textarea{border:1.5px solid #d5d9ec;border-radius:12px;padding:10px 12px;width:100%;background:var(--card,#fff);color:inherit;font-family:ui-monospace,monospace;font-size:.8rem}#adSms input{min-height:46px}
+#helpbtn{min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid #16a34a;background:transparent;color:#15803d;font:700 .9rem inherit;font-family:inherit;white-space:nowrap}
+#ahelp{position:fixed;inset:0;z-index:10000;background:#0b0f2e99;display:grid;place-items:end center;padding:12px}#ahelp[hidden]{display:none}
+.hbox{width:100%;max-width:400px;height:min(560px,calc(100dvh - 24px));display:grid;grid-template-rows:auto 1fr auto auto;background:var(--card,#fff);color:inherit;border-radius:22px;overflow:hidden}
+.hbox header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:linear-gradient(115deg,#3346c8,#7c4ddb);color:#fff}.hbox header button{min-width:44px;min-height:44px;border:0;background:transparent;color:#fff;font-size:1.1rem}
+#hlog{overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}#hlog p{margin:0;padding:10px 14px;border-radius:16px;max-width:85%;line-height:1.45;overflow-wrap:anywhere}#hlog .bot{background:#eef0ff;color:#161a3d;align-self:flex-start}#hlog .me{background:#3346c8;color:#fff;align-self:flex-end}
+.hwa{align-self:flex-start;display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:99px;background:#15803d;color:#fff;font-weight:700;text-decoration:none;flex:none}
+#hchips{display:flex;flex-wrap:wrap;gap:8px;padding:8px 12px}#hchips button{min-height:44px;padding:0 14px;border-radius:99px;border:1.5px solid #c9cdf0;background:transparent;color:inherit;font:600 .85rem inherit;font-family:inherit}
+#hform{display:flex;gap:8px;padding:8px 12px 14px}#hform[hidden]{display:none}#hin{flex:1;min-width:0;min-height:46px;border:1.5px solid #c9cdf0;border-radius:12px;padding:0 12px;background:var(--card,#fff);color:inherit;font-size:1rem}
+.pbank{font-size:.82rem;font-weight:600;color:#b45309}button.plate{background:transparent;border:0;color:#3346c8;text-decoration:underline;min-height:44px;font-weight:600;width:100%}
+#adUpi details{display:grid;gap:8px}#adUpi details summary{min-height:44px;cursor:pointer;font-weight:600}#adUpi details input{margin-bottom:8px;width:100%}
+@media screen and (max-width:420px){#helpbtn{padding:0 10px;font-size:.8rem}}
+header #theme{white-space:nowrap;flex:none}@media screen and (max-width:420px){header #theme{font-size:.74rem!important;padding:0 8px!important}header #acct{font-size:.8rem;padding:0 8px;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#helpbtn{flex:none}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="app-192.png"><link rel="apple-touch-icon" href="app-mask-512.png"><meta name="theme-color" content="#0b123a"></head>
 <body>
@@ -4322,6 +4334,8 @@ var qrcode = function() {
  let want=null;
  let clock=0;const stopClock=()=>{clearInterval(clock);clock=0};
  async function paySheet(item,key,btn){const mine=want={item,key,btn};stopClock();if(me?.pending)return waiting(me.pending.id,me.pending.amount);
+  if(!pub?.upi_id)try{pub=await rpc("asp_public")}catch{}
+  if(want!==mine)return;
   const price=priceOf(item),bal=Number(me?.balance||0),amt=Math.max(1,Math.ceil((price-bal)*100)/100),upi=pub?.upi_id;
   if(!upi)return sheet(`<h2>Payment needed</h2><p class="pamt">${rs(amt)}</p><p>Online payment is not set up yet. Please pay at the shop counter.</p><button type="button" class="pri" data-p="again">I have paid at the counter</button>`);
   // the server keeps the real clock; an old database without it shows no timer
@@ -4330,16 +4344,17 @@ var qrcode = function() {
   if(b?.sms)return smsSheet(item,upi,b,price);
   const link="upi://pay?"+new URLSearchParams({pa:upi,pn:pub.upi_name||"ASP Card Studio",am:amt.toFixed(2),cu:"INR",tn:nameOf(item).slice(0,40)}).toString().replace(/\+/g,"%20").replace(/%40/g,"@");
   sheet(`<h2>Scan and pay</h2><p class="pamt">${rs(amt)}</p><p class="mut">${esc(nameOf(item))} costs ${rs(price)}${bal>0?", your balance "+rs(bal)+" is used":bal<0?", plus earlier due "+rs(-bal):""}</p>
-   ${left?'<p class="pclock" id="pClock" role="timer"></p>':""}<div class="pqr">${qrSvg(link)}<i></i></div><p class="pupi">${esc(upi)} <button type="button" data-p="copy">Copy</button></p><a class="papp" href="${esc(link)}">Open UPI app</a>
+   ${left?'<p class="pclock" id="pClock" role="timer"></p>':""}<div class="pqr">${qrSvg(link)}<i></i></div>${payee(upi)}<a class="papp" href="${esc(link)}">Open UPI app</a>
    <label class="putr">After paying, write the 12-digit UTR / reference number<input id="pUtr" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="e.g. 4123 5678 9012"></label><p id="pErr" role="alert"></p><button type="button" class="pri" data-p="sent">I have paid</button>`);want.amt=amt;if(!left)return;
   const end=Date.now()+left*1000,tick=()=>{const s=Math.max(0,Math.round((end-Date.now())/1000)),el=$("pClock");if(!el||pay.hidden)return stopClock();if(!s)return expired(amt);el.textContent="QR expires in "+String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0");el.classList.toggle("low",s<=60)};clock=setInterval(tick,1000);tick()}
+ const payee=upi=>{const m=/^(\d+)@([A-Za-z0-9]{11})\.ifsc\.npci$/i.exec(upi||"");return m?`<p class="pupi">Bank account ending ${m[1].slice(-4)} \u00B7 ${m[2].toUpperCase()}</p><p class="pbank">Scan with Google Pay or BHIM. PhonePe and Paytm may refuse this QR.</p>`:`<p class="pupi">${esc(upi)} <button type="button" data-p="copy">Copy</button></p>`};
  // bank SMS mode: this exact amount, with its paise, is what gets matched
  function smsSheet(item,upi,b,price){stopPoll();const amt=Number(b.amount),show="\u20B9"+amt.toFixed(2);want.amt=amt;
   const link="upi://pay?"+new URLSearchParams({pa:upi,pn:pub.upi_name||"ASP Card Studio",am:amt.toFixed(2),cu:"INR",tn:nameOf(item).slice(0,40)}).toString().replace(/\+/g,"%20").replace(/%40/g,"@");
   sheet(`<h2>Scan and pay</h2><p class="pamt">${show}</p><p class="pexact">Pay exactly ${show}, with the paise</p><p class="mut">${esc(nameOf(item))} costs ${rs(price)}. The extra paise stay in your balance.</p>
-   <p class="pclock" id="pClock" role="timer"></p><div class="pqr">${qrSvg(link)}<i></i></div><p class="pupi">${esc(upi)} <button type="button" data-p="copy">Copy</button></p><a class="papp" href="${esc(link)}">Open UPI app</a>
+   <p class="pclock" id="pClock" role="timer"></p><div class="pqr">${qrSvg(link)}<i></i></div>${payee(upi)}<a class="papp" href="${esc(link)}">Open UPI app</a>
    <p class="plive"><i></i> Waiting for your payment. This screen changes by itself.</p>
-   <details class="plate"><summary>Paid but nothing happens?</summary><label class="putr">Write the 12-digit UTR. The shop will check it.<input id="pUtr" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="12-digit UTR"></label><p id="pErr" role="alert"></p><button type="button" data-p="sent">Send for checking</button></details>`);
+   <button type="button" class="plate" data-p="help">Paid but nothing happens? Get help</button>`);
   const end=Date.now()+b.left*1000,tick=()=>{const s=Math.max(0,Math.round((end-Date.now())/1000)),el=$("pClock");if(pay.hidden)return stopClock();if(!s){stopClock();return expired(amt,true)}if(el){el.textContent="QR expires in "+String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0");el.classList.toggle("low",s<=60)}};clock=setInterval(tick,1000);tick();
   let after=0;const look=async()=>{try{const st=await rpc("asp_order_status",{p_id:b.id});if(!timer)return;if(st==="paid"){stopPoll();stopClock();await loadMe();success(amt)}else if(Date.now()>end&&++after>60)stopPoll()}catch{}};timer=setInterval(look,3000)}
  function expired(amt,listening){stopClock();if(!listening)stopPoll();sheet(`<div class="pfail">&#9203;</div><h2>QR expired</h2><p class="mut">Do not pay on the old QR. Get a new one.</p><button type="button" class="pri" data-p="again">Get new QR</button>
@@ -4353,9 +4368,55 @@ var qrcode = function() {
   if(p==="copy"){try{await navigator.clipboard.writeText(pub.upi_id);toast("UPI ID copied")}catch{toast(pub.upi_id)}}
   if(p==="sent"){const utr=$("pUtr").value.replace(/\D/g,"");if(utr.length!==12){$("pErr").textContent="Write all 12 digits of the UTR number";return}b.disabled=true;
    try{const id=await rpc("asp_pay_submit",{p_amount:want.amt,p_utr:utr,p_item:want.item});waiting(id,want.amt)}catch(x){$("pErr").textContent=x.message;b.disabled=false}}
+  if(p==="help"){stopPoll();stopClock();pay.hidden=true;openHelp(want.amt)}
   if(p==="again"){await loadMe();if(Number(me?.balance)>=priceOf(want.item))unlock(want.item,want.key,want.btn);else paySheet(want.item,want.key,want.btn)}
   if(p==="go"){pay.hidden=true;unlock(want.item,want.key,want.btn)}});
  window.aspPan=()=>{if(!me?.is_admin)rpc("asp_log",{p_kind:"pan",p_item:"PAN Card link"}).catch(()=>{})};
+
+ // ---- support assistant: answers common questions and files a payment complaint ----
+ const WA="917782096757";   // shown only to a customer who files a complaint
+ const help=document.createElement("div");help.id="ahelp";help.hidden=true;document.body.appendChild(help);
+ const hb=document.createElement("button");hb.type="button";hb.id="helpbtn";hb.textContent="Help";head.insertBefore(hb,acct);
+ let hstep="",hamt=0,hutr="",hpoll=0;
+ const hlog=()=>$("hlog"),say=(t,mine)=>{const p=document.createElement("p");p.className=mine?"me":"bot";p.textContent=t;hlog().appendChild(p);hlog().scrollTop=1e6;return p};
+ const chips=list=>{const d=$("hchips");d.innerHTML="";for(const[k,l]of list){const b=document.createElement("button");b.type="button";b.dataset.h=k;b.textContent=l;d.appendChild(b)}};
+ const ask=(step,ph)=>{hstep=step;const f=$("hform");f.hidden=!step;if(step){$("hin").value="";$("hin").placeholder=ph}};
+ const MENU=[["paid","I paid but nothing happened"],["how","How do I pay?"],["card","How do I make a card?"],["shop","Talk to the shop"]];
+ const menu=()=>{ask("");chips(MENU)};
+ const stopHelp=()=>{clearInterval(hpoll);hpoll=0};
+ function openHelp(amount){stopHelp();help.hidden=false;help.innerHTML=`<div class="hbox" role="dialog" aria-modal="true" aria-label="Help assistant"><header><b>ASP Help Assistant</b><button type="button" data-h="close" aria-label="Close">&#10005;</button></header><div id="hlog" aria-live="polite"></div><div id="hchips"></div><form id="hform" hidden><input id="hin" inputmode="numeric" autocomplete="off" aria-label="Your answer"><button class="pri">Send</button></form></div>`;
+  $("hform").onsubmit=e=>{e.preventDefault();answer($("hin").value.trim())};
+  say("Hi, I am the ASP Help Assistant. I am an automatic helper. What is the problem?");menu();if(amount){hamt=amount;startPaid(amount)}}
+ const waLink=(amt,utr,item,id)=>"https://wa.me/"+WA+"?text="+encodeURIComponent(["ASP payment complaint","Name: "+(me?.name||""),"Amount: \u20B9"+Number(amt).toFixed(2),utr?"UTR: "+utr:"UTR: sent in the website","For: "+item,"Time: "+new Date().toLocaleString("en-IN"),"Approve: "+location.origin+location.pathname+"?approve="+id].join("\n"));
+ function follow(id,amt,utr,item){stopHelp();const a=document.createElement("a");a.className="hwa";a.target="_blank";a.rel="noopener";a.href=waLink(amt,utr,item,id);a.textContent="Send to the shop on WhatsApp";hlog().appendChild(a);
+  say("Tap the green button and press send in WhatsApp. When the shop approves, I will tell you here.");chips([["menu","Back"]]);ask("");
+  const look=async()=>{try{const s=await rpc("asp_pay_status",{p_id:id});if(!hpoll)return;if(s==="ok"){stopHelp();await loadMe();say("Payment approved. Your balance is "+rs(me?.balance)+". Close this and press your button again.");chips([["close","Continue"]])}else if(s==="no"){stopHelp();await loadMe();say("The shop could not find this payment. Check the UTR number and try again.");chips([["paid","Try again"],["menu","Back"]])}}catch{}};
+  hpoll=setInterval(look,4000);look()}
+ async function startPaid(amount){chips([["menu","Back"]]);
+  if(!ses){say("Please log in first, then open Help again.");return chips([["login","Log in"],["menu","Back"]])}
+  await loadMe();
+  if(me?.pending){say("Your complaint for "+rs(me.pending.amount)+" is already with the shop.");return follow(me.pending.id,me.pending.amount,"",nameOf(want?.item||itemNow()||""))}
+  if(amount){hamt=amount;say("Write the 12-digit UTR number from your UPI app for \u20B9"+Number(amount).toFixed(2)+".");ask("utr","12-digit UTR")}
+  else{say("How much did you pay? Write the amount, like 10.37");ask("amt","Amount paid")}}
+ async function answer(v){if(!v)return;say(v,true);
+  if(hstep==="amt"){const n=Number(v.replace(/[^\d.]/g,""));if(!(n>=1&&n<=100000))return say("Write only the amount, like 10.37");hamt=n;say("Now write the 12-digit UTR number from your UPI app.");return ask("utr","12-digit UTR")}
+  if(hstep==="utr"){const u=v.replace(/\D/g,"");if(u.length!==12)return say("The UTR number has 12 digits. Please check and write it again.");hutr=u;ask("");
+   const item=want?.item||itemNow()||"";
+   try{const id=await rpc("asp_pay_submit",{p_amount:hamt,p_utr:hutr,p_item:item});if(await rpc("asp_pay_status",{p_id:id})==="ok"){await loadMe();say("Payment approved. Close this and press your button again.");return chips([["close","Continue"]])}
+    say("Your complaint is saved.");follow(id,hamt,hutr,nameOf(item))}catch(x){say(x.message);chips([["paid","Try again"],["menu","Back"]])}}}
+ help.addEventListener("click",e=>{if(e.target===help){stopHelp();help.hidden=true;return}const k=e.target.closest("[data-h]")?.dataset.h;if(!k)return;
+  if(k==="close"){stopHelp();help.hidden=true;return}
+  if(k==="login"){help.hidden=true;showGate();$("auX").hidden=false;return}
+  if(k==="menu"){stopHelp();say("What else can I help with?");return menu()}
+  say(e.target.textContent,true);
+  if(k==="paid")return startPaid(0);
+  if(k==="how")say("Choose your tool and press its button. A QR code opens. Scan it with a UPI app and pay exactly the amount shown, with the paise. Keep the screen open until it says Payment complete.");
+  if(k==="card")say("Open All Cards, choose the card, add the PDF or photos of your own card, then press Create card. Download or print from the right side.");
+  if(k==="shop"){const a=document.createElement("a");a.className="hwa";a.target="_blank";a.rel="noopener";a.href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hello, I need help with ASP Card Studio.");a.textContent="Message the shop on WhatsApp";hlog().appendChild(a);hlog().scrollTop=1e6}
+  chips(MENU)});
+ hb.onclick=()=>openHelp(0);
+ // the owner taps the link in a WhatsApp complaint: it only works on the owner's own login, and still asks the key
+ function fromLink(){const q=new URLSearchParams(location.search);if(!q.has("approve"))return;history.replaceState(history.state,"",location.pathname);if(ses&&me?.is_admin){tab="pay";openAdmin()}else if(!ses){showGate();toast("Owner: log in, then tap the link again")}}
 
  // ---- admin panel ----
  const clearHash=()=>{if(location.hash==="#admin")history.replaceState(history.state,"",location.pathname+location.search)};
@@ -4402,7 +4463,7 @@ var qrcode = function() {
    <div class="acols"><section class="apanelbox"><h3>Latest activity</h3>${e.slice(0,6).map(x=>`<div class="aline"><span><b>${esc(who(x))}</b><small>${esc(what(x))}</small></span><time>${when(x.at)}</time></div>`).join("")||empty("Nothing yet","PAN taps and finished jobs will show here.")}</section>
    <section class="apanelbox"><h3>Money to receive</h3>${dues.map(x=>`<div class="aline"><span><b>${esc(x.name||x.email)}</b><small>${esc(x.email)}</small></span><em>${rs(x.total-x.paid)}</em></div>`).join("")||empty("All clear","Nobody owes anything.")}</section></div>`}
   if(tab==="pay"){const r=data.r;h=r===null?empty("One more step","Run the payment update file in Supabase > SQL Editor, then press Refresh."):
-   `<form class="apanelbox" id="adUpi" novalidate><h3>Your UPI for receiving money</h3><input id="adUid" placeholder="yourname@bank" autocomplete="off" aria-label="Your UPI ID" value="${esc(pub?.upi_id)}"><input id="adUnm" placeholder="Name shown to payer" aria-label="Name shown to payer" value="${esc(pub?.upi_name)}">
+   `<form class="apanelbox" id="adUpi" novalidate><h3>Your UPI for receiving money</h3><input id="adUid" placeholder="yourname@bank" autocomplete="off" aria-label="Your UPI ID" value="${esc(pub?.upi_id)}"><details><summary>Receive straight into a bank account (no UPI ID)</summary><input id="adAcc" inputmode="numeric" autocomplete="off" placeholder="Account number" aria-label="Account number"><input id="adIfsc" autocomplete="off" autocapitalize="characters" placeholder="IFSC code from your passbook" aria-label="IFSC code"><p class="mut">Fill both, then press Save. Put the account holder name below. Customers can see these in the QR.</p></details><input id="adUnm" placeholder="Name shown to payer" aria-label="Name shown to payer" value="${esc(pub?.upi_name)}">
     <label class="bcheck"><input type="checkbox" id="adFirst" ${pub?.pay_first?"checked":""}> Payment is needed before download or print</label><button class="pri">Save payment settings</button></form>
     ${data.m?`<form class="apanelbox" id="adSms" novalidate><h3>Automatic approval by bank SMS</h3>
      <p class="${data.m.on?"atag":"mut"}">${data.m.on?"ON":"OFF"}${data.m.on?data.m.seen?" \u00B7 last message "+new Date(data.m.seen).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+": "+esc(data.m.note):" \u00B7 no message has arrived yet":""}</p>
@@ -4421,7 +4482,8 @@ var qrcode = function() {
   if(tab==="price")h=`<p class="mut">Price in rupees. 0 means free.</p><div class="arow"><input id="adAll" type="number" min="0" inputmode="numeric" placeholder="One price" aria-label="One price for all card tools"><button type="button" data-x="cards">Put on all card tools</button></div><div id="adPr">${allItems().map(([i,n])=>`<label><span>${esc(n)}</span><b>&#8377;</b><input type="number" min="0" max="100000" inputmode="numeric" data-i="${esc(i)}" value="${Number(pub?.prices?.[i]||0)}"></label>`).join("")}</div><button type="button" class="pri asave" data-x="save">Save prices</button>`;
   const y=adm.querySelector(".amain")?.dataset.tab===tab?adm.querySelector(".amain").scrollTop:0;
   adm.innerHTML=shell(h);const main=adm.querySelector(".amain");main.dataset.tab=tab;main.scrollTop=y;
-  const f=$("adUpi");if(f)f.onsubmit=e=>{e.preventDefault();act("asp_admin_pay_settings",{p_upi:$("adUid").value,p_name:$("adUnm").value,p_first:$("adFirst").checked},"Payment settings saved")};
+  const f=$("adUpi");if(f)f.onsubmit=e=>{e.preventDefault();const acc=$("adAcc").value.replace(/\s/g,""),ifsc=$("adIfsc").value.replace(/\s/g,"").toUpperCase();
+   if(acc||ifsc){if(!/^\d{9,18}$/.test(acc))return toast("Account number is 9 to 18 digits");if(!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(ifsc))return toast("IFSC has 11 letters and digits; the fifth is zero");$("adUid").value=acc+"@"+ifsc+".ifsc.npci"}act("asp_admin_pay_settings",{p_upi:$("adUid").value,p_name:$("adUnm").value,p_first:$("adFirst").checked},"Payment settings saved")};
   const sf=$("adSms");if(sf){sf.onsubmit=async e=>{e.preventDefault();if(data.m.on&&!confirm("The old key stops working. Continue?"))return;try{data.k=await rpc("asp_admin_sms_key",{p_sender:$("adSnd").value});toast("Turned on. Copy the three boxes.");await load()}catch(x){toast(x.message)}};
    sf.onclick=async e=>{const c=e.target.closest("[data-copy]");if(c){const t=$(c.dataset.copy);try{await navigator.clipboard.writeText(t.value);toast("Copied")}catch{t.select();toast("Press and hold to copy")}}
     if(e.target.closest("[data-sms]")&&confirm("Turn off automatic approval by SMS?")){data.k=null;act("asp_admin_sms_off",{},"Turned off")}}}
@@ -4447,7 +4509,7 @@ var qrcode = function() {
 
  // ---- start ----
  sync();
- (async()=>{try{pub=await req("/rest/v1/rpc/asp_public",{});put("aspPub",pub)}catch(e){console.warn("accounts:",e.message)}await loadMe();sync();flush()})();
+ (async()=>{try{pub=await req("/rest/v1/rpc/asp_public",{});put("aspPub",pub)}catch(e){console.warn("accounts:",e.message)}await loadMe();sync();flush();fromLink()})();
  addEventListener("online",flush);
  addEventListener("visibilitychange",async()=>{if(document.hidden)return;try{pub=await req("/rest/v1/rpc/asp_public",{});put("aspPub",pub)}catch{}await loadMe();sync()});
 })();
@@ -4549,5 +4611,5 @@ if(matchMedia("(max-width:760px)").matches){$("q").placeholder="Search any tool"
  new MutationObserver(sync).observe(P,{attributes:true,attributeFilter:["data-at"]});sync();
  const onPage=()=>document.body.classList.toggle("stepping",!P.classList.contains("hide"));new MutationObserver(onPage).observe(P,{attributes:true,attributeFilter:["class"]});onPage()}
 </script>
-<script>window.ASP_VERSION="f19f58d2b6"</script></body>
+<script>window.ASP_VERSION="995face87f"</script></body>
 </html>
