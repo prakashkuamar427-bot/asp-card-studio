@@ -454,6 +454,7 @@ body.dark .btab,[data-theme=dark] .btab{background:#ffffff14}
 @media screen and (max-width:760px){#bdrop{padding:34px 14px}#bgc{max-height:46vh}.bview,.bpanel{padding:10px}.btags{margin:10px 0}}
 @keyframes scan{from{top:-64px}to{top:100%}}@keyframes bob{50%{transform:translateY(-7px)}}
 @media (prefers-reduced-motion:reduce){#bscan i,#bdrop i{animation:none}}
+#bkeepink{display:grid;gap:2px;width:100%;min-height:58px;margin:0 0 10px;padding:10px;border:0;border-radius:14px;color:#fff;background:linear-gradient(110deg,#0f766e,#1f5fbf)}#bkeepink b{font-size:1rem}#bkeepink small{opacity:.92;font-size:.74rem}
 </style>
 <style>
 #auth,#ablock,#amine{position:fixed;inset:0;z-index:990;display:flex;padding:16px;overflow:auto;background:radial-gradient(circle at 50% 20%,#263a9e,#111a56 50%,#070b2b)}
@@ -666,6 +667,54 @@ article.tc{cursor:pointer}
  #apanel .abar button.on svg{animation:adPop .35s cubic-bezier(.16,1,.3,1)}@keyframes adPop{40%{transform:translateY(-4px) scale(1.18)}}}
 @media screen and (max-width:600px){.aquick{gap:8px}#apanel .aquick button{min-height:96px;padding:12px 4px;justify-items:center;text-align:center;border-radius:18px}#apanel .aquick i{width:42px;height:42px;margin:0 0 2px}.aquick b{font-size:.78rem}.aquick small{display:none}#apanel .aquick sup{top:6px;right:6px}}
 @media (prefers-reduced-motion:reduce){#apanel *{animation:none!important;transition:none!important}}
+.uid{display:block;font-size:1.5rem;letter-spacing:.02em;overflow-wrap:anywhere;background:#eef0ff;color:#1f2f8a;border-radius:14px;padding:10px;margin:4px 0}
+#auHelp{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:3;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 20px;border:0;border-radius:999px;color:#fff;font:800 1rem inherit;font-family:inherit;background:linear-gradient(120deg,#0f8a4b,#16b364);box-shadow:0 10px 24px #0f8a4b66;cursor:pointer;animation:adPing2 2s ease-out infinite}
+#auHelp svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}@keyframes adPing2{0%{box-shadow:0 0 0 0 #16b36499}100%{box-shadow:0 0 0 14px #16b36400}}
+#auth.owner #auHelp{display:none}
+#ahelp{z-index:2147482000!important;animation:hIn .35s cubic-bezier(.16,1,.3,1)}@keyframes hIn{from{opacity:0;transform:translateY(24px)}}
+#ahelp header{background:radial-gradient(120% 160% at 100% 0,#5b3fd1,transparent 60%),linear-gradient(120deg,#111a56,#263a9e)!important;color:#fff;border-bottom:1px solid #d4a83f66}
+#ahelp #hlog p{animation:hMsg .3s cubic-bezier(.16,1,.3,1) both;box-shadow:0 4px 14px #1a1f4a14;line-height:1.5}@keyframes hMsg{from{opacity:0;transform:translateY(10px) scale(.97)}}
+#ahelp #hchips button{min-height:46px;border-radius:999px;border:1.5px solid #cdd3f5;font-weight:700;animation:hMsg .3s both;transition:background-color .2s,transform .12s}#ahelp #hchips button:nth-child(2){animation-delay:40ms}#ahelp #hchips button:nth-child(3){animation-delay:80ms}#ahelp #hchips button:nth-child(4){animation-delay:120ms}#ahelp #hchips button:nth-child(n+5){animation-delay:160ms}
+#ahelp #hchips button:active{transform:scale(.96)}#ahelp #hin{min-height:50px;border-radius:999px;padding-inline:18px}#ahelp #hform .pri{min-height:50px;border-radius:999px}
+@media (prefers-reduced-motion:reduce){#auHelp,#ahelp,#ahelp *{animation:none!important}}
+</style>
+<style>
+.tpage .thero{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;margin:0 0 14px;padding:16px;border-radius:20px;color:#fff;background:linear-gradient(120deg,var(--t1),var(--t2),var(--t1));background-size:220% 100%;box-shadow:0 10px 26px -10px var(--t2);animation:thin .5s cubic-bezier(.2,.8,.2,1) backwards,tflow 9s ease-in-out infinite}
+.tpage .thero::before,.tpage .thero::after{content:"";position:absolute;border-radius:50%;background:#ffffff1c;pointer-events:none}
+.tpage .thero::before{width:150px;height:150px;right:-44px;top:-70px;animation:torb 7s ease-in-out infinite}
+.tpage .thero::after{width:90px;height:90px;right:70px;bottom:-56px;animation:torb 9s ease-in-out -3s infinite}
+.tpage .thero .tx,.tpage .thero>div{position:relative;z-index:1;min-width:0}
+.tpage .thero h1,.tpage .thero h2{margin:0;color:#fff;font-size:clamp(1.2rem,4.6vw,1.75rem);line-height:1.2;overflow-wrap:anywhere}
+.tpage .thero p{margin:4px 0 0;color:#fff;opacity:.93;font-size:.86rem;line-height:1.45}
+.tpage .tart{position:relative;z-index:1;flex:none;width:58px;height:58px;display:grid;place-items:center;border-radius:18px;background:#ffffff26;border:1px solid #ffffff55;box-shadow:inset 0 1px 0 #ffffff66,0 8px 18px #0003;animation:tbob 3.6s ease-in-out infinite}
+.tpage .tart svg{width:32px;height:32px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:90;animation:tdraw 1.1s ease .1s backwards}
+.tpage .tchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tpage .tchips i{font-style:normal;font-size:.7rem;font-weight:700;padding:3px 10px;border-radius:99px;background:#ffffff2b;border:1px solid #ffffff45;white-space:nowrap}
+.tpage .btags{margin-top:0}
+.tpage>:not(.thero):not(.hide){animation:trise .45s cubic-bezier(.2,.8,.2,1) .08s backwards}
+.tpage .panel{position:relative;border-radius:18px;transition:box-shadow .25s,border-color .25s}
+.tpage .panel::before{content:"";position:absolute;left:18px;right:18px;top:-1px;height:3px;border-radius:0 0 6px 6px;background:linear-gradient(90deg,var(--t1),var(--t2))}
+.tpage .panel:hover{border-color:color-mix(in srgb,var(--t2) 35%,var(--line));box-shadow:0 14px 34px -18px var(--t2)}
+.tpage input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]),.tpage select,.tpage textarea{border-radius:12px;transition:border-color .2s,box-shadow .2s}
+.tpage input:focus,.tpage select:focus,.tpage textarea:focus{border-color:var(--t2);box-shadow:0 0 0 4px color-mix(in srgb,var(--t2) 18%,transparent);outline:none}
+.tpage input[type=range],.tpage input[type=checkbox],.tpage input[type=radio]{accent-color:var(--t2)}
+.tpage button{transition:transform .15s,box-shadow .2s,filter .2s}
+.tpage button:not(:disabled):active{transform:scale(.96)}
+@media(hover:hover){.tpage button:not(:disabled):hover{filter:brightness(1.05);box-shadow:0 8px 18px -10px var(--t2)}}
+.tpage label.drop,.tpage .drop{transition:border-color .2s,background-color .2s,transform .2s}
+.tpage table tr{animation:trise .35s ease backwards}
+.trip{position:fixed;z-index:2147483600;width:14px;height:14px;margin:-7px;border-radius:50%;pointer-events:none;background:#7c8cff80;animation:trip .55s ease-out forwards}
+@keyframes thin{from{opacity:0;transform:translateY(-14px) scale(.97)}}
+@keyframes trise{from{opacity:0;transform:translateY(16px)}}
+@keyframes tflow{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+@keyframes torb{50%{transform:translate(-16px,14px) scale(1.15)}}
+@keyframes tbob{50%{transform:translateY(-5px)}}
+@keyframes tdraw{from{stroke-dashoffset:90}}
+@keyframes trip{to{transform:scale(9);opacity:0}}
+@media(max-width:400px){.tpage .thero{padding:13px;gap:11px}.tpage .tart{width:48px;height:48px;border-radius:15px}.tpage .tart svg{width:27px;height:27px}}
+@media(max-width:600px){.tpage .thero{padding:11px 13px;border-radius:18px;margin-bottom:10px}.tpage .tchips{display:none}.tpage .tart{width:44px;height:44px;border-radius:14px}.tpage .tart svg{width:25px;height:25px}.tpage .thero p{font-size:.78rem;line-height:1.35}
+ #photo .thero{padding:8px 12px;margin-bottom:8px}#photo .thero p{display:none}#photo .thero .tart{width:34px;height:34px;border-radius:11px}#photo .thero .tart svg{width:20px;height:20px}#photo .thero h1{font-size:1.05rem}}
+@media(prefers-reduced-motion:reduce){.tpage *,.tpage .thero,.tpage .thero::before,.tpage .thero::after{animation:none!important;transition:none!important}}
+@media print{.tpage .thero{display:none!important}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="app-192.png"><link rel="apple-touch-icon" href="app-mask-512.png"><meta name="theme-color" content="#0b123a"></head>
 <body>
@@ -1872,6 +1921,51 @@ if(location.protocol.startsWith("http")){const check=async()=>{try{const r=await
  addEventListener("visibilitychange",()=>{if(!document.hidden)check()});setTimeout(check,6000)}
 
 // ===== Background Remover: finds out what was uploaded, then removes the background =====
+// Ink on paper. The paper's own colour is worked out tile by tile (so shadows do not count as ink),
+// then a pixel is ink by how much darker it is than the paper behind it, in any colour channel.
+function inkMask(s,w,h,strength){const N=w*h,nx=Math.max(6,Math.min(16,Math.round(w/70))),ny=Math.max(6,Math.min(16,Math.round(h/70))),T=[];
+ for(let ty=0;ty<ny;ty++)for(let tx=0;tx<nx;tx++){const px=[];const x0=tx*w/nx|0,x1=(tx+1)*w/nx|0,y0=ty*h/ny|0,y1=(ty+1)*h/ny|0,step=Math.max(1,Math.round((x1-x0)/22));
+   for(let y=y0;y<y1;y+=step)for(let x=x0;x<x1;x+=step){const j=(y*w+x)*4;px.push([s[j]*.3+s[j+1]*.59+s[j+2]*.11,j])}
+   px.sort((a,b)=>a[0]-b[0]);const top=px.slice(px.length*.8|0,Math.max((px.length*.8|0)+1,px.length*.97|0)),c=[0,0,0];for(const q of top)for(let k=0;k<3;k++)c[k]+=s[q[1]+k];
+   T.push({tx,ty,c:c.map(v=>v/top.length),l:top[top.length>>1][0]})}
+ // tiles that are mostly ink take the colour of nearby paper: fit a gentle slope through the light tiles
+ const lum=c=>c[0]*.3+c[1]*.59+c[2]*.11;let use=T.slice(),fit;
+ for(let round=0;round<4;round++){fit=[0,1,2].map(k=>{const M=[[0,0,0],[0,0,0],[0,0,0]],V=[0,0,0];for(const t of use){const r=[1,t.tx/nx,t.ty/ny];for(let i=0;i<3;i++){V[i]+=r[i]*t.c[k];for(let j=0;j<3;j++)M[i][j]+=r[i]*r[j]}}
+     for(let i=0;i<3;i++)for(let j=i+1;j<3;j++){const f=M[j][i]/(M[i][i]||1e-9);for(let m=i;m<3;m++)M[j][m]-=f*M[i][m];V[j]-=f*V[i]}const b=[0,0,0];for(let i=2;i>=0;i--){let v=V[i];for(let j=i+1;j<3;j++)v-=M[i][j]*b[j];b[i]=v/(M[i][i]||1e-9)}return b});
+   const res=T.map(t=>lum(t.c)-lum(fit.map(b=>b[0]+b[1]*t.tx/nx+b[2]*t.ty/ny)));const keep=T.filter((t,i)=>res[i]>-14);if(keep.length<T.length*.25)break;use=keep}
+ for(const t of T){const f=fit.map(b=>b[0]+b[1]*t.tx/nx+b[2]*t.ty/ny);if(lum(t.c)<lum(f)-14)t.c=f}
+ const at=(tx,ty)=>T[Math.max(0,Math.min(ny-1,ty))*nx+Math.max(0,Math.min(nx-1,tx))].c,paper=new Float32Array(N*3),d=new Float32Array(N);
+ for(let y=0;y<h;y++){const gy=y*ny/h-.5,iy=Math.floor(gy),fy=gy-iy;for(let x=0;x<w;x++){const gx=x*nx/w-.5,ix=Math.floor(gx),fx=gx-ix,i=y*w+x;let m=0;
+   for(let k=0;k<3;k++){const v=(at(ix,iy)[k]*(1-fx)+at(ix+1,iy)[k]*fx)*(1-fy)+(at(ix,iy+1)[k]*(1-fx)+at(ix+1,iy+1)[k]*fx)*fy;paper[i*3+k]=v;const q=(v-s[i*4+k])/Math.max(40,v);if(q>m)m=q}d[i]=m}}
+ // where the paper noise ends and the ink begins
+ const hist=new Float64Array(256);for(let i=0;i<N;i+=2)hist[Math.min(255,d[i]*255|0)]++;
+ const total=hist.reduce((a,b)=>a+b,0),pct=q=>{let c=0;for(let v=0;v<256;v++){c+=hist[v];if(c>=total*q)return v/255}return 1};
+ const noise=Math.max(.07,pct(.5)*2.5);let n=0,sum=0;for(let v=noise*255|0;v<256;v++){n+=hist[v];sum+=v*hist[v]}
+ let wb=0,sb=0,best=0,th=noise*255;for(let v=noise*255|0;v<256;v++){wb+=hist[v];sb+=v*hist[v];const wf=n-wb;if(!wb||!wf)continue;const q=wb*wf*(sb/wb-(sum-sb)/wf)**2;if(q>best){best=q;th=v}}
+ let hi=0,hn=0;for(let v=th|0;v<256;v++){hi+=v*hist[v];hn+=hist[v]}hi=hn?hi/hn/255:.5;
+ const k=strength/35,lo=Math.min(.7,Math.max(noise,Math.min(th/255*.7,hi*.35))*k),up=Math.max(lo+.08,lo+(hi-lo)*.55),a=new Float32Array(N);
+ for(let i=0;i<N;i++){const q=(d[i]-lo)/(up-lo);a[i]=q<=0?0:q>=1?1:q*q*(3-2*q)}
+ // drop dust, and large dark areas that run along the edge of the photo (table, shadow)
+ const seen=new Uint8Array(N),st=new Int32Array(N),list=[],small=Math.max(6,N*.000025);
+ for(let i=0;i<N;i++){if(seen[i]||a[i]<.25)continue;let top=0,m=0,edge=0;list.length=0;st[top++]=i;seen[i]=1;
+  while(top){const q=st[--top],x=q%w,y=q/w|0;list.push(q);m++;if(x===0||y===0||x===w-1||y===h-1)edge++;for(const j of[x>0?q-1:-1,x<w-1?q+1:-1,y>0?q-w:-1,y<h-1?q+w:-1])if(j>=0&&!seen[j]&&a[j]>=.25){seen[j]=1;st[top++]=j}}
+  if(m<small||edge>(w+h)*.22)for(const q of list)a[q]=0}
+ for(let i=0;i<N;i++)if(a[i]>0&&a[i]<.25&&!((i%w>0&&a[i-1]>=.25)||(i%w<w-1&&a[i+1]>=.25)||a[i-w]>=.25||a[i+w]>=.25))a[i]=0;
+ return{a,paper,d}}
+// does this look like ink on paper?
+function looksInk(img){const k=Math.min(1,600/Math.max(img.width,img.height)),w=Math.max(8,Math.round(img.width*k)),h=Math.max(8,Math.round(img.height*k)),s=scaled(img,w,h).getContext("2d").getImageData(0,0,w,h).data,N=w*h,{a,paper,d}=inkMask(s,w,h,35);
+ let n=0,pl=0,ps=0,x0=w,y0=h,x1=0,y1=0;const sum=[0,0,0],on=new Float32Array(N);
+ for(let i=0;i<N;i++){const r=paper[i*3],g=paper[i*3+1],b=paper[i*3+2];pl+=r*.3+g*.59+b*.11;ps+=(Math.max(r,g,b)-Math.min(r,g,b))/Math.max(1,r,g,b);
+  if(a[i]>.5){n++;on[i]=1;const t=s[i*4]+s[i*4+1]+s[i*4+2]+1;for(let c=0;c<3;c++)sum[c]+=s[i*4+c]/t}}
+ // real paper: light all round the edge, smooth, and most of the sheet is clean
+ let mid=0,rim=0,ringN=0;const m0=Math.max(3,Math.round(Math.min(w,h)*.04));
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;if(a[i]<.05&&d[i]>.06)mid++;if(x<m0||y<m0||x>=w-m0||y>=h-m0){ringN++;if(a[i]<.25&&s[i*4]*.3+s[i*4+1]*.59+s[i*4+2]*.11>100)rim++}}
+ if(mid>N*.3||rim<ringN*.7)return false;
+ if(pl/N<105||ps/N>.3||n<N*.004||n>N*.6)return false;
+ const mean=sum.map(v=>v/n);let off=0;for(let i=0;i<N;i++)if(on[i]){const t=s[i*4]+s[i*4+1]+s[i*4+2]+1;if(Math.abs(s[i*4]/t-mean[0])+Math.abs(s[i*4+1]/t-mean[1])+Math.abs(s[i*4+2]/t-mean[2])>.14)off++}
+ if(off>n*.16)return false;  // many different colours: a picture, not one pen
+ const rad=Math.max(3,Math.round(Math.max(w,h)/60)),near=boxMean(on,w,h,rad);let solid=0,area=0,gaps=0;for(let i=0;i<N;i++){if(near[i]>.93)solid++;if(near[i]>.3){area++;if(!on[i])gaps++}}
+ return solid<n*.3||gaps>area*.12}  // thin strokes, or the fine lines of a thumb
 // what is in the picture?  person | sign (writing) | object (logo or thing on a plain backdrop) | clear (already cut out)
 function lookAt(img){const k=Math.min(1,480/Math.max(img.width,img.height)),w=Math.max(8,Math.round(img.width*k)),h=Math.max(8,Math.round(img.height*k)),s=scaled(img,w,h).getContext("2d").getImageData(0,0,w,h).data,N=w*h;
  let holes=0;for(let i=0;i<N;i++)if(s[i*4+3]<20)holes++;if(holes>N*.05)return{kind:"clear"};
@@ -1884,6 +1978,7 @@ function lookAt(img){const k=Math.min(1,480/Math.max(img.width,img.height)),w=Ma
  const bins=new Map();for(let i=0;i<N;i+=3){const q=(s[i*4]>>5)<<6|(s[i*4+1]>>5)<<3|s[i*4+2]>>5;bins.set(q,(bins.get(q)||0)+1)}
  let sum=0,colours=0;for(const v of[...bins.values()].sort((a,b)=>b-a)){sum+=v;colours++;if(sum>=N/3*.9)break}
  const face=findFace(img);
+ if(!(face&&face.s>Math.max(img.width,img.height)*.12)&&looksInk(img))return{kind:"sign",plain};
  if(face&&face.s>Math.max(img.width,img.height)*.035)return{kind:"person",face:true,plain};
  if(plain>.82&&n>N*.002){if(n<N*.3&&solid<n*.3)return{kind:"sign",plain};if(colours<=6)return{kind:"object",plain,flat:true}}
  return{kind:"unsure",plain,w,h}}
@@ -1901,7 +1996,7 @@ function lookAt(img){const k=Math.min(1,480/Math.max(img.width,img.height)),w=Ma
    <p class="mut" id="bmsg" role="status"></p>
   </div>
   <div class="bpanel">
-   <div class="bfound"><span id="bchip">Looking...</span><label>Not right?<select id="bmode"><option value="auto">Auto</option><option value="person">Person</option><option value="sign">Signature or writing</option><option value="object">Logo or object</option></select></label></div>
+   <div class="bfound"><span id="bchip">Looking...</span><label>Not right?<select id="bmode"><option value="auto">Auto</option><option value="person">Person</option><option value="sign">Signature or thumb</option><option value="object">Logo or object</option></select></label></div>
    <div class="btab" role="tablist"><button type="button" data-p="bg" class="on">Background</button><button type="button" data-p="fix">Touch up</button><button type="button" data-p="save">Save</button></div>
    <div data-pane="bg">
     <div class="bsw" id="bsw" role="group" aria-label="New background"></div>
@@ -1909,6 +2004,7 @@ function lookAt(img){const k=Math.min(1,480/Math.max(img.width,img.height)),w=Ma
     <input type="file" id="bbgfile" accept="image/*" hidden>
    </div>
    <div data-pane="fix" hidden>
+    <button type="button" id="bkeepink" class="wide"><b>Transparent BG</b><small>Removes only the paper. Signature and thumb stay.</small></button>
     <div class="bgrid" id="btools"><button type="button" data-b="" class="on">&#9995; Move / scroll</button><button type="button" data-b="magic">&#10024; Tap to erase</button><button type="button" data-b="erase">&#129533; Erase brush</button><button type="button" data-b="keep">&#128396; Bring back</button><button type="button" id="bundo" disabled>&#8630; Undo</button><button type="button" id="breset">&#8634; Start again</button></div>
     <label class="fld">Brush size<input type="range" id="bsize" min="5" max="80" value="24"></label>
     <label class="fld">Edge trim<input type="range" id="bedge" min="-30" max="30" value="0"></label>
@@ -1930,7 +2026,7 @@ function lookAt(img){const k=Math.min(1,480/Math.max(img.width,img.height)),w=Ma
  const tile=document.createElement("button");tile.className="sv";tile.innerHTML='<i style="background:#0e7490">'+ic(NI.bgr)+"</i><span>Background Remover<small>Finds and removes by itself</small></span>";tile.onclick=openB;$("services").children[0].after(tile);
 
  let img=null,bc=null,kind="",col="",bgPic=null,blur=false,tool="",past=[],job=0,name="photo",raf=0;
- const NAMES={person:"Person",sign:"Signature or writing",object:"Logo or object",clear:"Already has no background"};
+ const NAMES={person:"Person",sign:"Signature or thumb",object:"Logo or object",clear:"Already has no background"};
  const msg=t=>{$("bmsg").textContent=t},busy=t=>{$("bscan").classList.toggle("on",!!t);if(t)$("bscan").lastChild.textContent=t};
  const trimmed=(v,e)=>e>0?Math.max(0,v-e)/(1-e):e<0&&v>.02?Math.min(1,v/(1+e)):v;
  function paintBack(x,W,H){if(blur){x.save();x.filter="blur("+Math.max(4,Math.round(Math.max(W,H)/70))+"px)";const g=W*.04;x.drawImage(img,-g,-g,W+2*g,H+2*g);x.restore()}
@@ -1938,7 +2034,7 @@ function lookAt(img){const k=Math.min(1,480/Math.max(img.width,img.height)),w=Ma
   else if(col){if(col[0]==="g"){const g=x.createLinearGradient(0,0,0,H),[a,b]=col.slice(2).split(",");g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g}else x.fillStyle=col;x.fillRect(0,0,W,H)}}
  // full = the size of the photo that was chosen; otherwise the working size
  function result(full){const W=full?img.width:bc.w,H=full?img.height:bc.h,out=document.createElement("canvas");out.width=W;out.height=H;const x=out.getContext("2d");x.imageSmoothingQuality="high";paintBack(x,W,H);
-  const{w,h,a,fg}=bc,lay=document.createElement("canvas");lay.width=w;lay.height=h;const d=new ImageData(w,h),core=full&&W>w?new ImageData(w,h):null,e=$("bedge").value/100,dark=kind==="sign"&&$("bink").checked;
+  const{w,h,a,fg}=bc,lay=document.createElement("canvas");lay.width=w;lay.height=h;const d=new ImageData(w,h),core=full&&W>w&&!bc.ink?new ImageData(w,h):null,e=$("bedge").value/100,dark=kind==="sign"&&$("bink").checked;
   for(let i=0,j=0;i<a.length;i++,j+=4){const v=trimmed(a[i],e),f=dark?.45:1;d.data[j]=fg[j]*f;d.data[j+1]=fg[j+1]*f;d.data[j+2]=fg[j+2]*f;d.data[j+3]=(dark?Math.min(1,v*1.6):v)*255;if(core&&v>.995&&!dark)core.data[j+3]=255}
   lay.getContext("2d").putImageData(d,0,0);x.drawImage(lay,0,0,W,H);
   if(core){ // inside the outline, use the original pixels so nothing gets softer
@@ -1959,6 +2055,10 @@ function lookAt(img){const k=Math.min(1,480/Math.max(img.width,img.height)),w=Ma
    for(let i=0;i<N;i++)if((i<w||i>=N-w||i%w===0||i%w===w-1)&&dist(i)<tol*1.5){seen[i]=1;st[top++]=i}
    while(top){const q=st[--top],x=q%w;a[q]=soft(dist(q));if(dist(q)>=tol*1.25)continue;for(const j of[x>0?q-1:-1,x<w-1?q+1:-1,q-w,q+w])if(j>=0&&j<N&&!seen[j]&&(dist(j)<tol*1.5||(dist(j)<tol*2.2&&step(q,j)<14))){seen[j]=1;st[top++]=j}}}
   return{w,h,a,src:s,fg:new Uint8ClampedArray(s)}}
+ // signature or thumb: only the paper goes; the ink keeps its own colour without a pale rim
+ function inkCut(){const k=Math.min(1,1600/Math.max(img.width,img.height)),w=Math.max(1,Math.round(img.width*k)),h=Math.max(1,Math.round(img.height*k)),s=scaled(img,w,h).getContext("2d").getImageData(0,0,w,h).data,{a,paper}=inkMask(s,w,h,+$("btol").value),fg=new Uint8ClampedArray(s);
+  for(let i=0;i<a.length;i++){const v=s[i*4+3]<10?0:a[i];a[i]=v;if(v>.05&&v<1){const q=Math.max(v,.45);for(let c=0;c<3;c++)fg[i*4+c]=(s[i*4+c]-(1-q)*paper[i*3+c])/q}}
+  return{w,h,a,src:s,fg,ink:true}}
  function keepAsIs(){const k=Math.min(1,1600/Math.max(img.width,img.height)),w=Math.round(img.width*k),h=Math.round(img.height*k),s=scaled(img,w,h).getContext("2d").getImageData(0,0,w,h).data,a=new Float32Array(w*h);for(let i=0;i<a.length;i++)a[i]=s[i*4+3]/255;return{w,h,a,src:s,fg:new Uint8ClampedArray(s)}}
  function show(t){busy("");msg(t);$("bdim").textContent="Picture size: "+img.width+" x "+img.height+" pixels";draw()}
  function setKind(k){kind=k;$("bchip").textContent="Detected: "+NAMES[k];$("bchip").dataset.k=k;const flat=k==="sign"||k==="object";$("btolbox").hidden=!flat;$("binkbox").hidden=k!=="sign";$("bpass").hidden=k!=="person"}
@@ -1968,7 +2068,7 @@ function lookAt(img){const k=Math.min(1,480/Math.max(img.width,img.height)),w=Ma
  async function run(){if(!img)return;const my=++job;past=[];$("bundo").disabled=true;bc=null;busy("Looking at your picture...");msg("");$("bchip").textContent="Looking...";await new Promise(r=>setTimeout(r,60));if(my!==job)return;
   try{const forced=$("bmode").value,seen=forced==="auto"?lookAt(img):{kind:forced};let k=seen.kind;
    if(k==="clear"){bc=keepAsIs();setKind("clear");return show("This picture already has a transparent background. You can add a new one.")}
-   if(k==="sign"||k==="object"){busy("Removing the background...");await new Promise(r=>setTimeout(r,30));bc=plainCut(k==="sign");setKind(k);return show("Done. If too much or too little went, move Removal strength under Touch up.")}
+   if(k==="sign"||k==="object"){busy("Removing the background...");await new Promise(r=>setTimeout(r,30));bc=k==="sign"?inkCut():plainCut(false);setKind(k);return show("Done. If too much or too little went, move Removal strength under Touch up.")}
    busy("Removing the background...");
    if(!await person(my,k==="unsure"))return;
    if(k==="unsure"){ // no face: decide from what the person model found
@@ -1988,7 +2088,9 @@ function lookAt(img){const k=Math.min(1,480/Math.max(img.width,img.height)),w=Ma
  ["dragover","dragenter"].forEach(n=>sec.addEventListener(n,e=>{e.preventDefault();$("bdrop").classList.add("over")}));sec.addEventListener("dragleave",()=>$("bdrop").classList.remove("over"));
  sec.addEventListener("drop",e=>{e.preventDefault();$("bdrop").classList.remove("over");open(e.dataTransfer.files[0])});
  addEventListener("paste",e=>{if(sec.classList.contains("hide"))return;const f=[...e.clipboardData.files][0];if(f)open(f)});
- $("bmode").onchange=run;$("btol").onchange=()=>{if(kind==="sign"||kind==="object"){past=[];bc=plainCut(kind==="sign");draw()}};$("bink").onchange=draw;$("bedge").oninput=draw;$("bcmp").oninput=split;$("breset").onclick=()=>{$("bedge").value=0;run()};
+ $("bkeepink").onclick=()=>{if(!img)return;job++;past=[];$("bundo").disabled=true;$("bedge").value=0;$("bmode").value="sign";col="";bgPic=null;blur=false;swatch();busy("Removing only the paper...");
+  setTimeout(()=>{bc=inkCut();setKind("sign");$("bcmp").value=0;split();show("Done. The paper is transparent and the ink is kept. If something is faint, lower Removal strength.")},30)};
+ $("bmode").onchange=run;$("btol").onchange=()=>{if(kind==="sign"||kind==="object"){past=[];bc=kind==="sign"?inkCut():plainCut(false);draw()}};$("bink").onchange=draw;$("bedge").oninput=draw;$("bcmp").oninput=split;$("breset").onclick=()=>{$("bedge").value=0;run()};
  sec.querySelector(".btab").onclick=e=>{const b=e.target.closest("button");if(!b)return;sec.querySelectorAll(".btab button").forEach(o=>o.classList.toggle("on",o===b));sec.querySelectorAll("[data-pane]").forEach(p=>p.hidden=p.dataset.pane!==b.dataset.p);
   if(b.dataset.p!=="fix")document.querySelector('#btools [data-b=""]').click();else{$("bcmp").value=0;split()}};
  const swatch=()=>{sec.querySelectorAll("#bsw button").forEach(b=>b.classList.toggle("on",!bgPic&&!blur&&b.dataset.c===col));$("bblur").classList.toggle("on",blur);$("bimgbtn").classList.toggle("on",!!bgPic)};
@@ -4344,11 +4446,11 @@ var qrcode = function() {
    <button class="pri" id="auGo">Log in</button><button type="button" id="auFp">Forgot password?</button>
    <p class="up-only mut">The shop owner can see your name, email and which services you use.</p>
   </form>
-  <button type="button" id="auX">Back to Public Portal</button></div></div>`;
+  <button type="button" id="auX">Back to Public Portal</button></div></div><button type="button" id="auHelp" aria-label="Help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg><span>Help</span></button>`;
  const blocked=document.createElement("div");blocked.id="ablock";blocked.hidden=true;blocked.innerHTML='<div class="acard"><h2>Account blocked</h2><p>Please contact the shop owner.</p><button type="button" class="pri" id="abOut">Log out</button></div>';
  const adm=document.createElement("div");adm.id="apanel";adm.hidden=true;
  document.body.append(gate,blocked,adm);
- const setMode=m=>{mode=m;gate.classList.toggle("signup",m==="up");gate.classList.toggle("forgot",m==="fp");$("auFp").textContent=m==="fp"?"Back to log in":"Forgot password?";gate.querySelectorAll("[data-m]").forEach(b=>b.classList.toggle("on",b.dataset.m===m));$("auGo").textContent=m==="up"?"Create account":m==="fp"?"Ask for a new password":"Log in";$("auPass").autocomplete=m==="up"?"new-password":"current-password";$("auErr").textContent=""};
+ const setMode=m=>{mode=m;gate.classList.toggle("signup",m==="up");gate.classList.toggle("forgot",m==="fp");$("auFp").textContent=m==="fp"?"Back to log in":"Forgot password?";gate.querySelectorAll("[data-m]").forEach(b=>b.classList.toggle("on",b.dataset.m===m));$("auGo").textContent=m==="up"?"Create account":m==="fp"?"Ask for a new password":"Log in";$("auPass").autocomplete=m==="up"?"new-password":"current-password";$("auErr").textContent="";const f=$("auMail"),t=m==="up"?"Email":"Email or User ID";f.type="text";f.inputMode="email";f.autocapitalize="none";f.autocomplete=m==="up"?"email":"username";const l=f.closest("label");if(l&&l.firstChild.nodeType===3)l.firstChild.textContent=t;f.setAttribute("aria-label",t)};
  const need=()=>!!(pub&&pub.require_login)&&!ses;
  function showGate(){gate.hidden=false;$("auX").hidden=need();setMode(mode)}
  function sync(){if(need())showGate();else if(!wantAdmin)gate.hidden=true;else $("auX").hidden=false;blocked.hidden=!(ses&&me&&me.blocked&&!me.is_admin);acct.textContent=ses?(me&&me.name?me.name.split(" ")[0]:"Account"):"Log in";chip()}
@@ -4357,16 +4459,18 @@ var qrcode = function() {
  $("auEye").onclick=()=>{const p=$("auPass");p.type=p.type==="password"?"text":"password";$("auEye").textContent=p.type==="password"?"Show":"Hide"};
  $("auX").onclick=()=>{gate.hidden=true;wantAdmin=false;clearHash()};
  $("auF").onsubmit=async e=>{e.preventDefault();const mail=$("auMail").value.trim(),pw=$("auPass").value,name=$("auName").value.trim(),err=t=>{$("auErr").textContent=t;$("auF").classList.remove("shake");void $("auF").offsetWidth;$("auF").classList.add("shake")};
-  if(mode==="up"&&name.length<2)return err("Write your name");if(!/^\S+@\S+\.\S+$/.test(mail))return err("Write a correct email");
+  if(mode==="up"&&name.length<2)return err("Write your name");const isMail=/^\S+@\S+\.\S+$/.test(mail);if(mode==="up"?!isMail:!isMail&&!/^[a-z0-9]{3,30}$/i.test(mail))return err(mode==="up"?"Write a correct email":"Write your User ID or email");
   if(mode==="fp"){const ph=$("auPhone").value.replace(/\D/g,"");if(ph.length<10)return err("Write your 10-digit mobile number");$("auGo").disabled=true;
-   try{await req("/rest/v1/rpc/asp_forgot",{p_email:mail,p_phone:ph});setMode("in");$("auErr").textContent="Request sent. The shop will check it and send you a new password on WhatsApp."}catch(x){err(x.status===404?"Please ask at the shop for a new password":x.message)}finally{$("auGo").disabled=false}return}
+   if(!isMail&&!/^[a-z0-9]{3,30}$/i.test(mail))return;try{await req("/rest/v1/rpc/asp_forgot",{p_email:mail,p_phone:ph});setMode("in");$("auErr").textContent="Request sent. The shop will check it and send you a new password on WhatsApp."}catch(x){err(x.status===404?"Please ask at the shop for a new password":x.message)}finally{$("auGo").disabled=false}return}
   if(pw.length<6)return err("Password needs at least 6 characters");
   $("auGo").disabled=true;gate.classList.add("busy");$("auErr").textContent="";
-  try{const r=mode==="up"?await req("/auth/v1/signup",{email:mail,password:pw,data:{name}}):await req("/auth/v1/token?grant_type=password",{email:mail,password:pw});
+  try{let login=mail;if(mode!=="up"&&!isMail){login=await req("/rest/v1/rpc/asp_login_email",{p_uname:mail,p_password:pw}).catch(x=>{if(x.status===404)throw new Error("Please log in with your email");throw x});if(!login)throw new Error("invalid login")}
+   const made=mode==="up",r=made?await req("/auth/v1/signup",{email:mail,password:pw,data:{name}}):await req("/auth/v1/token?grant_type=password",{email:login,password:pw});
    if(!r.access_token){setMode("in");err("Account made. Open the link sent to your email, then log in.");return}
-   keep(r);await loadMe();$("auPass").value="";sync();if(wantAdmin){gate.hidden=true;openAdmin()}else toast("Welcome"+(me&&me.name?", "+me.name:""))}
-  catch(x){err(/invalid login|invalid_grant|credentials/i.test(x.message)?"Email or password is wrong":/already|registered/i.test(x.message)?"This email already has an account. Log in.":x.message)}
+   keep(r);await loadMe();$("auPass").value="";sync();if(wantAdmin){gate.hidden=true;openAdmin()}else if(made&&me?.uname)showId();else toast("Welcome"+(me&&me.name?", "+me.name:""))}
+  catch(x){err(/invalid login|invalid_grant|credentials/i.test(x.message)?"User ID, email or password is wrong":/already|registered/i.test(x.message)?"This email already has an account. Log in.":x.message)}
   finally{$("auGo").disabled=false;gate.classList.remove("busy")}};
+ function showId(){card.innerHTML=`<div class="acard"><h2>Your account is ready</h2><p class="mut">This is your User ID</p><strong class="uid">${esc(me.uname)}</strong><p class="mut">Write it down. You can log in with it or with your email.</p><button type="button" data-a="copy">Copy User ID</button><button type="button" class="pri" data-a="x">Continue</button></div>`;card.hidden=false}
  async function loadMe(){if(!ses)return;try{const m=await rpc("asp_me");if(m){me=m;put("aspMe",m)}else keep(null)}catch(e){if(e.status===401)keep(null)}}
  const logout=async()=>{try{await rpc("asp_admin_lock")}catch{}try{await fresh();await req("/auth/v1/logout",{},true)}catch{}keep(null);adm.hidden=true;adm.innerHTML="";document.body.classList.remove("adm-open");data={};wantAdmin=false;clearHash();setMode("in");sync()};
  $("abOut").onclick=logout;
@@ -4375,8 +4479,8 @@ var qrcode = function() {
  const acct=document.createElement("button");acct.type="button";acct.id="acct";const head=$("theme").parentElement;head.insertBefore(acct,$("theme"));
  const card=document.createElement("div");card.id="amine";card.hidden=true;document.body.appendChild(card);
  acct.onclick=async()=>{if(!ses){showGate();$("auX").hidden=false;return}await loadMe();sync();if(!ses)return;
-  card.innerHTML=`<div class="acard"><h2>${esc(me?.name||"My account")}</h2><p class="mut">${esc(me?.email)}</p>${me?.free?'<p class="mut">Owner account: free use</p>':`<p>${Number(me?.balance)<0?"Amount to pay":"Your balance"}</p><strong class="due">${rs(Math.abs(me?.balance??me?.due??0))}</strong>`}<button type="button" data-a="pw">Change password</button><button type="button" data-a="out">Log out</button><button type="button" data-a="x">Close</button></div>`;card.hidden=false};
- card.onclick=e=>{const a=e.target.closest("[data-a]")?.dataset.a;if(a==="pw"){card.innerHTML=`<form class="acard" id="cpF" novalidate><h2>Change password</h2>${pwFields("cp")}<p id="cpE" role="alert"></p><button class="pri">Save new password</button><button type="button" data-a="x">Cancel</button></form>`;$("cpF").onsubmit=ev=>{ev.preventDefault();changePw("cp",()=>card.hidden=true)};return}if(a||e.target===card)card.hidden=true;if(a==="out")logout()};
+  card.innerHTML=`<div class="acard"><h2>${esc(me?.name||"My account")}</h2>${me?.uname?`<p class="mut">User ID</p><strong class="uid">${esc(me.uname)}</strong>`:""}<p class="mut">${esc(me?.email)}</p>${me?.free?'<p class="mut">Owner account: free use</p>':`<p>${Number(me?.balance)<0?"Amount to pay":"Your balance"}</p><strong class="due">${rs(Math.abs(me?.balance??me?.due??0))}</strong>`}<button type="button" data-a="pw">Change password</button><button type="button" data-a="out">Log out</button><button type="button" data-a="x">Close</button></div>`;card.hidden=false};
+ card.onclick=e=>{const a=e.target.closest("[data-a]")?.dataset.a;if(a==="copy"){navigator.clipboard.writeText(me.uname).then(()=>toast("User ID copied"),()=>toast(me.uname));return}if(a==="pw"){card.innerHTML=`<form class="acard" id="cpF" novalidate><h2>Change password</h2>${pwFields("cp")}<p id="cpE" role="alert"></p><button class="pri">Save new password</button><button type="button" data-a="x">Cancel</button></form>`;$("cpF").onsubmit=ev=>{ev.preventDefault();changePw("cp",()=>card.hidden=true)};return}if(a||e.target===card)card.hidden=true;if(a==="out")logout()};
  const pwFields=k=>`<input id="${k}O" type="password" autocomplete="current-password" placeholder="Current password" aria-label="Current password"><input id="${k}N" type="password" autocomplete="new-password" placeholder="New password (6 or more)" aria-label="New password"><input id="${k}R" type="password" autocomplete="new-password" placeholder="New password again" aria-label="New password again">`;
  async function changePw(k,then){const o=$(k+"O").value,n=$(k+"N").value,err=t=>{const e=$(k+"E");if(e)e.textContent=t};
   if(n.length<6)return err("The new password needs at least 6 characters");if(n!==$(k+"R").value)return err("The two new passwords are not the same");
@@ -4486,12 +4590,13 @@ var qrcode = function() {
  const chips=list=>{const d=$("hchips");d.innerHTML="";for(const[k,l]of list){const b=document.createElement("button");b.type="button";b.dataset.h=k;b.textContent=l;d.appendChild(b)}};
  const ask=(step,ph)=>{hstep=step;const i=$("hin");i.value="";i.placeholder=ph||"Type your question";i.inputMode=step?"numeric":"text"};
  const MENU=[["paid","I paid but nothing happened"],["status","My payment status"],["price","Prices"],["how","How do I pay?"],["card","How do I make a card?"],["shop","Talk to the shop"]];
- const menu=()=>{ask("");chips(MENU)};
+ const OUTMENU=[["fid","Forgot User ID"],["fpw","Forgot password"],["new","Create an account"],["how","How do I pay?"],["price","Prices"],["shop","Talk to the shop"]];
+ const menuList=()=>ses?MENU:OUTMENU,menu=()=>{ask("");chips(menuList())};let hname="",hwho="";
  const stopHelp=()=>{clearInterval(hpoll);hpoll=0};
  function openHelp(amount){stopHelp();help.hidden=false;document.body.classList.add("help-open");if(!hpushed){history.pushState(history.state,"");hpushed=true}
   help.innerHTML=`<div class="hbox" role="dialog" aria-modal="true" aria-label="Help desk"><header><button type="button" class="hback" data-h="close">&#8592; Back</button><i class="hav" aria-hidden="true">ASP</i><div><b>ASP Help Desk</b><small><u></u> Payment and tool help</small></div></header><div id="hlog" aria-live="polite"></div><div class="hfoot"><div id="hchips"></div><form id="hform"><input id="hin" autocomplete="off" aria-label="Type your message"><button class="pri">Send</button></form></div></div>`;
   $("hform").onsubmit=e=>{e.preventDefault();answer($("hin").value.trim())};
-  say("Hello! How can I help you? Tap a button or type your question.");menu();hutr="";if(amount){hamt=amount;startPaid(amount)}}
+  say(ses?"Hello! How can I help you? Tap a button or type your question.":"Hello! Did you forget your User ID or password? Tap a button and I will help.");menu();hutr="";if(amount){hamt=amount;startPaid(amount)}}
  const waLink=(amt,utr,item,id)=>"https://wa.me/"+WA+"?text="+encodeURIComponent(["ASP payment complaint","Name: "+(me?.name||""),"Amount: \u20B9"+Number(amt).toFixed(2),utr?"UTR: "+utr:"UTR: sent in the website","For: "+item,"Time: "+new Date().toLocaleString("en-IN"),"Approve: "+location.origin+location.pathname+"?approve="+id].join("\n"));
  function follow(id,amt,utr,item,age){stopHelp();const from=Date.now()-(age||0)*1000;let told=false;
   if(pub?.alerts)say("Your payment details are with the shop. When it is approved I will tell you here.");
@@ -4505,7 +4610,7 @@ var qrcode = function() {
   if(amount){hamt=amount;say("Write the 12-digit UTR number from your UPI app for \u20B9"+Number(amount).toFixed(2)+".");ask("utr","12-digit UTR")}
   else{say("How much did you pay? Write the amount, like 10.37");ask("amt","Amount paid")}}
  // words people actually type, in English or Hinglish
- const WORDS=[["bot",/\b(bot|robot|human|insaa?n|machine|real person|artificial)\b|\b(are you|r u|kya (aap|tum)).*\b(ai|real)\b/i],["how",/(how|kaise|kese).*(pay|payment|bhej)|(pay|payment).*(how|kaise|kese)/i],["paid",/paid|paise? *(kat|gaya|gye|diya|bhej)|payment|complain|shikayat|not (working|showing)|nahi? *(aaya|hua|mila)|utr|refund|deduct/i],["status",/status|pending|approv|kab (hoga|tak)|wait/i],
+ const WORDS=[["fid",/(user ?id|userid|\bid\b).*(forgot|bhul|bhool|yaad|nahi|kya)|(forgot|bhul|bhool).*(user ?id|userid|\bid\b)/i],["fpw",/(password|pasword|passward|paswod).*(forgot|bhul|bhool|yaad|bata|reset|change)|(forgot|bhul|bhool|reset).*(password|pasword|passward)/i],["bot",/\b(bot|robot|human|insaa?n|machine|real person|artificial)\b|\b(are you|r u|kya (aap|tum)).*\b(ai|real)\b/i],["how",/(how|kaise|kese).*(pay|payment|bhej)|(pay|payment).*(how|kaise|kese)/i],["paid",/paid|paise? *(kat|gaya|gye|diya|bhej)|payment|complain|shikayat|not (working|showing)|nahi? *(aaya|hua|mila)|utr|refund|deduct/i],["status",/status|pending|approv|kab (hoga|tak)|wait/i],
   ["price",/price|rate|daam|dam\b|kitna|cost|charge|fee/i],["how",/how.*pay|kaise.*(pay|bhej|de)|qr|scan|upi/i],["card",/card|aadhaa?r|pan\b|voter|ration|licen[cs]e|abha|kaise ban/i],
   ["photo",/photo|passport|background|bg\b/i],["print",/print|download|pdf|save/i],["shop",/shop|owner|contact|call|number|whats? *app|baat/i],["hi",/^(hi+|hello|hey|namaste|namaskar)\b/i]];
  const INFO={how:"Choose your tool and press its button. A QR code opens. Pay exactly the amount shown, with the paise. Then write the 12-digit UTR from your UPI app and press send.",
@@ -4516,22 +4621,32 @@ var qrcode = function() {
   hi:"Hello! Ask me about payment, prices, cards, photos or printing."};
  function waButton(text,href){const a=document.createElement("a");a.className="hwa";a.target="_blank";a.rel="noopener";a.href=href;a.textContent=text;hlog().appendChild(a);hlog().scrollTop=1e6}
  async function intent(k){
+  if(k==="fid"){say("I will find your User ID. Write your name, the same as in your account.");chips([["menu","Back"]]);ask("iname","Your name");$("hin").inputMode="text";return}
+  if(k==="fpw"){say("Nobody can see your old password, so the shop gives you a new one. Write your User ID or your email.");chips([["menu","Back"]]);ask("pwho","User ID or email");$("hin").inputMode="email";return}
+  if(k==="new"){say("Tap Create account and fill your name, email and a password. Your User ID is made from your name.");return chips([["login","Open the sign-up page"],["menu","Back"]])}
   if(k==="paid")return startPaid(0);
   if(k==="status"){if(!ses){say("Please log in first.");return chips([["login","Log in"],["menu","Back"]])}
    await loadMe();if(me?.pending){say("Your payment of \u20B9"+Number(me.pending.amount).toFixed(2)+" is waiting for the shop.");return follow(me.pending.id,me.pending.amount,"",nameOf(want?.item||itemNow()||""),me.pending.age)}
-   say("No payment is waiting. Your balance is "+rs(me?.balance)+".");return chips(MENU)}
-  if(k==="price"){const l=Object.entries(pub?.prices||{}).filter(([,p])=>p>0);say(l.length?l.map(([i,p])=>nameOf(i)+": "+rs(p)).join("\n"):"All tools are free right now.");return chips(MENU)}
+   say("No payment is waiting. Your balance is "+rs(me?.balance)+".");return chips(menuList())}
+  if(k==="price"){const l=Object.entries(pub?.prices||{}).filter(([,p])=>p>0);say(l.length?l.map(([i,p])=>nameOf(i)+": "+rs(p)).join("\n"):"All tools are free right now.");return chips(menuList())}
   if(k==="shop"&&pub?.alerts){if(!ses){say("Please log in first.");return chips([["login","Log in"],["menu","Back"]])}say("Write your message for the shop.");chips([["menu","Back"]]);ask("msg","Your message");$("hin").inputMode="text";return}
-  if(k==="shop"){say("You can message the shop here.");waButton("Message the shop on WhatsApp","https://wa.me/"+WA+"?text="+encodeURIComponent("Hello, I need help with ASP Card Studio."));return chips(MENU)}
-  say(INFO[k]||"I did not understand. Tap a button below, or talk to the shop.");chips(MENU)}
+  if(k==="shop"){say("You can message the shop here.");waButton("Message the shop on WhatsApp","https://wa.me/"+WA+"?text="+encodeURIComponent("Hello, I need help with ASP Card Studio."));return chips(menuList())}
+  say(INFO[k]||"I did not understand. Tap a button below, or talk to the shop.");chips(menuList())}
  async function send(){const item=want?.item||itemNow()||"";ask("");
   try{const id=await rpc("asp_pay_submit",{p_amount:hamt,p_utr:hutr,p_item:item}),u=hutr;hutr="";
    if(await rpc("asp_pay_status",{p_id:id})==="ok"){await loadMe();say("Payment approved. Close this and press your button again.");return chips([["close","Continue"]])}
    say("Your complaint is saved.");follow(id,hamt,u,nameOf(item)||"Not chosen")}catch(x){hutr="";say(x.message);chips([["paid","Try again"],["menu","Back"]])}}
  async function answer(v){if(!v)return;say(v,true);$("hin").value="";
-  if(hstep==="msg"){ask("");try{await rpc("asp_message",{p_text:v});say("Your message is with the shop.")}catch(x){say(x.message)}return chips(MENU)}
+  if(hstep==="iname"){if(v.length<2)return say("Write your full name.");hname=v;say("Now write the email of your account.");ask("imail","Email");$("hin").inputMode="email";return}
+  if(hstep==="imail"){if(!/^\S+@\S+\.\S+$/.test(v))return say("That does not look like an email. Please write it again.");ask("");
+   try{const id=await req("/rest/v1/rpc/asp_my_uid",{p_name:hname,p_email:v});if(id){say("Your User ID is "+id);return chips([["login","Log in now"],["fpw","Forgot password too"],["menu","Back"]])}say("No account has this name with this email. Check the spelling and try again.");return chips([["fid","Try again"],["shop","Talk to the shop"],["menu","Back"]])}
+   catch(x){say(x.status===404?"Please ask at the shop for your User ID.":x.message);return chips([["menu","Back"]])}}
+  if(hstep==="pwho"){if(!/^\S+@\S+\.\S+$/.test(v)&&!/^[a-z0-9]{3,30}$/i.test(v))return say("Write your User ID, like surajkumar1, or your email.");hwho=v;say("Write your 10-digit WhatsApp number. The shop will send the new password there.");ask("pmob","Mobile number");return}
+  if(hstep==="pmob"){const m=v.replace(/\D/g,"");if(m.length<10||m.length>12)return say("Write a 10-digit mobile number.");ask("");
+   try{await req("/rest/v1/rpc/asp_forgot",{p_email:hwho,p_phone:m});say("Your request is with the shop. They will check it and send you a new password. Change it after you log in.")}catch(x){say(x.status===404?"Please ask at the shop for a new password.":x.message)}return chips([["login","Back to log in"],["menu","Back"]])}
+  if(hstep==="msg"){ask("");try{await rpc("asp_message",{p_text:v});say("Your message is with the shop.")}catch(x){say(x.message)}return chips(menuList())}
   const digits=(v.match(/(\d[ -]?){12,}/)||[""])[0].replace(/\D/g,"");
-  if(hstep&&!/\d/.test(v)){ask("");hutr="";const w=WORDS.find(([,r])=>r.test(v));return intent(w?w[0]:"")}
+  if((hstep==="amt"||hstep==="utr")&&!/\d/.test(v)){ask("");hutr="";const w=WORDS.find(([,r])=>r.test(v));return intent(w?w[0]:"")}
   if(hstep==="amt"){const n=Number(v.replace(/[^\d.]/g,""));if(!(n>=1&&n<=100000))return say("Write only the amount, like 10.37");hamt=n;if(hutr)return send();say("Now write the 12-digit UTR number from your UPI app.");return ask("utr","12-digit UTR")}
   if(hstep==="utr"){const u=v.replace(/\D/g,"");if(u.length!==12)return say("The UTR number has 12 digits. Please check and write it again.");hutr=u;return send()}
   if(digits.length===12){if(!ses){say("Please log in first, then send the UTR again.");return chips([["login","Log in"],["menu","Back"]])}
@@ -4543,7 +4658,7 @@ var qrcode = function() {
   if(k==="login"){closeHelp();showGate();$("auX").hidden=false;return}
   if(k==="menu"){stopHelp();say("What else can I help with?");return menu()}
   say(e.target.textContent,true);ask("");intent(k)});
- hb.onclick=()=>openHelp(0);
+ hb.onclick=()=>openHelp(0);$("auHelp").onclick=()=>openHelp(0);
  // the owner taps the link in a WhatsApp complaint: it only works on the owner's own login, and still asks the key
  let marked=null;
  // one-tap link from the owner's own Telegram: the secret in the link is the permission
@@ -4637,7 +4752,7 @@ var qrcode = function() {
     ${data.a?.auto_on?'<p class="awarn">Auto approve is ON: a made-up UTR can pass. Open Auto approve below, untick it and press Save.</p>':""}
     <p class="mut">Match the amount, with its paise, and the time in your bank SMS before you press Approve.</p>
     <div id="adReqs">${[...r].sort((a,b)=>(b.status==="pending")-(a.status==="pending")).map(x=>`<article data-r="${x.id}" class="${x.status}"><div class="aline"><span><b>${esc(x.name||x.email)}</b><small>${esc(nameOf(x.item))} &middot; ${when(x.at)}</small></span><em>${rs(x.amount)}</em></div><p class="autr">${/^SMS/.test(x.utr)?"<b>Confirmed by bank SMS</b>":`UTR <b>${esc(x.utr)}</b>`}</p>${x.status==="pending"?'<span class="aacts"><button type="button" class="pri" data-q="ok">Approve</button><button type="button" class="bad" data-q="no">Reject</button></span>':x.status==="ok"&&x.auto?'<p class="atag auto">Auto approved</p><span class="aacts"><button type="button" class="bad" data-q="fake">Not received</button></span>':`<p class="atag">${x.status==="ok"?"Approved":x.status==="fake"?"Money not received - account blocked":"Rejected"}</p>`}</article>`).join("")||empty("No payments yet","Customer payments will appear here.")}</div>`}
-  if(tab==="users")h=(data.ib||[]).map(x=>`<div class="apanelbox inbox" data-m="${x.id}"><h3>${x.kind==="reset"?"Forgot password":"Message"}</h3><p><b>${esc(x.name||x.email)}</b><br><small>${esc(x.email)} &middot; ${when(x.at)}</small></p>${x.kind==="reset"?`<p>Mobile: <b>${esc(x.phone)}</b></p><p class="awarn">${x.uid?"Anyone can type another person's email. Give the password only if you know this customer and this number.":"No account has this email."}</p>`:`<p>${esc(x.body)}</p>`}<span class="aacts">${x.kind==="reset"&&x.uid?'<button type="button" class="pri" data-m-act="reset">Set new password</button>':""}<button type="button" data-m-act="done">Done</button></span></div>`).join("")+`<p class="mut">Only an account you make an owner here uses the tools free.</p><input id="adQ" type="search" placeholder="Search name or email" aria-label="Search users"><div id="adList">${u.map(x=>`<article data-id="${x.id}" data-s="${esc((x.name+" "+x.mobile+" "+x.email).toLowerCase())}"><div class="auser"><i>${initial(x)}</i><div><b>${esc(x.name||"(no name)")}</b>${x.free?" <em>Owner &middot; free</em>":""}${x.is_admin?" <em>Admin</em>":""}${x.blocked?' <em class="bad">Blocked</em>':""}<small>${esc(x.email)}</small><small>Joined ${when(x.joined)}</small></div></div>
+  if(tab==="users")h=(data.ib||[]).map(x=>`<div class="apanelbox inbox" data-m="${x.id}"><h3>${x.kind==="reset"?"Forgot password":"Message"}</h3><p><b>${esc(x.name||x.email)}</b><br><small>${x.uname?"ID: "+esc(x.uname)+" &middot; ":""}${esc(x.email)} &middot; ${when(x.at)}</small></p>${x.kind==="reset"?`<p>Mobile: <b>${esc(x.phone)}</b></p><p class="awarn">${x.uid?"Anyone can type another person's email. Give the password only if you know this customer and this number.":"No account has this email."}</p>`:`<p>${esc(x.body)}</p>`}<span class="aacts">${x.kind==="reset"&&x.uid?'<button type="button" class="pri" data-m-act="reset">Set new password</button>':""}<button type="button" data-m-act="done">Done</button></span></div>`).join("")+`<p class="mut">Only an account you make an owner here uses the tools free.</p><input id="adQ" type="search" placeholder="Search User ID, name or email" aria-label="Search users"><div id="adList">${u.map(x=>`<article data-id="${x.id}" data-s="${esc((x.name+" "+(x.uname||"")+" "+x.mobile+" "+x.email).toLowerCase())}"><div class="auser"><i>${initial(x)}</i><div><b>${esc(x.name||"(no name)")}</b>${x.free?" <em>Owner &middot; free</em>":""}${x.is_admin?" <em>Admin</em>":""}${x.blocked?' <em class="bad">Blocked</em>':""}${x.uname?`<small><b>ID: ${esc(x.uname)}</b></small>`:""}<small>${esc(x.email)}</small><small>Joined ${when(x.joined)}</small></div></div>
     <dl><div><dt>PAN taps</dt><dd>${x.pan}</dd></div><div><dt>Jobs</dt><dd>${x.jobs}</dd></div><div><dt>Total</dt><dd>${rs(x.total)}</dd></div><div><dt>Paid</dt><dd>${rs(x.paid)}</dd></div><div><dt>Due</dt><dd class="due2">${rs(x.total-x.paid)}</dd></div></dl>
     ${data.ib===null?"":`<span class="aacts"><button type="button" data-u="free">${x.free?"Remove free use":"Make owner (free use)"}</button></span>`}
     ${x.is_admin?"":`<span class="aacts"><button type="button" data-u="pay">Add payment</button><button type="button" data-u="block">${x.blocked?"Unblock":"Block"}</button><button type="button" data-u="pass">New password</button><button type="button" data-u="del" class="bad">Delete</button></span>`}</article>`).join("")||empty("No users yet","People appear here when they sign up.")}</div>`;
@@ -4806,6 +4921,38 @@ if(matchMedia("(max-width:760px)").matches){$("q").placeholder="Search any tool"
  $("snext").onclick=()=>{const i=now();if(!pimg){toast("Choose a photo first");to(0);return}if(i===3)$("pprint").click();else to(i+1)};
  new MutationObserver(sync).observe(P,{attributes:true,attributeFilter:["data-at"]});sync();
  const onPage=()=>document.body.classList.toggle("stepping",!P.classList.contains("hide"));new MutationObserver(onPage).observe(P,{attributes:true,attributeFilter:["class"]});onPage()}
+
+// ===== one animated header for every tool page =====
+(()=>{
+const P={
+ states:['#0e7490','#2563eb','<path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/>',['36 states','ID card tools']],
+ home:['#3346c8','#7c3aed','<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="11" r="2.2"/><path d="M13 10h5M13 14h5M5.5 16c.6-2 5.4-2 6 0"/>',['Auto crop','PVC ready']],
+ work:['#1d4ed8','#0891b2','<path d="M6 2v16h16M2 6h16v16"/>',['Auto detect','Stays on this device']],
+ photo:['#be185d','#7c3aed','<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/>',['New background','Print sheet']],
+ bgr:['#0f766e','#1d4ed8','<path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><circle cx="12" cy="10" r="3"/><path d="M7 18c1-5 9-5 10 0"/>',[]],
+ resize:['#c2410c','#db2777','<path d="M4 10V4h6M20 14v6h-6M4 4l7 7M20 20l-7-7"/>',['Exact pixels','KB limit']],
+ topdf:['#b91c1c','#ea580c','<path d="M6 2h8l5 5v15H6zM14 2v5h5M9 13h7M9 17h7"/>',['A4 pages','Print']],
+ resume:['#166534','#0891b2','<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M13 8h4M13 11h4M7 15h10M7 18h7"/>',['Live preview','Print ready']],
+ school:['#6d28d9','#2563eb','<path d="M12 3l10 5-10 5L2 8zM6 10.5V16c3 3 9 3 12 0v-5.5M22 8v6"/>',['School','Office']],
+ pvcpage:['#1e3a8a','#6d28d9','<path d="M7 9V3h10v6M7 17H4v-8h16v8h-3M7 14h10v7H7z"/>',['PVC 85.6 × 54','A4 sheet']],
+ history:['#334155','#4f46e5','<path d="M4 12a8 8 0 1 0 2.5-5.8L4 8.5M4 4v4.5h4.5M12 8v4l3 2"/>',['Private']],
+ cash:['#065f46','#15803d','<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 9v.01M18 15v.01"/>',['Today total','Saved here']]};
+const SUB={work:'Upload the card file. It is cut and placed automatically.',photo:'Choose, change the background, improve and print.',resume:'Fill the details and print a clean resume.',home:'Pick a card tool for your state.'};
+Object.entries(P).forEach(([id,[a,b,ic,chips]])=>{const v=document.getElementById(id);if(!v)return;v.classList.add('tpage');v.style.setProperty('--t1',a);v.style.setProperty('--t2',b);
+ const art='<span class="tart" aria-hidden="true"><svg viewBox="0 0 24 24">'+ic+'</svg></span>';
+ if(id==='bgr'){const h=v.querySelector('.bhead');if(h){h.classList.add('thero');h.firstElementChild.outerHTML=art}return}
+ let h1=v.querySelector(':scope>h1,:scope>.head h1,:scope>.head h2');
+ const hero=document.createElement('div');hero.className='thero'+(id==='resume'?' noprint':'');hero.innerHTML=art+'<div class="tx"></div>';const tx=hero.lastChild;
+ let sub=h1&&h1.nextElementSibling;if(sub&&!sub.matches('p'))sub=null;
+ if(h1&&h1.parentElement!==v){const head=h1.parentElement;head.before(hero);tx.append(h1)}
+ else if(h1){h1.before(hero);tx.append(h1)}
+ else{const t=document.createElement('h1');t.textContent={photo:'Passport Photo'}[id]||id;v.prepend(hero);tx.append(t)}
+ if(sub)tx.append(sub);else if(SUB[id])tx.insertAdjacentHTML('beforeend','<p class="mut">'+SUB[id]+'</p>');
+ if(chips.length)tx.insertAdjacentHTML('beforeend','<div class="tchips">'+chips.map(c=>'<i>'+c+'</i>').join('')+'</div>')});
+// light ripple where a button is pressed
+addEventListener('pointerdown',e=>{const b=e.target.closest('.tpage button:not(:disabled)');if(!b||matchMedia('(prefers-reduced-motion: reduce)').matches||b.closest('.sw,canvas'))return;
+ const r=b.getBoundingClientRect(),s=document.createElement('span');s.className='trip';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.append(s);setTimeout(()=>s.remove(),550)},{passive:true});
+})();
 </script>
-<script>window.ASP_VERSION="22b7a651db"</script></body>
+<script>window.ASP_VERSION="9f5a5ee2a7"</script></body>
 </html>
