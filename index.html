@@ -678,6 +678,44 @@ article.tc{cursor:pointer}
 #ahelp #hchips button:active{transform:scale(.96)}#ahelp #hin{min-height:50px;border-radius:999px;padding-inline:18px}#ahelp #hform .pri{min-height:50px;border-radius:999px}
 @media (prefers-reduced-motion:reduce){#auHelp,#ahelp,#ahelp *{animation:none!important}}
 #ahelp .hcopy{align-self:flex-start;flex:none;min-height:42px;padding:8px 16px;border-radius:12px;font-weight:700}
+/* Support: calm page, small live logo */
+header #helpbtn{animation:none;background:linear-gradient(135deg,#17245f,#33459f);box-shadow:0 4px 14px #17245f40;border:1px solid #d4a83f80}
+#helpbtn svg{animation:none;stroke-width:1.9}#helpbtn svg .mic{stroke:#ffd76a}
+@media(hover:hover){header #helpbtn:hover{filter:brightness(1.12)}}
+#ahelp,#ahelp .hbox,#ahelp #hlog p,#ahelp #hchips button{animation:none!important}
+#ahelp .hbox{animation:supin .22s ease-out!important}@keyframes supin{from{opacity:0}}
+#ahelp .hav{position:relative;width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#fff,#e6eaff);box-shadow:inset 0 0 0 1.5px #d4a83f,0 6px 14px #0004}
+#ahelp .hav svg{width:28px;height:28px;fill:none;stroke:#1c2a78;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#ahelp .hav .eq path{stroke:#0f8a4b;transform-box:fill-box;transform-origin:center;animation:supeq 1.1s ease-in-out infinite}#ahelp .hav .eq path:nth-child(2){animation-delay:-.4s}
+#ahelp .hav .eq{transform:translateY(1px)}@keyframes supeq{50%{transform:scaleY(.45)}}
+#ahelp .hav u{position:absolute;right:-3px;bottom:-3px;width:11px;height:11px;border-radius:50%;background:#22c55e;border:2px solid #14205c;animation:supdot 2s ease-in-out infinite}@keyframes supdot{50%{opacity:.45}}
+/* forgot password page */
+#afp{position:fixed;inset:0;z-index:2147482500;overflow:auto;overscroll-behavior:contain;background:radial-gradient(90% 60% at 50% 0,#33459f,#111a56 55%,#070b2b);color:#131a33}#afp[hidden]{display:none}
+.fpw{min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 16px 24px}
+.fpback{align-self:flex-start;min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid #ffffff55;background:#ffffff1a;color:#fff;font-weight:700}
+.fpc{width:100%;max-width:390px;box-sizing:border-box;margin:auto;padding:26px 22px 20px;border-radius:26px;background:#fff;box-shadow:0 24px 60px #0007,inset 0 3px 0 #d4a83f;display:flex;flex-direction:column;gap:12px;text-align:center;animation:fpin .45s cubic-bezier(.16,1,.3,1)}
+.fpc.shake{animation:shake .35s}.fpc>:not(.fpart):not(.fpdots){animation:fprise .4s cubic-bezier(.16,1,.3,1) backwards;animation-delay:.08s}
+.fpart{position:relative;width:96px;height:96px;margin:0 auto;display:grid;place-items:center;border-radius:30px;background:linear-gradient(145deg,#1c2a78,#4c46d6);box-shadow:0 12px 26px #2b36a855}
+.fpart i{position:absolute;inset:-7px;border-radius:36px;border:2px solid #d4a83f66;border-top-color:#d4a83f;animation:fpturn 5s linear infinite}
+.fpart svg{width:58px;height:58px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;animation:fpbob 3s ease-in-out infinite}
+.fpart .draw{stroke:#ffd76a;stroke-dasharray:90;animation:fpdraw .9s ease .15s backwards}
+.fpc[data-step=done] .fpart{background:linear-gradient(145deg,#0f8a4b,#22c55e);border-radius:50%}.fpc[data-step=done] .fpart i{border-radius:50%}
+.fpdots{display:flex;justify-content:center;gap:6px;list-style:none;margin:6px 0 0;padding:0}.fpdots li{width:9px;height:9px;border-radius:99px;background:#d8dcef;transition:width .3s,background-color .3s}.fpdots li.on{width:28px;background:#33459f}.fpdots li.was{background:#d4a83f}
+.fpc h2{margin:0;font-size:1.4rem;color:#14205c}.fpsub{margin:0;color:#59617d;font-size:.9rem;line-height:1.5}
+.fpto{margin:0;font-weight:700;overflow-wrap:anywhere;color:#263a9e}.fpid{margin:0;padding:10px;border-radius:14px;background:#eef0ff}.fpid b{display:block;font-size:1.3rem;color:#14205c}
+.fpc label{display:grid;gap:5px;text-align:left;font-weight:700;font-size:.82rem;color:#14205c}
+.fpc input{width:100%;min-width:0;box-sizing:border-box;min-height:50px;padding:0 14px;border-radius:14px;border:1.5px solid #cdd3f5;background:#fff;color:#131a33;font-size:1rem;transition:border-color .2s,box-shadow .2s}
+.fpc input:focus{outline:0;border-color:#4c46d6;box-shadow:0 0 0 4px #4c46d626}.fpc .fotp{text-align:center;font-size:1.5rem;font-weight:800;letter-spacing:.28em}
+.fpe{display:flex;gap:6px}.fpe button{flex:none;min-height:50px;padding:0 14px;border-radius:14px;border:1.5px solid #cdd3f5;background:#fff;color:#263a9e;font-weight:700}
+.fpc .fgo{position:relative;min-height:52px;border:0;border-radius:99px;color:#fff;font-weight:800;font-size:1rem;background:linear-gradient(120deg,#263a9e,#6d3fd1);box-shadow:0 10px 22px -8px #4c46d6}
+#afp button:hover{transform:none}#afp button:active{transform:scale(.97)}
+.fpc .fgo.busy{color:transparent}.fpc .fgo.busy::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-13px;border-radius:50%;border:3px solid #fff6;border-top-color:#fff;animation:fpturn .7s linear infinite}
+.fpr{display:flex;justify-content:space-between;gap:8px}.fpr button,.flink{min-height:40px;border:0;background:none;box-shadow:none;color:#33459f;font-weight:700;font-size:.85rem}.fpr button:disabled{color:#8a90a8}
+.fpbar{height:6px;border-radius:9px;background:#e8eaf6;overflow:hidden}.fpbar i{display:block;height:100%;width:0;transition:width .3s,background-color .3s}
+.fprule{list-style:none;margin:0;padding:0;text-align:left;font-size:.8rem;color:#6b7290}.fprule li::before{content:"\25CB  ";}.fprule li.ok{color:#15803d;font-weight:700}.fprule li.ok::before{content:"\2713  "}
+#fpE{margin:0;color:#c62828;font-weight:700;font-size:.85rem}#fpE:empty{display:none}
+@keyframes fpin{from{opacity:0;transform:translateY(26px) scale(.96)}}@keyframes fprise{from{opacity:0;transform:translateY(12px)}}@keyframes fpturn{to{transform:rotate(360deg)}}@keyframes fpbob{50%{transform:translateY(-4px)}}@keyframes fpdraw{from{stroke-dashoffset:90}}
+@media (prefers-reduced-motion:reduce){#afp *,#ahelp .hav *{animation:none!important;transition:none!important}}
 </style>
 <style>
 .tpage .thero{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;margin:0 0 14px;padding:16px;border-radius:20px;color:#fff;background:linear-gradient(120deg,var(--t1),var(--t2),var(--t1));background-size:220% 100%;box-shadow:0 10px 26px -10px var(--t2);animation:thin .5s cubic-bezier(.2,.8,.2,1) backwards,tflow 9s ease-in-out infinite}
@@ -4447,7 +4485,7 @@ var qrcode = function() {
    <button class="pri" id="auGo">Log in</button><button type="button" id="auFp">Forgot password?</button>
    <p class="up-only mut">The shop owner can see your name, email and which services you use.</p>
   </form>
-  <button type="button" id="auX">Back to Public Portal</button></div></div><button type="button" id="auHelp" aria-label="Help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg><span>Help</span></button>`;
+  <button type="button" id="auX">Back to Public Portal</button></div></div>`;
  const blocked=document.createElement("div");blocked.id="ablock";blocked.hidden=true;blocked.innerHTML='<div class="acard"><h2>Account blocked</h2><p>Please contact the shop owner.</p><button type="button" class="pri" id="abOut">Log out</button></div>';
  const adm=document.createElement("div");adm.id="apanel";adm.hidden=true;
  document.body.append(gate,blocked,adm);
@@ -4455,7 +4493,7 @@ var qrcode = function() {
  const need=()=>!!(pub&&pub.require_login)&&!ses;
  function showGate(){gate.hidden=false;$("auX").hidden=need();setMode(mode)}
  function sync(){if(need())showGate();else if(!wantAdmin)gate.hidden=true;else $("auX").hidden=false;blocked.hidden=!(ses&&me&&me.blocked&&!me.is_admin);acct.textContent=ses?(me&&me.name?me.name.split(" ")[0]:"Account"):"Log in";chip()}
- $("auFp").onclick=()=>{if(mode==="fp")return setMode("in");openHelp();intent("fpw")};
+ $("auFp").onclick=()=>mode==="fp"?setMode("in"):openReset($("auMail").value.trim());
  gate.querySelector(".atabs").onclick=e=>{const b=e.target.closest("[data-m]");if(b)setMode(b.dataset.m)};
  $("auEye").onclick=()=>{const p=$("auPass");p.type=p.type==="password"?"text":"password";$("auEye").textContent=p.type==="password"?"Show":"Hide"};
  $("auX").onclick=()=>{gate.hidden=true;wantAdmin=false;clearHash()};
@@ -4580,8 +4618,62 @@ var qrcode = function() {
 
  // ---- support assistant: answers common questions and files a payment complaint ----
  const WA="917782096757";   // shown only to a customer who files a complaint
+ // ---- forgot password: its own page (a code goes to the account's email; only the owner of that inbox can go on) ----
+ const fpg=document.createElement("div");fpg.id="afp";fpg.hidden=true;document.body.appendChild(fpg);
+ let rmail="",rtok="",fpushed=false,fwait=0;
+ async function auth(path,body,method,token){let r;try{r=await fetch(URL_+"/auth/v1/"+path,{method,headers:{apikey:KEY,"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},body:JSON.stringify(body),cache:"no-store"})}catch{const e=new Error("No internet. Please try again.");e.offline=true;throw e}
+  const j=await r.json().catch(()=>null);if(!r.ok){const e=new Error(j&&(j.msg||j.message||j.error_description)||"Server error "+r.status);e.status=r.status;e.code=j&&j.error_code;throw e}return j}
+ const freshPass=()=>{const pick=(set,n)=>Array.from(crypto.getRandomValues(new Uint32Array(n)),x=>set[x%set.length]).join("");return pick("ABCDEFGHJKMNPQRSTUVWXYZ",2)+pick("abcdefghjkmnpqrstuvwxyz",5)+pick("23456789",3)};
+ const FART={mail:'<rect x="9" y="17" width="46" height="31" rx="6"/><path class="draw" d="M11 21l21 16 21-16"/>',
+  code:'<path d="M32 7l21 8v15c0 14-9 23-21 27-12-4-21-13-21-27V15z"/><path class="draw" d="M22 32l7 7 14-15"/>',
+  lock:'<rect x="13" y="28" width="38" height="28" rx="7"/><path class="draw" d="M21 28v-7a11 11 0 0 1 22 0v7"/><circle cx="32" cy="42" r="4"/>',
+  done:'<circle cx="32" cy="32" r="24"/><path class="draw" d="M20 33l8 8 17-18"/>'};
+ const STEPS={mail:[1,"Forgot password","Enter your Gmail address. We will send a one-time code (OTP) to it."],
+  code:[2,"Enter the OTP","We sent a code to your email. Check Inbox and Spam."],
+  lock:[3,"Create a new password","Choose a password that only you know."],
+  done:[4,"Password saved","Use this new password with your email from now on."]};
+ const fErr=t=>{const p=$("fpE");if(!p)return;p.textContent=t;const c=fpg.querySelector(".fpc");c.classList.remove("shake");if(t){void c.offsetWidth;c.classList.add("shake")}};
+ const fBusy=on=>{const b=fpg.querySelector(".fgo");if(b){b.disabled=on;b.classList.toggle("busy",on)}};
+ function fStep(step){clearInterval(fwait);const[n,title,sub]=STEPS[step];if(step!=="lock")rtok="";
+  const body={mail:`<label>Gmail address<input id="fpM" type="email" autocomplete="username" autocapitalize="none" placeholder="yourname@gmail.com"></label><button class="pri fgo">Send OTP</button>`,
+   code:`<p class="fpto">${esc(rmail)}</p><label>One-time code<input id="fpC" class="fotp" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="••••••"></label><button class="pri fgo">Verify OTP</button><div class="fpr"><button type="button" data-f="resend" disabled></button><button type="button" data-f="mail">Change email</button></div>`,
+   lock:`<input type="email" autocomplete="username" value="${esc(rmail)}" hidden><label>New password<span class="fpe"><input id="fpN" type="password" autocomplete="new-password"><button type="button" data-f="eye">Show</button></span></label><label>Write it again<input id="fpR" type="password" autocomplete="new-password"></label><div class="fpbar" aria-hidden="true"><i></i></div><ul class="fprule"><li id="fpr1">At least 6 characters</li><li id="fpr2">Both passwords match</li></ul><button class="pri fgo">Save new password</button><button type="button" class="flink" data-f="gen">Suggest a strong password</button>`,
+   done:`<p class="fpto">${esc(rmail)}</p>${me?.uname&&ses?`<p class="fpid">Your User ID <b>${esc(me.uname)}</b></p>`:""}<button type="button" class="pri fgo" data-f="open">Open ASP Studio</button>`}[step];
+  fpg.innerHTML=`<div class="fpw" role="dialog" aria-modal="true" aria-label="${title}">${step==="done"?"":'<button type="button" class="fpback" data-f="close">&#8592; Back</button>'}<form class="fpc" id="fpF" data-step="${step}" novalidate><div class="fpart"><i></i><svg viewBox="0 0 64 64" aria-hidden="true">${FART[step]}</svg></div><ol class="fpdots" aria-label="Step ${Math.min(n,3)} of 3">${[1,2,3].map(i=>`<li class="${i<n?"was":i===n?"on":""}"></li>`).join("")}</ol><h2>${title}</h2><p class="fpsub">${sub}</p>${body}<p id="fpE" role="alert"></p>${step==="mail"||step==="code"?'<button type="button" class="flink" data-f="shop">Not getting the code? Ask the shop</button>':""}</form></div>`;
+  if(step==="mail")$("fpM").value=rmail;
+  if(step==="code"){let left=60;const b=fpg.querySelector('[data-f=resend]'),tick=()=>{b.textContent=left>0?"Resend in "+left+"s":"Resend OTP";b.disabled=left>0;if(left--<=0)clearInterval(fwait)};tick();fwait=setInterval(tick,1000)}
+  const f=fpg.querySelector("input:not([hidden])");if(f&&!matchMedia("(pointer:coarse)").matches)f.focus()}
+ function openReset(mail){rmail=/^\S+@\S+\.\S+$/.test(mail||"")?mail.toLowerCase():"";fpg.hidden=false;document.body.classList.add("help-open");if(!fpushed){history.pushState(history.state,"");fpushed=true}fStep("mail")}
+ function closeReset(keepEntry){clearInterval(fwait);rtok="";fpg.hidden=true;fpg.innerHTML="";document.body.classList.remove("help-open");if(fpushed&&!keepEntry){fpushed=false;skipPop=true;history.back()}}
+ addEventListener("popstate",e=>{if(skipPop||fpg.hidden)return;e.stopImmediatePropagation();fpushed=false;closeReset()},true);
+ async function sendCode(){fErr("");fBusy(true);
+  try{await auth("recover",{email:rmail},"POST");fStep("code")}
+  catch(x){fBusy(false);fErr(x.offline?x.message:x.status===429?"Too many codes were asked. Please wait a few minutes.":"The code could not be sent right now. Please ask the shop.")}}
+ async function savePass(pw){const token=rtok;fBusy(true);
+  try{await auth("user",{password:pw},"PUT",token)}catch(x){fBusy(false);if(x.status===401||x.status===403){fStep("mail");return fErr("The code has expired. Please send a new one.")}return fErr(x.code==="same_password"?"That is your old password. Choose a different one.":x.message)}
+  rtok="";try{await auth("logout?scope=global",{},"POST",token)}catch{}
+  // sign in with the new password straight away, and let the browser offer to remember it
+  try{keep(await req("/auth/v1/token?grant_type=password",{email:rmail,password:pw}));await loadMe();sync()}catch(e){console.error(e)}
+  if(window.PasswordCredential)navigator.credentials.store(new PasswordCredential({id:rmail,password:pw})).catch(()=>{});
+  $("auMail").value=rmail;$("auPass").value="";if(!fpg.hidden)fStep("done")}
+ fpg.addEventListener("submit",async e=>{e.preventDefault();const step=e.target.dataset.step;if(fpg.querySelector(".fgo")?.disabled)return;
+  if(step==="mail"){const v=$("fpM").value.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(v))return fErr("Write your email, like yourname@gmail.com");rmail=v;return sendCode()}
+  if(step==="code"){const t=$("fpC").value.replace(/\D/g,"");if(t.length<6||t.length>10)return fErr("Write the number code from the email");fErr("");fBusy(true);
+   try{const j=await auth("verify",{type:"recovery",email:rmail,token:t},"POST");fStep("lock");rtok=j.access_token}catch(x){fBusy(false);fErr(x.offline?x.message:x.status===429?"Too many tries. Please wait a few minutes.":"Wrong or old code. Use the code from the latest email.")}return}
+  if(step==="lock"){const a=$("fpN").value;if(a.length<6)return fErr("The password needs at least 6 characters");if(a!==$("fpR").value)return fErr("The two passwords are not the same");fErr("");return savePass(a)}});
+ const fMeter=()=>{if(!$("fpN"))return;const a=$("fpN").value,s=[a.length>=6,a.length>=10,/[A-Z]/.test(a)&&/[a-z]/.test(a),/\d/.test(a),/[^A-Za-z0-9]/.test(a)].filter(Boolean).length;
+  const bar=fpg.querySelector(".fpbar i");bar.style.width=(a?Math.max(1,s):0)*20+"%";bar.style.background=s<2?"#dc2626":s<4?"#d97706":"#16a34a";$("fpr1").classList.toggle("ok",a.length>=6);$("fpr2").classList.toggle("ok",!!a&&a===$("fpR").value)};
+ fpg.addEventListener("input",fMeter);
+ fpg.addEventListener("click",e=>{const k=e.target.closest("[data-f]")?.dataset.f;if(!k)return;
+  if(k==="close")return closeReset();
+  if(k==="mail")return fStep("mail");
+  if(k==="resend")return sendCode();
+  if(k==="eye"){const show=$("fpN").type==="password";$("fpN").type=$("fpR").type=show?"text":"password";e.target.textContent=show?"Hide":"Show";return}
+  if(k==="gen"){$("fpN").value=$("fpR").value=freshPass();$("fpN").type=$("fpR").type="text";fpg.querySelector('[data-f=eye]').textContent="Hide";fErr("");return fMeter()}
+  if(k==="shop"){closeReset();showGate();$("auX").hidden=need();return setMode("fp")}
+  if(k==="open"){closeReset();sync();toast("Welcome"+(me&&me.name?", "+me.name:""))}});
  const help=document.createElement("div");help.id="ahelp";help.hidden=true;document.body.appendChild(help);
- const hb=document.createElement("button");hb.type="button";hb.id="helpbtn";hb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg><span>Help</span>';hb.setAttribute("aria-label","Help");head.insertBefore(hb,acct);
+ const hb=document.createElement("button");hb.type="button";hb.id="helpbtn";hb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.6"/><rect x="17" y="13" width="4" height="6" rx="1.6"/><path class="mic" d="M19 19c0 2-2 3-6 3"/></svg><span>Support</span>';hb.setAttribute("aria-label","Support");head.insertBefore(hb,acct);
  let hpushed=false;
  const closeHelp=()=>{clearInterval(hpoll);hpoll=0;help.hidden=true;document.body.classList.remove("help-open");if(hpushed){hpushed=false;skipPop=true;history.back()}};
  addEventListener("popstate",e=>{if(skipPop){skipPop=false;e.stopImmediatePropagation();return}if(help.hidden)return;e.stopImmediatePropagation();hpushed=false;closeHelp()},true);
@@ -4589,13 +4681,13 @@ var qrcode = function() {
  let hstep="",hamt=0,hutr="",hpoll=0;
  const hlog=()=>$("hlog"),say=(t,mine)=>{const p=document.createElement("p");p.className=mine?"me":"bot";p.textContent=t;hlog().appendChild(p);hlog().scrollTop=1e6;return p};
  const chips=list=>{const d=$("hchips");d.innerHTML="";for(const[k,l]of list){const b=document.createElement("button");b.type="button";b.dataset.h=k;b.textContent=l;d.appendChild(b)}};
- const ask=(step,ph)=>{hstep=step;const i=$("hin");i.value="";i.type=step==="np"?"password":"text";i.placeholder=ph||"Type your question";i.inputMode=step?"numeric":"text"};
+ const ask=(step,ph)=>{hstep=step;const i=$("hin");i.value="";i.placeholder=ph||"Type your question";i.inputMode=step?"numeric":"text"};
  const MENU=[["paid","I paid but nothing happened"],["status","My payment status"],["price","Prices"],["how","How do I pay?"],["card","How do I make a card?"],["shop","Talk to the shop"]];
  const OUTMENU=[["fid","Forgot User ID"],["fpw","Forgot password"],["new","Create an account"],["how","How do I pay?"],["price","Prices"],["shop","Talk to the shop"]];
- const menuList=()=>ses?MENU:OUTMENU,menu=()=>{rtok="";ask("");chips(menuList())};let hname="",hwho="";
+ const menuList=()=>ses?MENU:OUTMENU,menu=()=>{ask("");chips(menuList())};let hname="",hwho="";
  const stopHelp=()=>{clearInterval(hpoll);hpoll=0};
  function openHelp(amount){stopHelp();help.hidden=false;document.body.classList.add("help-open");if(!hpushed){history.pushState(history.state,"");hpushed=true}
-  help.innerHTML=`<div class="hbox" role="dialog" aria-modal="true" aria-label="Help desk"><header><button type="button" class="hback" data-h="close">&#8592; Back</button><i class="hav" aria-hidden="true">ASP</i><div><b>ASP Help Desk</b><small><u></u> Payment and tool help</small></div></header><div id="hlog" aria-live="polite"></div><div class="hfoot"><div id="hchips"></div><form id="hform"><input id="hin" autocomplete="off" aria-label="Type your message"><button class="pri">Send</button></form></div></div>`;
+  help.innerHTML=`<div class="hbox" role="dialog" aria-modal="true" aria-label="ASP Support"><header><button type="button" class="hback" data-h="close">&#8592; Back</button><i class="hav" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.6"/><rect x="17" y="13" width="4" height="6" rx="1.6"/><path d="M19 19c0 2-2 3-6 3"/><g class="eq"><path d="M10 11v3M12 9.5v6M14 11v3"/></g></svg><u></u></i><div><b>ASP Support</b><small>Payment and tool support</small></div></header><div id="hlog" aria-live="polite"></div><div class="hfoot"><div id="hchips"></div><form id="hform"><input id="hin" autocomplete="off" aria-label="Type your message"><button class="pri">Send</button></form></div></div>`;
   $("hform").onsubmit=e=>{e.preventDefault();answer($("hin").value.trim())};
   say(ses?"Hello! How can I help you? Tap a button or type your question.":"Hello! Did you forget your User ID or password? Tap a button and I will help.");menu();hutr="";if(amount){hamt=amount;startPaid(amount)}}
  const waLink=(amt,utr,item,id)=>"https://wa.me/"+WA+"?text="+encodeURIComponent(["ASP payment complaint","Name: "+(me?.name||""),"Amount: \u20B9"+Number(amt).toFixed(2),utr?"UTR: "+utr:"UTR: sent in the website","For: "+item,"Time: "+new Date().toLocaleString("en-IN"),"Approve: "+location.origin+location.pathname+"?approve="+id].join("\n"));
@@ -4605,7 +4697,7 @@ var qrcode = function() {
   const look=async()=>{try{if(!told&&Date.now()-from>=18e5){told=true;say(LATE)}const s=await rpc("asp_pay_status",{p_id:id});if(!hpoll)return;if(s==="ok"){stopHelp();await loadMe();say("Payment approved. Your balance is "+rs(me?.balance)+". Close this and press your button again.");chips([["close","Continue"]])}else if(s==="no"){stopHelp();await loadMe();say("The shop could not find this payment. Check the UTR number and try again.");chips([["paid","Try again"],["menu","Back"]])}}catch{}};
   hpoll=setInterval(look,4000);look()}
  async function startPaid(amount){chips([["menu","Back"]]);
-  if(!ses){say("Please log in first, then open Help again.");return chips([["login","Log in"],["menu","Back"]])}
+  if(!ses){say("Please log in first, then open Support again.");return chips([["login","Log in"],["menu","Back"]])}
   await loadMe();
   if(me?.pending){say("Your complaint for "+rs(me.pending.amount)+" is already with the shop.");return follow(me.pending.id,me.pending.amount,"",nameOf(want?.item||itemNow()||""),me.pending.age)}
   if(amount){hamt=amount;say("Write the 12-digit UTR number from your UPI app for \u20B9"+Number(amount).toFixed(2)+".");ask("utr","12-digit UTR")}
@@ -4618,29 +4710,12 @@ var qrcode = function() {
   card:"Open All Cards, choose the card, add the PDF or photos of your own card, then press Create card. Download or print from the right side.",
   photo:"Open Passport Size Photo, add a photo, choose the paper and how many you want. To change only the background, use Background Remover.",
   print:"After your tool is ready, press the PDF button to save it or the Print button to print. If it asks for payment, pay first; after approval press the button again.",
-  bot:"This is the shop's automatic help desk. The shop owner checks payments himself.",
+  bot:"This is the shop's automatic support desk. The shop owner checks payments himself.",
   hi:"Hello! Ask me about payment, prices, cards, photos or printing."};
  function waButton(text,href){const a=document.createElement("a");a.className="hwa";a.target="_blank";a.rel="noopener";a.href=href;a.textContent=text;hlog().appendChild(a);hlog().scrollTop=1e6}
- // new password by a code sent to the account's own email: only the owner of that inbox can do it
- let rmail="",rtok="";
- async function auth(path,body,method,token){let r;try{r=await fetch(URL_+"/auth/v1/"+path,{method,headers:{apikey:KEY,"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},body:JSON.stringify(body),cache:"no-store"})}catch{const e=new Error("No internet");e.offline=true;throw e}
-  const j=await r.json().catch(()=>null);if(!r.ok){const e=new Error(j&&(j.msg||j.message||j.error_description)||"Server error "+r.status);e.status=r.status;e.code=j&&j.error_code;throw e}return j}
- const freshPass=()=>{const pick=(set,n)=>Array.from(crypto.getRandomValues(new Uint32Array(n)),x=>set[x%set.length]).join("");return pick("ABCDEFGHJKMNPQRSTUVWXYZ",2)+pick("abcdefghjkmnpqrstuvwxyz",5)+pick("23456789",3)};
- async function sendCode(){ask("");say("Sending the code...");
-  try{await auth("recover",{email:rmail},"POST");say("If an account uses this email, a code is on its way. Check Inbox and Spam, then write the code here.");ask("rcode","Code from the email");$("hin").inputMode="numeric";chips([["again","Send again"],["fpshop","No code? Ask the shop"],["menu","Back"]])}
-  catch(x){say(x.offline?"No internet. Please try again.":x.status===429?"Too many codes were asked. Please wait a few minutes, or ask the shop.":"The email code is not working right now. The shop can give you a new password.");chips([["again","Try again"],["fpshop","Ask the shop"],["menu","Back"]])}}
- async function newPass(pw,made){if(!rtok)return intent("fpw");if(pw.length<6)return say("The password needs at least 6 characters.");const token=rtok;
-  try{await auth("user",{password:pw},"PUT",token)}catch(x){if(x.status===401||x.status===403){say("The code has expired. Please start again.");return chips([["fpw","Start again"],["menu","Back"]])}say(x.code==="same_password"?"That is your old password. Write a different one, or tap Make one for me.":x.message);chips([["gen","Make one for me"],["menu","Back"]]);return ask("np","Your new password")}
-  rtok="";auth("logout?scope=global",{},"POST",token).catch(()=>{});ask("");$("auMail").value=rmail;$("auPass").value="";
-  say(made?"Done. Your new password is:":"Done. Your new password is ready. Log in with it.");
-  if(made){say(pw);const b=document.createElement("button");b.type="button";b.className="hcopy";b.textContent="Copy password";b.onclick=()=>navigator.clipboard.writeText(pw).then(()=>b.textContent="Copied",()=>b.textContent="Please write it down");hlog().appendChild(b);say("Write it down and keep it secret. You can change it after you log in.")}
-  chips([["login","Log in now"],["menu","Back"]])}
  async function intent(k){
   if(k==="fid"){say("I will find your User ID. Write your name, the same as in your account.");chips([["menu","Back"]]);ask("iname","Your name");$("hin").inputMode="text";return}
-  if(k==="fpw"){rtok="";say("I can give you a new password. Write the email of your account and I will send a code to it.");chips([["fpshop","No email? Ask the shop"],["menu","Back"]]);ask("rmail","Email of your account");$("hin").inputMode="email";return}
-  if(k==="again")return rmail?sendCode():intent("fpw");
-  if(k==="gen")return newPass(freshPass(),true);
-  if(k==="fpshop"){say("The shop will check and give you a new password. Write your User ID or your email.");chips([["menu","Back"]]);ask("pwho","User ID or email");$("hin").inputMode="email";return}
+  if(k==="fpw"){help.hidden=true;stopHelp();const reuse=hpushed;hpushed=false;fpushed=reuse;return openReset($("auMail").value.trim())}
   if(k==="new"){say("Tap Create account and fill your name, email and a password. Your User ID is made from your name.");return chips([["login","Open the sign-up page"],["menu","Back"]])}
   if(k==="paid")return startPaid(0);
   if(k==="status"){if(!ses){say("Please log in first.");return chips([["login","Log in"],["menu","Back"]])}
@@ -4654,19 +4729,11 @@ var qrcode = function() {
   try{const id=await rpc("asp_pay_submit",{p_amount:hamt,p_utr:hutr,p_item:item}),u=hutr;hutr="";
    if(await rpc("asp_pay_status",{p_id:id})==="ok"){await loadMe();say("Payment approved. Close this and press your button again.");return chips([["close","Continue"]])}
    say("Your complaint is saved.");follow(id,hamt,u,nameOf(item)||"Not chosen")}catch(x){hutr="";say(x.message);chips([["paid","Try again"],["menu","Back"]])}}
- async function answer(v){if(!v)return;say(hstep==="np"?"\u2022".repeat(8):v,true);$("hin").value="";
-  if(hstep==="rmail"){if(!/^\S+@\S+\.\S+$/.test(v))return say("Write the email you used to sign up, like name@gmail.com.");rmail=v.toLowerCase();return sendCode()}
-  if(hstep==="rcode"){const t=v.replace(/\D/g,"");if(t.length<6||t.length>10)return say("Write only the number code from the email.");
-   try{const j=await auth("verify",{type:"recovery",email:rmail,token:t},"POST");rtok=j.access_token;say("The code is correct. Tap Make one for me, or write your own new password.");chips([["gen","Make one for me"],["menu","Back"]]);ask("np","Your new password")}
-   catch(x){say(x.offline?"No internet. Please try again.":x.status===429?"Too many tries. Please wait a few minutes.":"That code is wrong or old. Use the code from the latest email.")}return}
-  if(hstep==="np")return newPass(v,false);
+ async function answer(v){if(!v)return;say(v,true);$("hin").value="";
   if(hstep==="iname"){if(v.length<2)return say("Write your full name.");hname=v;say("Now write the email of your account.");ask("imail","Email");$("hin").inputMode="email";return}
   if(hstep==="imail"){if(!/^\S+@\S+\.\S+$/.test(v))return say("That does not look like an email. Please write it again.");ask("");
    try{const id=await req("/rest/v1/rpc/asp_my_uid",{p_name:hname,p_email:v});if(id){say("Your User ID is "+id);return chips([["login","Log in now"],["fpw","Forgot password too"],["menu","Back"]])}say("No account has this name with this email. Check the spelling and try again.");return chips([["fid","Try again"],["shop","Talk to the shop"],["menu","Back"]])}
    catch(x){say(x.status===404?"Please ask at the shop for your User ID.":x.message);return chips([["menu","Back"]])}}
-  if(hstep==="pwho"){if(!/^\S+@\S+\.\S+$/.test(v)&&!/^[a-z0-9]{3,30}$/i.test(v))return say("Write your User ID, like surajkumar1, or your email.");hwho=v;say("Write your 10-digit WhatsApp number. The shop will send the new password there.");ask("pmob","Mobile number");return}
-  if(hstep==="pmob"){const m=v.replace(/\D/g,"");if(m.length<10||m.length>12)return say("Write a 10-digit mobile number.");ask("");
-   try{await req("/rest/v1/rpc/asp_forgot",{p_email:hwho,p_phone:m});say("Your request is with the shop. They will check it and send you a new password. Change it after you log in.")}catch(x){say(x.status===404?"Please ask at the shop for a new password.":x.message)}return chips([["login","Back to log in"],["menu","Back"]])}
   if(hstep==="msg"){ask("");try{await rpc("asp_message",{p_text:v});say("Your message is with the shop.")}catch(x){say(x.message)}return chips(menuList())}
   const digits=(v.match(/(\d[ -]?){12,}/)||[""])[0].replace(/\D/g,"");
   if((hstep==="amt"||hstep==="utr")&&!/\d/.test(v)){ask("");hutr="";const w=WORDS.find(([,r])=>r.test(v));return intent(w?w[0]:"")}
@@ -4677,11 +4744,11 @@ var qrcode = function() {
    if(rest>=1){hamt=rest;return send()}say("How much did you pay? Write the amount, like 10.37");return ask("amt","Amount paid")}
   const hit=WORDS.find(([,r])=>r.test(v));return intent(hit?hit[0]:"")}
  help.addEventListener("click",e=>{const k=e.target.closest("[data-h]")?.dataset.h;if(!k)return;
-  if(k==="close"){rtok="";return closeHelp()}
+  if(k==="close")return closeHelp();
   if(k==="login"){closeHelp();showGate();$("auX").hidden=false;return}
   if(k==="menu"){stopHelp();say("What else can I help with?");return menu()}
-  say(e.target.textContent,true);ask("");intent(k)});
- hb.onclick=()=>openHelp(0);$("auHelp").onclick=()=>openHelp(0);
+  if(k!=="fpw")say(e.target.textContent,true);ask("");intent(k)});
+ hb.onclick=()=>openHelp(0);
  // the owner taps the link in a WhatsApp complaint: it only works on the owner's own login, and still asks the key
  let marked=null;
  // one-tap link from the owner's own Telegram: the secret in the link is the permission
@@ -4977,5 +5044,5 @@ addEventListener('pointerdown',e=>{const b=e.target.closest('.tpage button:not(:
  const r=b.getBoundingClientRect(),s=document.createElement('span');s.className='trip';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.append(s);setTimeout(()=>s.remove(),550)},{passive:true});
 })();
 </script>
-<script>window.ASP_VERSION="03e0b73746"</script></body>
+<script>window.ASP_VERSION="c91e1ecfe3"</script></body>
 </html>
