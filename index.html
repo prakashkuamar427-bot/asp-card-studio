@@ -677,6 +677,7 @@ article.tc{cursor:pointer}
 #ahelp #hchips button{min-height:46px;border-radius:999px;border:1.5px solid #cdd3f5;font-weight:700;animation:hMsg .3s both;transition:background-color .2s,transform .12s}#ahelp #hchips button:nth-child(2){animation-delay:40ms}#ahelp #hchips button:nth-child(3){animation-delay:80ms}#ahelp #hchips button:nth-child(4){animation-delay:120ms}#ahelp #hchips button:nth-child(n+5){animation-delay:160ms}
 #ahelp #hchips button:active{transform:scale(.96)}#ahelp #hin{min-height:50px;border-radius:999px;padding-inline:18px}#ahelp #hform .pri{min-height:50px;border-radius:999px}
 @media (prefers-reduced-motion:reduce){#auHelp,#ahelp,#ahelp *{animation:none!important}}
+#ahelp .hcopy{align-self:flex-start;flex:none;min-height:42px;padding:8px 16px;border-radius:12px;font-weight:700}
 </style>
 <style>
 .tpage .thero{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;margin:0 0 14px;padding:16px;border-radius:20px;color:#fff;background:linear-gradient(120deg,var(--t1),var(--t2),var(--t1));background-size:220% 100%;box-shadow:0 10px 26px -10px var(--t2);animation:thin .5s cubic-bezier(.2,.8,.2,1) backwards,tflow 9s ease-in-out infinite}
@@ -4454,7 +4455,7 @@ var qrcode = function() {
  const need=()=>!!(pub&&pub.require_login)&&!ses;
  function showGate(){gate.hidden=false;$("auX").hidden=need();setMode(mode)}
  function sync(){if(need())showGate();else if(!wantAdmin)gate.hidden=true;else $("auX").hidden=false;blocked.hidden=!(ses&&me&&me.blocked&&!me.is_admin);acct.textContent=ses?(me&&me.name?me.name.split(" ")[0]:"Account"):"Log in";chip()}
- $("auFp").onclick=()=>setMode(mode==="fp"?"in":"fp");
+ $("auFp").onclick=()=>{if(mode==="fp")return setMode("in");openHelp();intent("fpw")};
  gate.querySelector(".atabs").onclick=e=>{const b=e.target.closest("[data-m]");if(b)setMode(b.dataset.m)};
  $("auEye").onclick=()=>{const p=$("auPass");p.type=p.type==="password"?"text":"password";$("auEye").textContent=p.type==="password"?"Show":"Hide"};
  $("auX").onclick=()=>{gate.hidden=true;wantAdmin=false;clearHash()};
@@ -4588,10 +4589,10 @@ var qrcode = function() {
  let hstep="",hamt=0,hutr="",hpoll=0;
  const hlog=()=>$("hlog"),say=(t,mine)=>{const p=document.createElement("p");p.className=mine?"me":"bot";p.textContent=t;hlog().appendChild(p);hlog().scrollTop=1e6;return p};
  const chips=list=>{const d=$("hchips");d.innerHTML="";for(const[k,l]of list){const b=document.createElement("button");b.type="button";b.dataset.h=k;b.textContent=l;d.appendChild(b)}};
- const ask=(step,ph)=>{hstep=step;const i=$("hin");i.value="";i.placeholder=ph||"Type your question";i.inputMode=step?"numeric":"text"};
+ const ask=(step,ph)=>{hstep=step;const i=$("hin");i.value="";i.type=step==="np"?"password":"text";i.placeholder=ph||"Type your question";i.inputMode=step?"numeric":"text"};
  const MENU=[["paid","I paid but nothing happened"],["status","My payment status"],["price","Prices"],["how","How do I pay?"],["card","How do I make a card?"],["shop","Talk to the shop"]];
  const OUTMENU=[["fid","Forgot User ID"],["fpw","Forgot password"],["new","Create an account"],["how","How do I pay?"],["price","Prices"],["shop","Talk to the shop"]];
- const menuList=()=>ses?MENU:OUTMENU,menu=()=>{ask("");chips(menuList())};let hname="",hwho="";
+ const menuList=()=>ses?MENU:OUTMENU,menu=()=>{rtok="";ask("");chips(menuList())};let hname="",hwho="";
  const stopHelp=()=>{clearInterval(hpoll);hpoll=0};
  function openHelp(amount){stopHelp();help.hidden=false;document.body.classList.add("help-open");if(!hpushed){history.pushState(history.state,"");hpushed=true}
   help.innerHTML=`<div class="hbox" role="dialog" aria-modal="true" aria-label="Help desk"><header><button type="button" class="hback" data-h="close">&#8592; Back</button><i class="hav" aria-hidden="true">ASP</i><div><b>ASP Help Desk</b><small><u></u> Payment and tool help</small></div></header><div id="hlog" aria-live="polite"></div><div class="hfoot"><div id="hchips"></div><form id="hform"><input id="hin" autocomplete="off" aria-label="Type your message"><button class="pri">Send</button></form></div></div>`;
@@ -4620,9 +4621,26 @@ var qrcode = function() {
   bot:"This is the shop's automatic help desk. The shop owner checks payments himself.",
   hi:"Hello! Ask me about payment, prices, cards, photos or printing."};
  function waButton(text,href){const a=document.createElement("a");a.className="hwa";a.target="_blank";a.rel="noopener";a.href=href;a.textContent=text;hlog().appendChild(a);hlog().scrollTop=1e6}
+ // new password by a code sent to the account's own email: only the owner of that inbox can do it
+ let rmail="",rtok="";
+ async function auth(path,body,method,token){let r;try{r=await fetch(URL_+"/auth/v1/"+path,{method,headers:{apikey:KEY,"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},body:JSON.stringify(body),cache:"no-store"})}catch{const e=new Error("No internet");e.offline=true;throw e}
+  const j=await r.json().catch(()=>null);if(!r.ok){const e=new Error(j&&(j.msg||j.message||j.error_description)||"Server error "+r.status);e.status=r.status;e.code=j&&j.error_code;throw e}return j}
+ const freshPass=()=>{const pick=(set,n)=>Array.from(crypto.getRandomValues(new Uint32Array(n)),x=>set[x%set.length]).join("");return pick("ABCDEFGHJKMNPQRSTUVWXYZ",2)+pick("abcdefghjkmnpqrstuvwxyz",5)+pick("23456789",3)};
+ async function sendCode(){ask("");say("Sending the code...");
+  try{await auth("recover",{email:rmail},"POST");say("If an account uses this email, a code is on its way. Check Inbox and Spam, then write the code here.");ask("rcode","Code from the email");$("hin").inputMode="numeric";chips([["again","Send again"],["fpshop","No code? Ask the shop"],["menu","Back"]])}
+  catch(x){say(x.offline?"No internet. Please try again.":x.status===429?"Too many codes were asked. Please wait a few minutes, or ask the shop.":"The email code is not working right now. The shop can give you a new password.");chips([["again","Try again"],["fpshop","Ask the shop"],["menu","Back"]])}}
+ async function newPass(pw,made){if(!rtok)return intent("fpw");if(pw.length<6)return say("The password needs at least 6 characters.");const token=rtok;
+  try{await auth("user",{password:pw},"PUT",token)}catch(x){if(x.status===401||x.status===403){say("The code has expired. Please start again.");return chips([["fpw","Start again"],["menu","Back"]])}say(x.code==="same_password"?"That is your old password. Write a different one, or tap Make one for me.":x.message);chips([["gen","Make one for me"],["menu","Back"]]);return ask("np","Your new password")}
+  rtok="";auth("logout?scope=global",{},"POST",token).catch(()=>{});ask("");$("auMail").value=rmail;$("auPass").value="";
+  say(made?"Done. Your new password is:":"Done. Your new password is ready. Log in with it.");
+  if(made){say(pw);const b=document.createElement("button");b.type="button";b.className="hcopy";b.textContent="Copy password";b.onclick=()=>navigator.clipboard.writeText(pw).then(()=>b.textContent="Copied",()=>b.textContent="Please write it down");hlog().appendChild(b);say("Write it down and keep it secret. You can change it after you log in.")}
+  chips([["login","Log in now"],["menu","Back"]])}
  async function intent(k){
   if(k==="fid"){say("I will find your User ID. Write your name, the same as in your account.");chips([["menu","Back"]]);ask("iname","Your name");$("hin").inputMode="text";return}
-  if(k==="fpw"){say("Nobody can see your old password, so the shop gives you a new one. Write your User ID or your email.");chips([["menu","Back"]]);ask("pwho","User ID or email");$("hin").inputMode="email";return}
+  if(k==="fpw"){rtok="";say("I can give you a new password. Write the email of your account and I will send a code to it.");chips([["fpshop","No email? Ask the shop"],["menu","Back"]]);ask("rmail","Email of your account");$("hin").inputMode="email";return}
+  if(k==="again")return rmail?sendCode():intent("fpw");
+  if(k==="gen")return newPass(freshPass(),true);
+  if(k==="fpshop"){say("The shop will check and give you a new password. Write your User ID or your email.");chips([["menu","Back"]]);ask("pwho","User ID or email");$("hin").inputMode="email";return}
   if(k==="new"){say("Tap Create account and fill your name, email and a password. Your User ID is made from your name.");return chips([["login","Open the sign-up page"],["menu","Back"]])}
   if(k==="paid")return startPaid(0);
   if(k==="status"){if(!ses){say("Please log in first.");return chips([["login","Log in"],["menu","Back"]])}
@@ -4636,7 +4654,12 @@ var qrcode = function() {
   try{const id=await rpc("asp_pay_submit",{p_amount:hamt,p_utr:hutr,p_item:item}),u=hutr;hutr="";
    if(await rpc("asp_pay_status",{p_id:id})==="ok"){await loadMe();say("Payment approved. Close this and press your button again.");return chips([["close","Continue"]])}
    say("Your complaint is saved.");follow(id,hamt,u,nameOf(item)||"Not chosen")}catch(x){hutr="";say(x.message);chips([["paid","Try again"],["menu","Back"]])}}
- async function answer(v){if(!v)return;say(v,true);$("hin").value="";
+ async function answer(v){if(!v)return;say(hstep==="np"?"\u2022".repeat(8):v,true);$("hin").value="";
+  if(hstep==="rmail"){if(!/^\S+@\S+\.\S+$/.test(v))return say("Write the email you used to sign up, like name@gmail.com.");rmail=v.toLowerCase();return sendCode()}
+  if(hstep==="rcode"){const t=v.replace(/\D/g,"");if(t.length<6||t.length>10)return say("Write only the number code from the email.");
+   try{const j=await auth("verify",{type:"recovery",email:rmail,token:t},"POST");rtok=j.access_token;say("The code is correct. Tap Make one for me, or write your own new password.");chips([["gen","Make one for me"],["menu","Back"]]);ask("np","Your new password")}
+   catch(x){say(x.offline?"No internet. Please try again.":x.status===429?"Too many tries. Please wait a few minutes.":"That code is wrong or old. Use the code from the latest email.")}return}
+  if(hstep==="np")return newPass(v,false);
   if(hstep==="iname"){if(v.length<2)return say("Write your full name.");hname=v;say("Now write the email of your account.");ask("imail","Email");$("hin").inputMode="email";return}
   if(hstep==="imail"){if(!/^\S+@\S+\.\S+$/.test(v))return say("That does not look like an email. Please write it again.");ask("");
    try{const id=await req("/rest/v1/rpc/asp_my_uid",{p_name:hname,p_email:v});if(id){say("Your User ID is "+id);return chips([["login","Log in now"],["fpw","Forgot password too"],["menu","Back"]])}say("No account has this name with this email. Check the spelling and try again.");return chips([["fid","Try again"],["shop","Talk to the shop"],["menu","Back"]])}
@@ -4654,7 +4677,7 @@ var qrcode = function() {
    if(rest>=1){hamt=rest;return send()}say("How much did you pay? Write the amount, like 10.37");return ask("amt","Amount paid")}
   const hit=WORDS.find(([,r])=>r.test(v));return intent(hit?hit[0]:"")}
  help.addEventListener("click",e=>{const k=e.target.closest("[data-h]")?.dataset.h;if(!k)return;
-  if(k==="close")return closeHelp();
+  if(k==="close"){rtok="";return closeHelp()}
   if(k==="login"){closeHelp();showGate();$("auX").hidden=false;return}
   if(k==="menu"){stopHelp();say("What else can I help with?");return menu()}
   say(e.target.textContent,true);ask("");intent(k)});
@@ -4954,5 +4977,5 @@ addEventListener('pointerdown',e=>{const b=e.target.closest('.tpage button:not(:
  const r=b.getBoundingClientRect(),s=document.createElement('span');s.className='trip';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.append(s);setTimeout(()=>s.remove(),550)},{passive:true});
 })();
 </script>
-<script>window.ASP_VERSION="9f5a5ee2a7"</script></body>
+<script>window.ASP_VERSION="03e0b73746"</script></body>
 </html>
