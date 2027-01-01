@@ -622,6 +622,10 @@ article.tc{cursor:pointer}
 #amine .acard input,#apanel .apanelbox input:not([type=checkbox]){display:block;width:100%;box-sizing:border-box;min-height:48px;margin:0 0 10px}
 #apanel .apanelbox h4{margin:14px 0 4px}#apanel .inbox{margin-bottom:12px}.plate12{background:#fff4d6;color:#6a4a00;border-radius:12px;padding:12px;font-weight:600}.plate12[hidden]{display:none}
 @media(max-width:700px){#apanel .abar button{min-width:0;flex:1;padding-inline:2px}#apanel .abar span{font-size:.66rem}}
+#quick{position:fixed;inset:0;z-index:2147483000;background:#0b1240ee;display:flex;overflow:auto;padding:16px}#quick .qcard{margin:auto;width:100%;max-width:380px;box-sizing:border-box;background:#fff;color:#141a3c;border-radius:20px;padding:20px}
+#quick h2{margin:0 0 12px}#quick dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:0 0 12px}#quick dt{color:#6b7290}#quick dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+#quick button{display:block;width:100%;min-height:50px;margin-top:10px;border-radius:14px;border:1px solid #d5d9ee;background:#fff;color:#141a3c;font:700 1rem inherit;font-family:inherit;cursor:pointer}#quick button.pri{background:#14803c;border-color:#14803c;color:#fff}#quick button.qno{color:#b3261e;border-color:#f0b9b5}
+.qwarn{background:#fff4d6;color:#6a4a00;border-radius:12px;padding:10px;font-weight:600}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="app-192.png"><link rel="apple-touch-icon" href="app-mask-512.png"><meta name="theme-color" content="#0b123a"></head>
 <body>
@@ -4464,7 +4468,7 @@ var qrcode = function() {
   card:"Open All Cards, choose the card, add the PDF or photos of your own card, then press Create card. Download or print from the right side.",
   photo:"Open Passport Size Photo, add a photo, choose the paper and how many you want. To change only the background, use Background Remover.",
   print:"After your tool is ready, press the PDF button to save it or the Print button to print. If it asks for payment, pay first; after approval press the button again.",
-  bot:"I am an automatic assistant, not a person. The shop owner checks payments himself.",
+  bot:"This is the shop's automatic help desk. The shop owner checks payments himself.",
   hi:"Hello! Ask me about payment, prices, cards, photos or printing."};
  function waButton(text,href){const a=document.createElement("a");a.className="hwa";a.target="_blank";a.rel="noopener";a.href=href;a.textContent=text;hlog().appendChild(a);hlog().scrollTop=1e6}
  async function intent(k){
@@ -4498,6 +4502,19 @@ var qrcode = function() {
  hb.onclick=()=>openHelp(0);
  // the owner taps the link in a WhatsApp complaint: it only works on the owner's own login, and still asks the key
  let marked=null;
+ // one-tap link from the owner's own Telegram: the secret in the link is the permission
+ function quick(){const m=/^#pay=(\d+)\.([0-9a-f]{32})$/.exec(location.hash);if(!m)return;history.replaceState(history.state,"",location.pathname+location.search);
+  const a={p_id:Number(m[1]),p_key:m[2]},box=document.createElement("div");box.id="quick";document.body.appendChild(box);
+  const show=h=>{box.innerHTML=`<div class="qcard" role="dialog" aria-label="Payment check"><h2>Payment check</h2>${h}<button type="button" data-q="x">Close</button></div>`};
+  const word={ok:"Approved. The customer can use the tool now.",no:"Rejected. Nothing was added."};
+  async function load(){show("<p>Loading...</p>");try{const v=await req("/rest/v1/rpc/asp_quick_view",a);if(!v)return show("<p>This link is not valid any more.</p>");
+    const d=[["Amount",rs(v.amount)],["UTR",v.utr],["Name",v.name||""],["Email",v.email||""],["For",String(v.item||"").replace(/^card:/,"")||"not chosen"],["Time",when(v.at)]];
+    show(`<dl>${d.map(x=>`<dt>${x[0]}</dt><dd>${esc(String(x[1]))}</dd>`).join("")}</dl>`+(v.status==="pending"?'<p class="qwarn">First see in your bank that this money has arrived.</p><button type="button" class="pri" data-q="ok">Approve</button><button type="button" class="qno" data-q="no">Reject</button>':`<p><b>${word[v.status]||"Already decided."}</b></p>`))}
+   catch(e){show(`<p>${esc(e.message)}</p><button type="button" data-q="again">Try again</button>`)}}
+  box.onclick=async e=>{const k=e.target.closest("[data-q]")?.dataset.q;if(!k)return;if(k==="x")return box.remove();if(k==="again")return load();
+   if(k==="no"&&!confirm("Reject this payment?"))return;e.target.disabled=true;try{const r=await req("/rest/v1/rpc/asp_quick_decide",{...a,p_ok:k==="ok"});show(`<p><b>${word[r]}</b></p>`)}catch(x){show(`<p>${esc(x.message)}</p>`)}};
+  load()}
+ addEventListener("hashchange",quick);quick();
  function fromLink(){const q=new URLSearchParams(location.search);if(!q.has("approve"))return;history.replaceState(history.state,"",location.pathname);marked=q.get("approve");if(ses&&me?.is_admin){tab="pay";openAdmin()}else if(!ses){showGate();toast("Owner: log in, then tap the link again")}}
 
  // ---- admin panel ----
@@ -4567,7 +4584,7 @@ var qrcode = function() {
    `<form class="apanelbox" id="adKey" novalidate><h3>Change admin key</h3><input id="akO" type="password" autocomplete="off" placeholder="Current admin key" aria-label="Current admin key"><input id="akN" type="password" autocomplete="off" placeholder="New admin key (8 or more letters and digits)" aria-label="New admin key"><input id="akR" type="password" autocomplete="off" placeholder="New admin key again" aria-label="New admin key again"><p class="mut">Capital and small letters count as the same. Other accounts lose admin rights.</p><p id="akE2" role="alert"></p><button class="pri">Save new admin key</button></form>
     <form class="apanelbox" id="adPw" novalidate><h3>Change my login password</h3>${pwFields("ap")}<p id="apE" role="alert"></p><button class="pri">Save new password</button></form>
     <form class="apanelbox" id="adAl" novalidate><h3>Alerts on your phone</h3><p class="${data.al.tg||data.al.wa?"atag":"mut"}">Telegram: ${data.al.tg?"ON":"OFF"} &middot; WhatsApp: ${data.al.wa?"ON":"OFF"}${data.al.last?" &middot; last send: "+(data.al.last==="200"?"OK":esc(data.al.last)):""}</p>
-     <p class="mut">A new payment sends a message at once, a reminder after 1 minute and one after 30 minutes.</p>
+     <p class="mut">A new payment sends a message at once, a reminder after 1 minute and one after 30 minutes. The Telegram message has a one-tap link that approves without login, so do not forward it to anyone.</p>
      <h4>Telegram (free)</h4><p class="mut">In Telegram open @BotFather, send /newbot and copy the token. Then open your new bot, press Start, and press Find my chat ID.</p>
      <input id="alTok" type="password" autocomplete="off" placeholder="${data.al.tg?"Token saved (leave empty to keep)":"Bot token"}" aria-label="Telegram bot token"><input id="alChat" inputmode="numeric" autocomplete="off" placeholder="Chat ID" value="${esc(data.al.chat)}" aria-label="Telegram chat ID"><button type="button" data-al="find">Find my chat ID</button>
      <h4>WhatsApp (CallMeBot, free for your own number)</h4><p class="mut">Get an API key from callmebot.com. It may be closed to new numbers; leave empty if you have no key.</p>
@@ -4722,5 +4739,5 @@ if(matchMedia("(max-width:760px)").matches){$("q").placeholder="Search any tool"
  new MutationObserver(sync).observe(P,{attributes:true,attributeFilter:["data-at"]});sync();
  const onPage=()=>document.body.classList.toggle("stepping",!P.classList.contains("hide"));new MutationObserver(onPage).observe(P,{attributes:true,attributeFilter:["class"]});onPage()}
 </script>
-<script>window.ASP_VERSION="952def03d8"</script></body>
+<script>window.ASP_VERSION="b2e1ac3966"</script></body>
 </html>
