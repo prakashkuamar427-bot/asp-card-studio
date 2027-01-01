@@ -4583,7 +4583,11 @@ var qrcode = function() {
   if(tab==="set")h=data.al===null?empty("One more step","Run the new update file in Supabase > SQL Editor, then press Refresh."):
    `<form class="apanelbox" id="adKey" novalidate><h3>Change admin key</h3><input id="akO" type="password" autocomplete="off" placeholder="Current admin key" aria-label="Current admin key"><input id="akN" type="password" autocomplete="off" placeholder="New admin key (8 or more letters and digits)" aria-label="New admin key"><input id="akR" type="password" autocomplete="off" placeholder="New admin key again" aria-label="New admin key again"><p class="mut">Capital and small letters count as the same. Other accounts lose admin rights.</p><p id="akE2" role="alert"></p><button class="pri">Save new admin key</button></form>
     <form class="apanelbox" id="adPw" novalidate><h3>Change my login password</h3>${pwFields("ap")}<p id="apE" role="alert"></p><button class="pri">Save new password</button></form>
-    <form class="apanelbox" id="adAl" novalidate><h3>Alerts on your phone</h3><p class="${data.al.tg||data.al.wa?"atag":"mut"}">Telegram: ${data.al.tg?"ON":"OFF"} &middot; WhatsApp: ${data.al.wa?"ON":"OFF"}${data.al.last?" &middot; last send: "+(data.al.last==="200"?"OK":esc(data.al.last)):""}</p>
+    <form class="apanelbox" id="adMail" novalidate><h3>Alerts in your Gmail (no new app)</h3><p class="${data.al.mail?"atag":"mut"}">Email: ${data.al.mail?"ON":"OFF"}${data.al.last?" &middot; last send: "+(data.al.last==="200"?"OK":esc(data.al.last)):""}</p>
+     <p class="mut">Open resend.com in Chrome, sign up with your Gmail, open API Keys and create a key. Write the same Gmail here. The email has a one-tap approve link, so do not forward it.</p>
+     <input id="mlTo" type="email" autocomplete="off" placeholder="Your Gmail (same as on Resend)" value="${esc(data.al.to||"")}" aria-label="Your email"><input id="mlKey" type="password" autocomplete="off" placeholder="${data.al.mail?"Key saved (leave empty to keep)":"Resend API key (re_...)"}" aria-label="Resend API key">
+     <button class="pri">Save email alerts</button>${data.al.mail?'<button type="button" data-al="test">Send test alert</button><button type="button" class="bad" data-al="off">Turn off alerts</button>':""}</form>
+    <form class="apanelbox" id="adAl" novalidate><h3>Other alerts (optional)</h3><p class="${data.al.tg||data.al.wa?"atag":"mut"}">Telegram: ${data.al.tg?"ON":"OFF"} &middot; WhatsApp: ${data.al.wa?"ON":"OFF"}${data.al.last?" &middot; last send: "+(data.al.last==="200"?"OK":esc(data.al.last)):""}</p>
      <p class="mut">A new payment sends a message at once, a reminder after 1 minute and one after 30 minutes. The Telegram message has a one-tap link that approves without login, so do not forward it to anyone.</p>
      <h4>Telegram (free)</h4><p class="mut">In Telegram open @BotFather, send /newbot and copy the token. Then open your new bot, press Start, and press Find my chat ID.</p>
      <input id="alTok" type="password" autocomplete="off" placeholder="${data.al.tg?"Token saved (leave empty to keep)":"Bot token"}" aria-label="Telegram bot token"><input id="alChat" inputmode="numeric" autocomplete="off" placeholder="Chat ID" value="${esc(data.al.chat)}" aria-label="Telegram chat ID"><button type="button" data-al="find">Find my chat ID</button>
@@ -4605,6 +4609,8 @@ var qrcode = function() {
    if(c(n).length<8)return err("The new key needs at least 8 letters or digits");if(c(n)!==c($("akR").value))return err("The two new keys are not the same");
    try{if(await rpc("asp_admin_change_key",{p_old:o,p_new:n})){toast("Admin key changed. Keep it safe.");kf.reset();err("")}else err("The current key is wrong")}catch(x){err(x.message)}};
   const wf=$("adPw");if(wf)wf.onsubmit=e=>{e.preventDefault();changePw("ap",()=>wf.reset())};
+  const mf=$("adMail");if(mf){mf.onsubmit=e=>{e.preventDefault();act("asp_admin_mail_set",{p_to:$("mlTo").value,p_key:$("mlKey").value,p_site:location.origin+location.pathname},"Email alerts saved")};
+   mf.onclick=e=>{const k=e.target.closest("[data-al]")?.dataset.al;if(k==="test")act("asp_admin_alert_test",{},"Test sent. Check your Gmail, also the Spam folder.");if(k==="off"&&confirm("Turn off all alerts?"))act("asp_admin_alerts_off",{},"Alerts off")}}
   const lf=$("adAl");if(lf){lf.onsubmit=e=>{e.preventDefault();act("asp_admin_alerts_set",{p_tg_token:$("alTok").value,p_tg_chat:$("alChat").value,p_wa_phone:$("alPh").value,p_wa_key:$("alKey").value,p_site:location.origin+location.pathname},"Alerts saved")};
    lf.onclick=async e=>{const k=e.target.closest("[data-al]")?.dataset.al;if(!k)return;
     if(k==="find"){const t=$("alTok").value.trim();if(!t)return toast("Paste the bot token first");try{const j=await(await fetch("https://api.telegram.org/bot"+encodeURIComponent(t).replace("%3A",":")+"/getUpdates",{cache:"no-store"})).json();const m=(j.result||[]).map(u=>u.message?.chat).filter(c=>c&&c.type==="private").pop();if(m){$("alChat").value=m.id;toast("Found: "+(m.first_name||m.id)+". Now press Save alerts.")}else toast(j.ok?"Open your bot, press Start, then try again":"That token is wrong")}catch{toast("Could not reach Telegram")}}
@@ -4632,7 +4638,7 @@ var qrcode = function() {
    if(u==="block")act("asp_admin_block",{p_user:id,p_on:!w.blocked},w.blocked?"Unblocked":"Blocked");
    if(u==="pass"){const v=prompt("New password for "+w.name+" (at least 6 characters)");if(v)act("asp_admin_password",{p_user:id,p_password:v},"Password changed")}
    if(u==="del"&&confirm("Delete "+w.name+" for good?"))act("asp_admin_delete",{p_user:id},"User deleted")}});
- setInterval(async()=>{if(adm.hidden||document.hidden||!data.r)return;try{const r=await rpc("asp_admin_requests"),before=waitingCount();if(JSON.stringify(r)===JSON.stringify(data.r))return;data.r=r;if(waitingCount()>before){toast("New payment to check");if(navigator.vibrate)navigator.vibrate(150)}if(!document.activeElement?.closest("#adUpi,#adSms,#adAuto,#adPr,#adQ,#adKey,#adPw,#adAl")&&tab!=="set")draw()}catch(x){if(/admin locked/i.test(x.message))openAdmin()}},6000);
+ setInterval(async()=>{if(adm.hidden||document.hidden||!data.r)return;try{const r=await rpc("asp_admin_requests"),before=waitingCount();if(JSON.stringify(r)===JSON.stringify(data.r))return;data.r=r;if(waitingCount()>before){toast("New payment to check");if(navigator.vibrate)navigator.vibrate(150)}if(!document.activeElement?.closest("#adUpi,#adSms,#adAuto,#adPr,#adQ,#adKey,#adPw,#adAl,#adMail")&&tab!=="set")draw()}catch(x){if(/admin locked/i.test(x.message))openAdmin()}},6000);
  window.aspAdmin=openAdmin;
 
  // ---- start ----
@@ -4739,5 +4745,5 @@ if(matchMedia("(max-width:760px)").matches){$("q").placeholder="Search any tool"
  new MutationObserver(sync).observe(P,{attributes:true,attributeFilter:["data-at"]});sync();
  const onPage=()=>document.body.classList.toggle("stepping",!P.classList.contains("hide"));new MutationObserver(onPage).observe(P,{attributes:true,attributeFilter:["class"]});onPage()}
 </script>
-<script>window.ASP_VERSION="b2e1ac3966"</script></body>
+<script>window.ASP_VERSION="935c00df98"</script></body>
 </html>
