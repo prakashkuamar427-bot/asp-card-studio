@@ -1183,7 +1183,7 @@ function card(t,i){const d=document.createElement("article");d.className="tc";d.
  d.querySelector("b").textContent=toolName(t);d.querySelector("p").textContent=t.d;
  d.onclick=e=>{if(!e.target.closest(".fav"))openTool({...t,n:toolName(t)})};
  d.querySelector(".fav").onclick=()=>{let f=get("aspFav")||[];f=f.includes(t.n)?f.filter(x=>x!==t.n):f.concat(t.n);put("aspFav",f);render()};return d}
-function render(){const q=$("q").value.trim().toLowerCase(),f=get("aspFav")||[],match=TOOLS.filter(t=>toolName(t).toLowerCase().includes(q));
+function render(){const q=$("q").value.trim().toLowerCase(),f=get("aspFav")||[],plain=x=>x.toLowerCase().replace(/(.)\1+/g,"$1"),words=plain(q).split(/\s+/).filter(Boolean),match=TOOLS.filter(t=>{const n=plain(toolName(t));return words.every(w=>n.includes(w))});
  [$("tools"),$("allTools")].forEach(h=>{h.replaceChildren(...match.map(card));if(!match.length)h.textContent="No tool found with this name."});
  $("favs").replaceChildren(...TOOLS.filter(t=>f.includes(t.n)).map(card));$("favWrap").classList.toggle("hide",!f.length);
  $("stTitle").textContent=stateName()+" ID Card Tools";
@@ -1394,8 +1394,17 @@ function pageCards(page,strict){const flat=evenLight(page),bottom=tool.f===BOT.f
 // Two card-shaped blocks anywhere on a page
 function cardBlocks(page){let best=[];for(const T of [45,90])for(const g of [0,2,5]){const {w,h,m}=maskOf(page,600,T),f=blobs(dilate(m,w,h,g),w,h).filter(o=>{const r=o.w/o.h;return r>1.4&&r<1.8&&o.w>w*.25&&o.w<w*.75}).slice(0,2);
   if(f.length>best.length)best=f.sort((p,q)=>Math.abs(p.y-q.y)<h*.05?p.x-q.x:p.y-q.y).map(o=>box(o.x/w,o.y/h,o.w/w,o.h/h));if(best.length===2)return best}return best}
+// one card-shaped thing on the page (APAAR, ABHA and many others have a single side)
+function singleCard(page){const list=quads(page).filter(c=>cardLike(c)&&c.asp>1.36&&c.A>.05&&c.A<.75&&!c.borders&&c.mean>.72);
+ if(list.length){const c=list.reduce((a,b)=>b.score>a.score?b:a);return sharpen(page,c.q)}
+ for(const T of[45,90])for(const g of[0,2,5]){const{w,h,m}=maskOf(page,600,T),f=blobs(dilate(m,w,h,g),w,h).filter(o=>{const r=o.w/o.h;return r>1.4&&r<1.8&&o.w>w*.25&&o.w<w*.95}).sort((a,b)=>b.w*b.h-a.w*a.h)[0];if(f)return box(f.x/w,f.y/h,f.w/w,f.h/h)}
+ return null}
+// two real sides of one card are the same size
+const samePair=f=>{const[a,b]=f.map(bounds),near=(x,y)=>Math.abs(x/y-1)<.18;return near(a[2]-a[0],b[2]-b[0])&&near(a[3]-a[1],b[3]-b[1])};
 function onPage(page,upright){const tries=upright?[0]:page.width>page.height?[90,270,0,180]:[0,180,90,270];
- const up=[];for(const strict of[true,false])for(let n=0;n<tries.length;n++){const deg=tries[n];if(up[n]===undefined){const p=deg?turn(page,deg):page;up[n]=!upright&&p.width>p.height*1.05?null:level(p,skew(p))}const p=up[n];if(!p)continue;const f=pageCards(p,strict);if(f)return{how:f.how,sides:[{src:p,q:f.q[0]},{src:p,q:f.q[1]}]}}
+ const up=[];for(const strict of[true,false])for(let n=0;n<tries.length;n++){const deg=tries[n];if(up[n]===undefined){const p=deg?turn(page,deg):page;up[n]=!upright&&p.width>p.height*1.05?null:level(p,skew(p))}const p=up[n];if(!p)continue;const f=pageCards(p,strict);if(f&&(tool.f===BOT.f||samePair(f.q)))return{how:f.how,sides:[{src:p,q:f.q[0]},{src:p,q:f.q[1]}]}}
+ if(tool.f!==BOT.f){for(const deg of tries){const t=deg?turn(page,deg):page;if(!upright&&t.width>t.height*1.05)continue;const p=level(t,skew(t)),q=singleCard(p);if(q)return{how:"one card on the page",sides:[{src:p,q},null]}}
+  return{how:"guess",sides:[{src:page,q:box(.05,.05,.9,.9)},null]}}
  const p=a=>box(...a);return{how:"guess",sides:[{src:page,q:p(tool.f)},{src:page,q:p(tool.b)}]}}
 // Decide what the picture is: a single card, two cards, a printed page, or an already cropped card
 function analyse(src){const ratio=src.width/src.height,whole=box(0,0,1,1),mk=maskOf(src,200,40),white=mk.bg.every(v=>v>205);
@@ -1838,9 +1847,10 @@ function go(v){VIEWS.forEach(i=>$(i).classList.toggle("hide",i!==v));
 document.querySelectorAll("nav [data-v],[data-go]").forEach(b=>b.onclick=()=>{reset();stats();go(b.dataset.v||b.dataset.go)});
 $("idm").onclick=()=>$("idm").setAttribute("aria-expanded",!$("idsub").classList.toggle("hide"));
 // the browser's password manager must not fill the saved email into the tool search (it hid every card tool)
-{const q=$("q"),wake=()=>q.readOnly=false;["pointerdown","touchstart","focus"].forEach(n=>q.addEventListener(n,wake,{passive:true}));q.addEventListener("blur",()=>{if(!q.value)q.readOnly=true});
- const drop=()=>{if(q.value&&(q.value.includes("@")||document.activeElement!==q)){q.value="";render()}};q.addEventListener("change",drop);q.addEventListener("animationstart",drop);[400,1500,4000].forEach(t=>setTimeout(drop,t));addEventListener("pageshow",drop)}
-$("q").oninput=()=>{if($("q").value.includes("@")||document.activeElement!==$("q")){$("q").value="";render();return}if($("home").classList.contains("hide")&&$("dash").classList.contains("hide")){reset();go("dash")}render();if(!$("dash").classList.contains("hide")&&$("q").value)$("allTools").scrollIntoView({block:"nearest"})};
+let typed=false;
+{const q=$("q"),wake=()=>{q.readOnly=false;typed=true};["pointerdown","touchstart","focus","keydown"].forEach(n=>q.addEventListener(n,wake,{passive:true}));q.addEventListener("blur",()=>{if(!q.value)q.readOnly=true});
+ const drop=()=>{if(q.value&&(q.value.includes("@")||!typed)){q.value="";render()}};q.addEventListener("change",drop);[400,1500,4000].forEach(t=>setTimeout(drop,t));addEventListener("pageshow",drop)}
+$("q").oninput=()=>{if($("q").value.includes("@")||!typed&&document.activeElement!==$("q")){$("q").value="";render();return}if($("home").classList.contains("hide")&&$("dash").classList.contains("hide")){reset();go("dash")}render();if(!$("dash").classList.contains("hide")&&$("q").value)$("allTools").scrollIntoView({block:"nearest"})};
 $("sq").oninput=renderStates;
 addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("q").focus()}});
 document.addEventListener("pointerdown",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const r=b.getBoundingClientRect(),i=document.createElement("span");i.className="rip";i.style.left=e.clientX-r.left-6+"px";i.style.top=e.clientY-r.top-6+"px";b.appendChild(i);setTimeout(()=>i.remove(),600)});
@@ -5372,5 +5382,5 @@ addEventListener('pointerdown',e=>{const b=e.target.closest('.tpage button:not(:
  const r=b.getBoundingClientRect(),s=document.createElement('span');s.className='trip';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.append(s);setTimeout(()=>s.remove(),550)},{passive:true});
 })();
 </script>
-<script>window.ASP_VERSION="b056e3a096"</script></body>
+<script>window.ASP_VERSION="eec43f8691"</script></body>
 </html>
