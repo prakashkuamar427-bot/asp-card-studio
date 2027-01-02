@@ -755,6 +755,55 @@ header #helpbtn{animation:none;background:linear-gradient(135deg,#17245f,#33459f
 @media(prefers-reduced-motion:reduce){.tpage *,.tpage .thero,.tpage .thero::before,.tpage .thero::after{animation:none!important;transition:none!important}}
 @media print{.tpage .thero{display:none!important}}
 </style>
+<style>
+.tplrow{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;max-width:100%;min-width:0;scroll-snap-type:x proximity}
+.tplrow button{flex:none;display:grid;gap:4px;justify-items:center;padding:6px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:inherit;font-size:.72rem;font-weight:700;scroll-snap-align:start}
+.tplrow button[aria-pressed=true]{border-color:var(--t2,#4c46d6);box-shadow:0 0 0 3px color-mix(in srgb,var(--t2,#4c46d6) 25%,transparent)}
+.tplrow canvas{display:block;width:112px;height:82px}
+.dots{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.dots button{width:34px;height:34px;min-width:34px;padding:0;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line)}.dots button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}.two>*{min-width:0;width:100%}
+#school .panel,#resume .panel{min-width:0}
+#sc,#sc2{width:100%;height:auto}#sc.tall,#sc2.tall{max-width:280px;justify-self:center;align-self:center}
+details.more{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:8px}details.more summary{cursor:pointer;font-weight:700}details.more[open] summary{margin-bottom:8px}details.more>*:not(summary){width:100%;box-sizing:border-box;margin-bottom:8px}
+.mini{display:grid;gap:3px;align-content:start;width:58px;height:74px;padding:5px;box-sizing:border-box;border-radius:6px;background:#fff;border:1px solid #d5d9ea}.mini u{height:10px;border-radius:2px;background:var(--t2,#4c46d6)}.mini s{height:5px;border-radius:2px;background:#cfd4e6;text-decoration:none}
+.m-modern{grid-template-columns:16px 1fr}.m-modern u{grid-row:span 4;height:100%}.m-banner u{height:22px;margin:-5px -5px 0}.m-elegant u{height:6px;width:60%;justify-self:center}.m-elegant s{justify-self:center;width:80%}.m-minimal u{width:45%;height:6px;background:#1f2937}.m-timeline s{margin-left:10px;border-left:3px solid var(--t2,#4c46d6)}
+/* the resume sheet */
+#cv{--cv:#26358f;padding:0;overflow:hidden;color:#1b1f2a;background:#fff;font-size:14px;line-height:1.5}
+#cv.f-sans{font-family:Arial,Helvetica,sans-serif}#cv.f-serif{font-family:Georgia,'Times New Roman',serif}#cv.f-round{font-family:'Trebuchet MS',Verdana,sans-serif}
+#cv.s-s{font-size:12.5px}#cv.s-l{font-size:15.5px}
+#cv .cvh{display:flex;gap:16px;align-items:center;padding:24px 26px 12px}#cv .cvwho{min-width:0;flex:1}
+#cv h2{margin:0;font-size:2em;line-height:1.15;color:var(--cv)}#cv .cvt{font-weight:700;font-size:1.1em}#cv .cvc{margin:4px 0 0;white-space:pre-wrap;color:#4b5266}
+#cv .cvp{float:none;order:2;width:104px;height:128px;object-fit:cover;border:2px solid var(--cv);margin:0;flex:none}#cv .cvp.square{border-radius:8px}#cv .cvp.round{width:112px;height:112px;border-radius:50%}
+#cv .cvb{padding:0 26px 10px}#cv .cvdec{padding:0 26px 22px}
+#cv h3{margin:14px 0 6px;padding-bottom:3px;border-bottom:2px solid var(--cv);color:var(--cv);font-size:1.02em;text-transform:uppercase;letter-spacing:.05em}
+#cv p{margin:0;white-space:pre-wrap}#cv ul{margin:0;padding-left:18px}#cv dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0}#cv dt{font-weight:700}#cv dd{margin:0}
+#cv .cvchips{display:flex;flex-wrap:wrap;gap:6px;padding:0;list-style:none}#cv .cvchips li{padding:2px 10px;border-radius:99px;border:1px solid var(--cv)}
+#cv section{break-inside:avoid}#cv .cvsign{display:flex;justify-content:space-between;gap:10px;margin-top:28px;flex-wrap:wrap}
+#cv.cv-modern .cvh{background:var(--cv);color:#fff;padding:24px 26px}#cv.cv-modern .cvh h2,#cv.cv-modern .cvc{color:#fff}#cv.cv-modern .cvp{order:0;border-color:#fff}
+#cv.cv-modern .cvb{display:grid;grid-template-columns:32% 1fr;padding:0}#cv.cv-modern .cvs{order:-1;background:color-mix(in srgb,var(--cv) 10%,#fff);padding:6px 16px 20px}#cv.cv-modern .cvm{padding:6px 20px 20px}#cv.cv-modern .cvdec{padding-top:6px}
+#cv.cv-banner .cvh{flex-direction:column;text-align:center;background:linear-gradient(135deg,var(--cv),color-mix(in srgb,var(--cv) 60%,#000));color:#fff;padding:26px}#cv.cv-banner h2,#cv.cv-banner .cvc{color:#fff}#cv.cv-banner .cvp{order:-1;border:4px solid #fff}
+#cv.cv-banner h3{border:0;background:color-mix(in srgb,var(--cv) 12%,#fff);padding:5px 10px;border-radius:6px}
+#cv.cv-elegant{border-top:8px solid var(--cv)}#cv.cv-elegant .cvh{flex-direction:column;text-align:center;border-bottom:1px solid var(--cv);margin:0 26px;padding:20px 0 14px}#cv.cv-elegant .cvp{order:-1}
+#cv.cv-elegant h3{text-align:center;border-bottom:1px solid color-mix(in srgb,var(--cv) 45%,#fff)}#cv.cv-elegant h2{letter-spacing:.08em;text-transform:uppercase;font-size:1.7em}
+#cv.cv-minimal h2{color:#111}#cv.cv-minimal h3{border:0;letter-spacing:.14em;margin-top:18px}#cv.cv-minimal .cvp{border:0}#cv.cv-minimal .cvchips li{border:0;background:#f0f1f5}
+#cv.cv-timeline .cvh{border-left:10px solid var(--cv)}#cv.cv-timeline section{position:relative;margin-left:8px;padding-left:18px;border-left:2px solid color-mix(in srgb,var(--cv) 35%,#fff)}#cv.cv-timeline section::before{content:"";position:absolute;left:-7px;top:17px;width:12px;height:12px;border-radius:50%;background:var(--cv)}#cv.cv-timeline h3{border:0}
+@media(max-width:560px){#cv{font-size:12px}#cv.s-s{font-size:11px}#cv.s-l{font-size:13px}#cv .cvh{padding:16px}#cv .cvb,#cv .cvdec{padding-left:16px;padding-right:16px}#cv .cvp{width:74px;height:92px}#cv .cvp.round{width:80px;height:80px}#cv.cv-modern .cvs{padding:6px 10px 16px}#cv.cv-modern .cvm{padding:6px 12px 16px}}
+@media print{#cv,#cv *{-webkit-print-color-adjust:exact;print-color-adjust:exact}#cv{border:0!important;border-radius:0;font-size:13px}#cv.s-s{font-size:11.5px}#cv.s-l{font-size:14.5px}#resume .panel{box-shadow:none!important}#resume .panel::before,#aprice{display:none!important}
+ #cv.cv-modern .cvb{display:grid}}
+#resume .split>.panel:last-child{container-type:inline-size}
+@container (max-width:460px){#cv.cv-modern .cvb{display:block}#cv.cv-modern .cvs{background:none;padding:0 16px}#cv.cv-modern .cvm{padding:4px 16px}#cv.cv-modern .cvdec{padding-top:0}}
+#cv.cv-timeline .cvdec{margin:0 26px 0 34px;padding:0 0 22px 18px}
+@media screen and (max-width:560px){#cv.cv-timeline .cvdec{margin:0 16px 0 24px;padding-left:18px}}
+/* offer tags */
+#services button{padding-bottom:40px}#services button>.ptag{position:absolute;left:50%;right:auto;top:auto;bottom:8px;transform:translateX(-50%);white-space:nowrap;padding:2px 8px;font-size:.7rem}#services button>.ptag em{animation:none}
+@media(max-width:600px){#services button{padding-bottom:46px!important}#services button>.ptag{width:calc(100% - 6px);box-sizing:border-box;white-space:normal;display:flex;flex-wrap:wrap;justify-content:center;column-gap:3px;padding:2px 2px;border-radius:10px;font-size:.66rem;line-height:1.35;bottom:5px}#services button>.ptag s{margin:0}#services button>.ptag em{margin:0;padding:0 5px}}
+.ptag s,.offer s{opacity:.75;font-weight:500;margin-right:4px}
+.ptag em,.offer em{font-style:normal;font-weight:800;margin-left:6px;padding:0 7px;border-radius:99px;background:#ffd43b;color:#5c3b00}
+#aprice.offer{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;animation:offin .4s cubic-bezier(.16,1,.3,1)}#aprice[hidden]{display:none}
+@keyframes offin{from{opacity:0;transform:translateY(-8px)}}
+.ptag em{animation:offpop 2.4s ease-in-out infinite}@keyframes offpop{50%{transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.ptag em,#aprice.offer{animation:none}}
+</style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="app-192.png"><link rel="apple-touch-icon" href="app-mask-512.png"><meta name="theme-color" content="#0b123a"></head>
 <body>
 <div id="splash" aria-hidden="true"><svg class="lg" viewBox="0 0 512 512" aria-hidden="true"><defs><radialGradient id="lgS" cx=".35" cy=".25" r=".95"><stop stop-color="#2c43b0"/><stop offset=".55" stop-color="#141f66"/><stop offset="1" stop-color="#070b2b"/></radialGradient><linearGradient id="lgSg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff3bf"/><stop offset=".35" stop-color="#ffd43b"/><stop offset=".65" stop-color="#f08c00"/><stop offset="1" stop-color="#ffe066"/></linearGradient></defs><rect width="512" height="512" rx="130" fill="url(#lgS)"/><circle class="ring" cx="256" cy="256" r="198" fill="none" stroke="url(#lgSg)" stroke-width="10" stroke-linecap="round" pathLength="100"/><circle cx="256" cy="256" r="182" fill="none" stroke="#ffffff" stroke-opacity=".14" stroke-width="3"/><g class="crown" fill="url(#lgSg)"><path d="M204 160l-12-60 36 27 28-45 28 45 36-27-12 60z"/><rect x="204" y="167" width="104" height="12" rx="6"/><circle cx="192" cy="92" r="9"/><circle cx="256" cy="72" r="10"/><circle cx="320" cy="92" r="9"/></g><g fill="url(#lgSg)"><path class="l l0" d="M170.3 285.3H128.7L122 305H93.6L133.9 193.5H165.4L205.7 305H177ZM163.3 264.3 149.5 223.5 135.8 264.3Z"/><path class="l l1" d="M222.8 271.6H251.7Q252.3 277.8 256 281.1Q259.7 284.3 265.5 284.3Q271.6 284.3 275.1 281.6Q278.6 278.8 278.6 273.9Q278.6 269.7 275.8 267Q273 264.3 268.9 262.6Q264.9 260.8 257.4 258.6Q246.6 255.3 239.8 251.9Q233 248.6 228 242.1Q223.1 235.6 223.1 225.1Q223.1 209.5 234.4 200.7Q245.7 191.9 263.8 191.9Q282.2 191.9 293.5 200.7Q304.8 209.5 305.6 225.2H276.2Q275.9 219.8 272.2 216.8Q268.6 213.7 262.8 213.7Q257.9 213.7 254.9 216.3Q251.9 218.9 251.9 223.8Q251.9 229.2 257 232.2Q262 235.3 272.8 238.8Q283.6 242.4 290.4 245.7Q297.1 249.1 302.1 255.4Q307 261.8 307 271.8Q307 281.3 302.2 289.1Q297.3 296.9 288.1 301.5Q278.9 306.1 266.3 306.1Q254.1 306.1 244.4 302.1Q234.7 298.2 228.9 290.4Q223.1 282.6 222.8 271.6Z"/><path class="l l2" d="M375.7 265H358.8V305H331.7V193.5H375.7Q389 193.5 398.2 198.1Q407.5 202.7 412.1 210.8Q416.7 218.9 416.7 229.4Q416.7 239.1 412.2 247.1Q407.8 255.1 398.6 260Q389.3 265 375.7 265ZM389 229.4Q389 222.7 385.2 219.1Q381.4 215.4 373.6 215.4H358.8V243.4H373.6Q381.4 243.4 385.2 239.7Q389 236.1 389 229.4Z"/></g><g class="plate"><rect x="128" y="337" width="256" height="40" rx="20" fill="#fff"/><path fill="#141f66" transform="translate(0 0)" d="M160.4 346.9Q163.9 346.9 166.4 348.7Q169 350.6 169.8 353.8H164.5Q163.9 352.6 162.8 351.9Q161.7 351.3 160.3 351.3Q158.1 351.3 156.7 352.8Q155.3 354.4 155.3 357Q155.3 359.6 156.7 361.2Q158.1 362.7 160.3 362.7Q161.7 362.7 162.8 362.1Q163.9 361.4 164.5 360.2H169.8Q169 363.4 166.4 365.3Q163.9 367.1 160.4 367.1Q157.5 367.1 155.2 365.9Q152.9 364.6 151.6 362.3Q150.4 360 150.4 357Q150.4 354.1 151.6 351.8Q152.9 349.4 155.2 348.1Q157.5 346.9 160.4 346.9ZM187.2 363.5H179.8L178.6 367H173.5L180.7 347.1H186.3L193.5 367H188.4ZM185.9 359.7 183.5 352.4 181 359.7ZM207.9 367 203.7 359.5H202.6V367H197.7V347.1H205.8Q208.2 347.1 209.9 347.9Q211.5 348.7 212.3 350.2Q213.2 351.6 213.2 353.4Q213.2 355.3 212 356.9Q210.9 358.5 208.7 359.1L213.3 367ZM202.6 356H205.6Q206.9 356 207.6 355.4Q208.2 354.7 208.2 353.6Q208.2 352.4 207.6 351.8Q206.9 351.1 205.6 351.1H202.6ZM236.1 357Q236.1 360 234.8 362.2Q233.5 364.5 231.1 365.8Q228.8 367 225.7 367H218.2V347.1H225.7Q228.8 347.1 231.2 348.3Q233.5 349.6 234.8 351.8Q236.1 354.1 236.1 357ZM231.2 357Q231.2 354.3 229.6 352.8Q228.1 351.2 225.3 351.2H223V362.8H225.3Q228.1 362.8 229.6 361.3Q231.2 359.8 231.2 357ZM248.3 361H253.4Q253.5 362.1 254.2 362.7Q254.9 363.3 255.9 363.3Q257 363.3 257.6 362.8Q258.2 362.3 258.2 361.4Q258.2 360.7 257.7 360.2Q257.2 359.7 256.5 359.4Q255.8 359.1 254.5 358.7Q252.5 358.1 251.3 357.5Q250.1 356.9 249.2 355.8Q248.3 354.6 248.3 352.7Q248.3 350 250.3 348.4Q252.4 346.8 255.6 346.8Q258.9 346.8 260.9 348.4Q262.9 350 263 352.8H257.8Q257.7 351.8 257.1 351.2Q256.4 350.7 255.4 350.7Q254.5 350.7 254 351.2Q253.5 351.6 253.5 352.5Q253.5 353.5 254.4 354Q255.3 354.5 257.2 355.2Q259.1 355.8 260.3 356.4Q261.5 357 262.4 358.1Q263.3 359.3 263.3 361.1Q263.3 362.8 262.4 364.2Q261.6 365.6 259.9 366.4Q258.3 367.2 256 367.2Q253.9 367.2 252.1 366.5Q250.4 365.8 249.4 364.4Q248.3 363 248.3 361ZM282.6 347.1V351H277.3V367H272.5V351H267.2V347.1ZM291.8 347.1V359Q291.8 360.8 292.7 361.8Q293.6 362.7 295.3 362.7Q297 362.7 297.9 361.8Q298.8 360.8 298.8 359V347.1H303.6V359Q303.6 361.6 302.5 363.5Q301.4 365.3 299.5 366.3Q297.5 367.2 295.2 367.2Q292.8 367.2 291 366.3Q289.1 365.4 288 363.5Q287 361.6 287 359V347.1ZM327 357Q327 360 325.7 362.2Q324.4 364.5 322 365.8Q319.6 367 316.5 367H309V347.1H316.5Q319.7 347.1 322 348.3Q324.4 349.6 325.7 351.8Q327 354.1 327 357ZM322 357Q322 354.3 320.5 352.8Q319 351.2 316.2 351.2H313.9V362.8H316.2Q319 362.8 320.5 361.3Q322 359.8 322 357ZM336.5 347.1V367H331.7V347.1ZM341.2 357Q341.2 354.1 342.6 351.7Q344 349.4 346.3 348.1Q348.7 346.8 351.5 346.8Q354.3 346.8 356.6 348.1Q359 349.4 360.3 351.7Q361.6 354.1 361.6 357Q361.6 359.9 360.3 362.2Q358.9 364.6 356.6 365.9Q354.3 367.2 351.5 367.2Q348.7 367.2 346.3 365.9Q344 364.6 342.6 362.2Q341.2 359.9 341.2 357ZM356.7 357Q356.7 354.3 355.3 352.8Q353.8 351.2 351.5 351.2Q349 351.2 347.6 352.8Q346.2 354.3 346.2 357Q346.2 359.6 347.6 361.2Q349 362.8 351.5 362.8Q353.8 362.8 355.3 361.2Q356.7 359.6 356.7 357Z"/></g></svg><h1>ASP <span>Card Studio</span></h1><p class="t2">Apna Service Point</p><p class="t3">Your complete cyber cafe print shop</p><ul><li>Passport Photo</li><li>PVC Card</li><li>BG Remover</li><li>Print</li></ul><div class="sbar"><i></i></div><small>Tap to skip</small></div><script>(()=>{const s=document.getElementById("splash");let seen=false;try{seen=sessionStorage.getItem("aspSplash");sessionStorage.setItem("aspSplash","1")}catch{}if(seen)s.remove();else{s.onclick=()=>s.remove();setTimeout(()=>s.remove(),3200)}})()</script><div id="app">
@@ -943,7 +992,12 @@ header #helpbtn{animation:none;background:linear-gradient(135deg,#17245f,#33459f
   <section id="resume" class="view hide">
     <h1 class="noprint">Resume Maker</h1>
     <div class="split"><div class="panel form">
+      <b class="noprint">Template</b><div class="tplrow" id="cvTpl" role="group" aria-label="Resume template"></div>
+      <b>Colour</b><div class="dots" id="cvCol" role="group" aria-label="Resume colour"></div><label class="fld">Any other colour<input type="color" id="cvAny" value="#26358f"></label>
+      <div class="two"><label class="fld">Font<select id="cv_font"><option value="sans">Simple</option><option value="serif">Classic</option><option value="round">Rounded</option></select></label><label class="fld">Text size<select id="cv_size"><option value="s">Small</option><option value="m">Normal</option><option value="l">Large</option></select></label></div>
+      <label class="fld">Photo shape<select id="cv_shape"><option value="square">Square</option><option value="round">Round</option><option value="none">No photo</option></select></label>
       <input data-r="name" placeholder="Full name" aria-label="Full name">
+      <input data-r="title" placeholder="Job you want (e.g. Computer Operator)" aria-label="Job title">
       <input data-r="contact" placeholder="Mobile, email, address" aria-label="Contact">
       <input data-r="Father's name" placeholder="Father's name" aria-label="Father's name">
       <input data-r="Date of birth" placeholder="Date of birth" aria-label="Date of birth">
@@ -952,6 +1006,12 @@ header #helpbtn{animation:none;background:linear-gradient(135deg,#17245f,#33459f
       <textarea data-r="Education" rows="3" placeholder="Education (one per line)" aria-label="Education"></textarea>
       <textarea data-r="Experience" rows="3" placeholder="Experience" aria-label="Experience"></textarea>
       <textarea data-r="Skills" rows="2" placeholder="Skills" aria-label="Skills"></textarea>
+      <textarea data-r="Projects" rows="2" placeholder="Projects and certificates" aria-label="Projects and certificates"></textarea>
+      <input data-r="Languages" placeholder="Languages (Hindi, English)" aria-label="Languages">
+      <input data-r="Hobbies" placeholder="Hobbies" aria-label="Hobbies">
+      <div class="two"><input data-r="Gender" placeholder="Gender" aria-label="Gender"><input data-r="Marital status" placeholder="Marital status" aria-label="Marital status"></div>
+      <input data-r="Nationality" placeholder="Nationality" aria-label="Nationality">
+      <textarea data-r="Declaration" rows="2" placeholder="Declaration (optional)" aria-label="Declaration"></textarea>
       <button class="pri" id="rp">Print / Save as PDF</button>
     </div>
     <div class="panel"><div id="cv"></div></div></div>
@@ -973,14 +1033,19 @@ header #helpbtn{animation:none;background:linear-gradient(135deg,#17245f,#33459f
     <h1>ID Card Maker</h1>
     <p class="mut">ID cards for a school, office or organisation. Each detail moves to its place automatically.</p>
     <div class="split"><div class="panel form">
+      <b>Template</b><div class="tplrow" id="idTpl" role="group" aria-label="Card template"></div><input type="hidden" data-s="tpl" value="classic">
+      <b>Colour</b><div class="dots" id="idCol" role="group" aria-label="Card colours"></div>
+      <div class="two"><label class="fld">Main colour<input type="color" data-s="color" value="#26358f"></label><label class="fld">Second colour<input type="color" data-s="color2" value="#d4a83f"></label></div>
+      <label class="fld">Font<select data-s="font"><option value="sans">Simple</option><option value="serif">Classic</option><option value="round">Rounded</option></select></label>
       <label class="fld">Card for<select data-s="type"><option value="STUDENT">School student</option><option value="STAFF">Office staff</option><option value="VISITOR">Visitor</option><option value="MEMBER">Member</option></select></label>
-      <input data-s="school" placeholder="School / organisation name" aria-label="Organisation name"><input data-s="name" placeholder="Name" aria-label="Name"><input data-s="father" placeholder="Father's name" aria-label="Father's name"><input data-s="cls" placeholder="Class / Designation" aria-label="Class or designation"><input data-s="idno" placeholder="ID / Roll number" aria-label="ID number"><label class="fld">Date of birth<input data-s="dob" type="date"></label><input data-s="blood" placeholder="Blood group" aria-label="Blood group"><input data-s="phone" placeholder="Mobile number" aria-label="Mobile number"><input data-s="addr" placeholder="Address" aria-label="Address"><label class="fld">Valid till<input data-s="valid" type="date"></label>
+      <input data-s="school" placeholder="School / organisation name" aria-label="Organisation name"><input data-s="tagline" placeholder="Line under the name (optional)" aria-label="Tagline"><input data-s="name" placeholder="Name" aria-label="Name"><input data-s="father" placeholder="Father's name" aria-label="Father's name"><input data-s="cls" placeholder="Class / Designation" aria-label="Class or designation"><input data-s="idno" placeholder="ID / Roll number" aria-label="ID number"><label class="fld">Date of birth<input data-s="dob" type="date"></label><input data-s="blood" placeholder="Blood group" aria-label="Blood group"><input data-s="phone" placeholder="Mobile number" aria-label="Mobile number"><input data-s="addr" placeholder="Address" aria-label="Address"><input data-s="emer" placeholder="Emergency contact (optional)" aria-label="Emergency contact"><label class="fld">Valid till<input data-s="valid" type="date"></label>
       <b>Photo</b><input type="file" id="sphoto" accept="image/*" aria-label="Photo">
       <button type="button" id="simp">&#10024; Improve photo quality</button>
       <label class="fld">Photo zoom<input type="range" id="szoom" min="1" max="2.5" step="0.05" value="1"></label>
       <b>Organisation logo</b><input type="file" id="slogo" accept="image/*" aria-label="Logo">
       <b>Signature</b><input type="file" id="ssign" accept="image/*" aria-label="Signature">
-      <label class="fld">Colour<input type="color" data-s="color" value="#26358f"></label>
+      <button type="button" id="idNext">&#10133; Next person (keep school details)</button>
+      <details class="more"><summary>Make many cards at once</summary><p class="mut">One person on each line: Name, Father, Class, ID number, Date of birth, Blood group, Mobile, Address</p><textarea id="idList" rows="4" placeholder="Asha Kumari, Ram Kumar, Class 5, 12, 04-05-2016, B+, 9000000000, Siwan"></textarea><label class="fld">Or choose a CSV file<input type="file" id="idCsv" accept=".csv,text/csv,text/plain"></label><label class="fld">Photos (file name = ID number)<input type="file" id="idPics" accept="image/*" multiple></label><button type="button" class="pri" id="idAll">Make all and add to sheet</button><p class="mut" id="idMsg" role="status"></p></details>
     </div><div class="panel form"><b>Front</b><canvas id="sc" width="1011" height="638" aria-label="ID card front"></canvas><b>Back</b><canvas id="sc2" width="1011" height="638" aria-label="ID card back"></canvas>
       <div class="row"><button class="pri sneed" id="spdf">&#8595; PVC PDF</button><button class="sneed" id="sprint">&#128438; Print PVC</button><button class="sneed" id="sa4">&#128438; Print A4</button><button class="sneed" id="sadd">Add to sheet</button></div>
     </div></div>
@@ -1754,24 +1819,10 @@ const dmy=v=>v?v.split("-").reverse().join("-"):"";
 const BLOCK=/government|govt|भारत सरकार|सरकार|uidai|aadhaar|आधार|income\s*tax|election commission|driving licen|passport|police|पुलिस|ministry/i;
 function fill(x,img,X,Y,w,h,zoom){const k=Math.max(w/img.width,h/img.height)*(zoom||1),sw=w/k,sh=h/k;x.drawImage(img,(img.width-sw)/2,(img.height-sh)*.35,sw,sh,X,Y,w,h)}
 function fitIn(x,img,X,Y,w,h){const k=Math.min(w/img.width,h/img.height);x.drawImage(img,X+(w-img.width*k)/2,Y+(h-img.height*k)/2,img.width*k,img.height*k)}
-function school(){const x=$("sc").getContext("2d"),y=$("sc2").getContext("2d"),col=SF("color"),org=SF("school"),bad=BLOCK.test(org+" "+SF("cls")+" "+SF("name"));
- document.querySelectorAll(".sneed").forEach(b=>b.disabled=bad);
- [x,y].forEach(c=>{c.textAlign="center";c.fillStyle="#fff";c.fillRect(0,0,1011,638);c.fillStyle=col;c.fillRect(0,0,1011,130);c.fillRect(0,610,1011,28)});
- if(bad){x.fillStyle="#b00020";x.font="bold 40px sans-serif";x.fillText("ID with a government name is not allowed",505,330);return}
- x.fillStyle="#fff";x.font="bold 50px sans-serif";x.fillText(org||"Organisation name",pics.slogo?565:505,68,pics.slogo?830:950);x.font="28px sans-serif";x.fillText(SF("type")+" IDENTITY CARD",pics.slogo?565:505,110);
- if(pics.slogo){x.fillStyle="#fff";x.fillRect(22,18,94,94);fitIn(x,pics.slogo,26,22,86,86)}
- x.fillStyle="#eef0f6";x.fillRect(40,160,260,330);if(pics.sphoto)fill(x,pics.sphoto,40,160,260,330,+$("szoom").value);x.strokeStyle=col;x.lineWidth=5;x.strokeRect(40,160,260,330);
- x.fillStyle=col;x.font="bold 36px sans-serif";x.fillText(SF("name")||"Name",170,545,290);
- x.textAlign="left";[["Father",SF("father")],["Class / Post",SF("cls")],["ID No.",SF("idno")],["Date of birth",dmy(SF("dob"))],["Blood group",SF("blood")],["Mobile",SF("phone")]].forEach((r,i)=>{x.fillStyle="#59617d";x.font="27px sans-serif";x.fillText(r[0],340,196+i*58);x.fillStyle="#131a33";x.font="bold 32px sans-serif";x.fillText(r[1]||"-",545,196+i*58,440)});
- if(pics.ssign)fitIn(x,pics.ssign,720,520,240,55);x.fillStyle="#131a33";x.textAlign="center";x.font="24px sans-serif";x.fillText("Authorised signature",840,598);
- y.fillStyle="#fff";y.font="bold 40px sans-serif";y.fillText(org||"Organisation name",505,80,950);
- y.textAlign="left";y.fillStyle="#131a33";y.font="bold 30px sans-serif";y.fillText("Address:",60,210);y.font="30px sans-serif";let line="",Y=210;for(const w of (SF("addr")||"-").split(" ")){if(y.measureText(line+w).width>760&&line){y.fillText(line,180,Y,770);line="";Y+=44}line+=w+" "}y.fillText(line,180,Y,770);
- y.font="30px sans-serif";y.fillText("Valid till: "+(dmy(SF("valid"))||"-"),60,400);y.fillText("If found, please return to the address above.",60,460);
- y.fillStyle="#59617d";y.font="24px sans-serif";y.fillText("Organisation identity card. Not a government ID.",60,570)}
 document.querySelectorAll("[data-s]").forEach(i=>i.oninput=school);
 $("simp").onclick=()=>{if(!pics.sphoto)return toast("Choose a photo first");pics.sphoto=better(pics.sphoto,"strong","photo");school();toast("Photo quality improved")};$("szoom").oninput=school;
 ["sphoto","slogo","ssign"].forEach(id=>$(id).onchange=async e=>{const f=e.target.files[0];if(!f)return;try{pics[id]=await createImageBitmap(f);school()}catch{toast("This photo could not be opened")}});
-const idSides=()=>[$("sc").toDataURL("image/jpeg",.95),$("sc2").toDataURL("image/jpeg",.95)];
+const idSides=()=>[idImg($("sc")),idImg($("sc2"))];
 $("spdf").onclick=()=>pvcPDF(idSides(),"id-card.pdf");
 $("sprint").onclick=()=>printCards([idSides()],"pvc");
 $("sa4").onclick=()=>printCards([idSides()],"a4");
@@ -1825,7 +1876,7 @@ $("pf").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{let img=aw
 ["pz","pbri","pline","pedge","pname","pdate"].forEach(i=>$(i).oninput=photo);
 {const b=$("pcmp"),see=v=>{showOrig=v;photo()};b.onpointerdown=()=>see(true);["pointerup","pointerleave","pointercancel"].forEach(n=>b.addEventListener(n,()=>showOrig&&see(false)));b.onkeydown=e=>{if(e.key===" ")see(true)};b.onkeyup=()=>see(false)}
 // get the background tool ready while the operator is still picking the file
-addEventListener("load",()=>setTimeout(()=>{if(!(navigator.connection&&navigator.connection.saveData))matteModel().catch(()=>{})},1200));
+{const base=go;go=v=>{base(v);if((v==="photo"||v==="bgr")&&!(navigator.connection&&navigator.connection.saveData))matteModel().catch(()=>{})}}
 {const c=$("ppc");let on=false;c.addEventListener("pointerdown",e=>{if(tool2!=="move"&&cut&&$("pbg").value){remember();on=tool2!=="magic";brushAt(e)}});c.addEventListener("pointermove",e=>{if(on)brushAt(e)});addEventListener("pointerup",()=>on=false)}
 $("psize").onchange=()=>{queue_=[];queueUI();photo()};
 ["pn","paper","porient","pgap","pox","poy"].forEach(i=>$(i).oninput=sheetDraw);
@@ -1917,10 +1968,7 @@ function thumbs(host,files){host.querySelectorAll("img").forEach(i=>URL.revokeOb
 // Resume
 let rimg="";
 $("rphoto").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{rimg=r.result;resume()};r.readAsDataURL(f)};
-function resume(){const cv=$("cv");cv.textContent="";const add=(t,v)=>{const e=document.createElement(t);e.textContent=v;cv.appendChild(e)};
- document.querySelectorAll("[data-r]").forEach(i=>{const k=i.dataset.r,v=i.value.trim();
-  if(k==="name"){if(rimg){const im=new Image();im.src=rimg;im.alt="";im.className="cvp";cv.appendChild(im)}add("h2",v||"Your Name")}else if(k==="contact")add("p",v);else if(v){add("h3",k);add("p",v)}})}
-document.querySelectorAll("[data-r]").forEach(i=>i.oninput=resume);resume();
+document.querySelectorAll("[data-r]").forEach(i=>i.oninput=resume);
 $("rp").onclick=()=>print();
 // ===== Dashboard =====
 const SV=[["photo","Passport Photo","Any paper, any quantity","photo","#c2410c"],["states","ID Card Cutter","Choose state and card","idm","#4338ca"],["resize","Photo & Sign Resizer","Exact pixels and KB","sign","#0f766e"],["topdf","Image to PDF","Many images, one PDF","resume","#b91c1c"],["resume","Resume Maker","Print ready","resume","#7c3aed"],["school","ID Card Maker","School, staff, member","school","#0369a1"],["pvcpage","PVC Printing","Print your sheet","pvcpage","#a21caf"],["cash","Daily Cash Book","Track your earnings","wallet","#15803d"]];
@@ -1932,6 +1980,99 @@ $("dHm").textContent=pad2(h%12||12)+":"+pad2(m);$("dSec").textContent=pad2(x);$(
 $("dDay").textContent=d.toLocaleDateString("en-IN",{weekday:"long"});$("dDate").textContent=d.toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"})};tick();setInterval(tick,1000);
 render();cashUI();photo();
 
+
+// ===== ID Card Maker (school / organisation cards only) =====
+const ID_TPL=[["classic","Classic",0],["wave","Wave",0],["band","Side band",0],["royal","Royal",0],["clean","Minimal",0],["tall","Vertical",1],["arch","Vertical arch",1]];
+const ID_COLS=[["#26358f","#d4a83f"],["#0f766e","#f59e0b"],["#9f1239","#f4b400"],["#14532d","#a3c644"],["#0b1f44","#e0b354"],["#6d28d9","#ec4899"],["#0369a1","#38bdf8"],["#111827","#ef4444"]];
+const ID_FONTS={sans:"Arial, Helvetica, sans-serif",serif:"Georgia, 'Times New Roman', serif",round:"'Trebuchet MS', Verdana, sans-serif"};
+const ID_KEYS="type school tagline name father cls idno dob blood phone addr valid emer color color2 tpl font".split(" ");
+const idData=()=>Object.fromEntries(ID_KEYS.map(k=>[k,SF(k)]));
+const idBad=d=>BLOCK.test([d.school,d.tagline,d.cls,d.name,d.father].join(" "));
+const idTall=t=>ID_TPL.some(q=>q[0]===t&&q[2]);
+function idQR(x,text,X,Y,size){try{const q=qrcode(0,"M");q.addData(unescape(encodeURIComponent(text)));q.make();const n=q.getModuleCount(),m=size/(n+4);x.fillStyle="#fff";x.fillRect(X,Y,size,size);x.fillStyle="#000";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))x.fillRect(X+(c+2)*m,Y+(r+2)*m,m+.4,m+.4)}catch(e){console.error(e)}}
+function idPhoto(x,img,X,Y,w,h,col,round,zoom){x.save();x.beginPath();if(round)x.ellipse(X+w/2,Y+h/2,w/2,h/2,0,0,7);else x.roundRect(X,Y,w,h,14);x.fillStyle="#e9ecf5";x.fill();x.save();x.clip();
+ if(img)fill(x,img,X,Y,w,h,zoom);else{x.fillStyle="#b9c0d8";x.beginPath();x.arc(X+w/2,Y+h*.38,w*.2,0,7);x.fill();x.beginPath();x.ellipse(X+w/2,Y+h*.93,w*.38,h*.28,0,0,7);x.fill()}x.restore();x.beginPath();if(round)x.ellipse(X+w/2,Y+h/2,w/2,h/2,0,0,7);else x.roundRect(X,Y,w,h,14);x.lineWidth=6;x.strokeStyle=col;x.stroke();x.restore()}
+function idRows(x,d,X,Y,w,step,size,F){const rows=[["Father",d.father],["Class / Post",d.cls],["ID No.",d.idno],["Date of birth",dmy(d.dob)],["Blood group",d.blood],["Mobile",d.phone]].filter(r=>r[1]||!d.name);x.textAlign="left";
+ rows.forEach((r,i)=>{x.fillStyle="#6b7290";x.font=size*.82+"px "+F;x.fillText(r[0],X,Y+i*step,w*.38);x.fillStyle="#131a33";x.font="bold "+size+"px "+F;x.fillText(": "+(r[1]||"-"),X+w*.38,Y+i*step,w*.62)})}
+function idSign(x,img,X,Y,w,F,col){if(img){x.save();x.globalCompositeOperation="multiply";fitIn(x,img,X,Y,w,56);x.restore()}x.fillStyle=col||"#131a33";x.textAlign="center";x.font="22px "+F;x.fillText("Authorised signature",X+w/2,Y+80)}
+function idFront(cv,d,p,zoom){const tall=idTall(d.tpl),W=tall?638:1011,H=tall?1011:638,F=ID_FONTS[d.font]||ID_FONTS.sans,a=d.color,b=d.color2,t=d.tpl;cv.width=W;cv.height=H;const x=cv.getContext("2d");
+ const box=(c,X,Y,w,h)=>{x.fillStyle=c;x.fillRect(X,Y,w,h)},grad=(X,Y,X2,Y2,c1,c2)=>{const g=x.createLinearGradient(X,Y,X2,Y2);g.addColorStop(0,c1);g.addColorStop(1,c2);return g};
+ const text=(s,X,Y,size,color,max,bold=true,al="center")=>{x.textAlign=al;x.fillStyle=color;x.font=(bold?"bold ":"")+size+"px "+F;x.fillText(s,X,Y,max)};
+ const org=d.school||"Organisation name",kind=d.type+" IDENTITY CARD",logo=(X,Y,s)=>{if(!p.slogo)return;x.fillStyle="#fff";x.beginPath();x.arc(X+s/2,Y+s/2,s/2,0,7);x.fill();fitIn(x,p.slogo,X+s*.15,Y+s*.15,s*.7,s*.7)};
+ const head=(cx,Y,w,color,sub)=>{text(org,cx,Y,tall?38:48,color,w);if(d.tagline)text(d.tagline,cx,Y+32,21,color,w,false);text(kind,cx,Y+(d.tagline?66:44),tall?23:26,sub||color,w)};
+ box("#fff",0,0,W,H);
+ if(tall){
+  if(t==="arch"){x.fillStyle=grad(0,0,W,300,a,a);x.beginPath();x.moveTo(0,0);x.lineTo(W,0);x.lineTo(W,250);x.quadraticCurveTo(W/2,370,0,250);x.fill();x.strokeStyle=b;x.lineWidth=10;x.beginPath();x.moveTo(0,262);x.quadraticCurveTo(W/2,382,W,262);x.stroke();logo(W/2-42,18,84);head(W/2,p.slogo?146:80,W-50,"#fff");idPhoto(x,p.sphoto,194,250,250,300,b,false,zoom)}
+  else{box(a,0,0,W,230);box(b,0,230,W,10);logo(W/2-42,18,84);head(W/2,p.slogo?146:90,W-50,"#fff");idPhoto(x,p.sphoto,194,270,250,300,a,false,zoom)}
+  text(d.name||"Name",W/2,628,40,a,W-50);if(d.cls)text(d.cls,W/2,662,24,"#6b7290",W-50,false);
+  idRows(x,{...d,cls:""},64,712,W-110,38,26,F);idSign(x,p.ssign,W-270,905,230,F);box(a,0,H-20,W,20);box(b,0,H-28,W,8);return}
+ let photo=[44,176,250,310],rows=[330,214],nameAt=[169,538,a,270],head2=null,round=false;
+ if(t==="wave"){x.fillStyle=grad(0,0,W,140,a,b);x.beginPath();x.moveTo(0,0);x.lineTo(W,0);x.lineTo(W,128);x.bezierCurveTo(760,196,420,96,0,160);x.fill();logo(26,18,100);head(p.slogo?565:505,62,p.slogo?830:940,"#fff");
+  x.fillStyle=a;x.beginPath();x.moveTo(0,H);x.lineTo(0,590);x.bezierCurveTo(300,640,700,560,W,612);x.lineTo(W,H);x.fill();photo=[46,190,240,296];round=false;nameAt=[166,536,a,260]}
+ else if(t==="band"){x.fillStyle=grad(0,0,0,H,a,a);box(a,0,0,330,H);box(b,330,0,12,H);logo(115,22,100);idPhoto(x,p.sphoto,50,p.slogo?146:80,230,290,"#fff",false,zoom);text(d.name||"Name",165,p.slogo?486:430,34,"#fff",290);if(d.cls)text(d.cls,165,p.slogo?522:466,23,"#ffffffcc",290,false);
+  head(676,66,630,a,b);idRows(x,{...d,cls:""},385,214,590,56,30,F);idSign(x,p.ssign,720,505,240,F);return}
+ else if(t==="royal"){box("#fbf8ef",0,0,W,H);box(grad(0,0,W,150,a,a),0,0,W,150);box(b,0,150,W,8);box(b,0,H-34,W,6);box(a,0,H-26,W,26);x.strokeStyle=b;x.lineWidth=5;x.strokeRect(12,12,W-24,H-24);logo(30,28,96);head(p.slogo?565:505,64,p.slogo?830:930,"#fff",b);photo=[48,188,240,300];nameAt=[168,540,a,260]}
+ else if(t==="clean"){box(a,0,0,14,H);logo(46,30,92);text(org,p.slogo?160:46,70,44,a,800,true,"left");if(d.tagline)text(d.tagline,p.slogo?160:46,102,21,"#6b7290",800,false,"left");text(kind,p.slogo?160:46,d.tagline?134:112,24,b,800,true,"left");box("#e3e6f2",46,156,920,3);photo=[720,190,240,300];rows=[46,226];nameAt=null;
+  text(d.name||"Name",46,226,42,"#131a33",640,true,"left");idRows(x,d,46,292,640,50,29,F);idPhoto(x,p.sphoto,...photo,a,false,zoom);idSign(x,p.ssign,46,540,240,F);box(b,720,610,240,10);return}
+ else{box(a,0,0,W,140);box(b,0,140,W,7);box(a,0,610,W,28);logo(24,20,100);head(p.slogo?565:505,64,p.slogo?830:950,"#fff")}
+ idPhoto(x,p.sphoto,...photo,a,round,zoom);if(nameAt)text(d.name||"Name",nameAt[0],nameAt[1],34,nameAt[2],nameAt[3]);idRows(x,d,rows[0],rows[1],640,52,30,F);idSign(x,p.ssign,720,505,240,F)}
+function idBack(cv,d,p){const tall=idTall(d.tpl),W=tall?638:1011,H=tall?1011:638,F=ID_FONTS[d.font]||ID_FONTS.sans,a=d.color,b=d.color2;cv.width=W;cv.height=H;const y=cv.getContext("2d");
+ y.fillStyle="#fff";y.fillRect(0,0,W,H);y.fillStyle=a;y.fillRect(0,0,W,110);y.fillRect(0,H-22,W,22);y.fillStyle=b;y.fillRect(0,110,W,7);
+ y.textAlign="center";y.fillStyle="#fff";y.font="bold "+(tall?36:42)+"px "+F;y.fillText(d.school||"Organisation name",W/2,70,W-40);
+ const L=tall?40:56,wide=tall?W-80:W-340;let Y=178;y.textAlign="left";
+ const label=s=>{y.fillStyle=a;y.font="bold 26px "+F;y.fillText(s,L,Y);Y+=34};
+ const wrap=(s,size)=>{y.fillStyle="#131a33";y.font=size+"px "+F;let line="",n=0;for(const w of s.split(/\s+/)){if(line&&y.measureText(line+" "+w).width>wide){y.fillText(line,L,Y,wide);Y+=size+10;line=w;if(++n===3)break}else line=line?line+" "+w:w}y.fillText(line,L,Y,wide);Y+=size+30};
+ label("Address");wrap(d.addr||"-",28);if(d.emer){label("Emergency contact");wrap(d.emer,28)}label("Valid till");wrap(dmy(d.valid)||"-",28);
+ idQR(y,[d.school,d.name,d.idno&&"ID: "+d.idno,d.phone&&"Mob: "+d.phone].filter(Boolean).join("\n")||"ID card",tall?W/2-105:W-270,tall?Math.min(Y,640):190,210);
+ y.textAlign="center";y.fillStyle="#131a33";y.font="24px "+F;y.fillText("If found, please return to the address above.",W/2,H-96,W-40);y.fillStyle="#59617d";y.font="20px "+F;y.fillText("Organisation identity card. Not a government ID.",W/2,H-52,W-40)}
+function drawID(front,back,d,p,zoom){if(idBad(d)){for(const c of [front,back]){c.width=1011;c.height=638;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,1011,638);x.fillStyle="#b00020";x.textAlign="center";x.font="bold 40px sans-serif";x.fillText("ID with a government name is not allowed",505,330)}return false}
+ idFront(front,d,p,zoom);idBack(back,d,p);return true}
+function school(){const ok=drawID($("sc"),$("sc2"),idData(),pics,+$("szoom").value);document.querySelectorAll(".sneed").forEach(b=>b.disabled=!ok);$("sc").classList.toggle("tall",ok&&idTall(SF("tpl")));$("sc2").classList.toggle("tall",ok&&idTall(SF("tpl")))}
+// printing and the sheet use landscape PVC size, so an upright card is turned on its side
+const idImg=c=>{if(c.height<=c.width)return c.toDataURL("image/jpeg",.95);const r=document.createElement("canvas");r.width=c.height;r.height=c.width;const x=r.getContext("2d");x.translate(r.width,0);x.rotate(Math.PI/2);x.drawImage(c,0,0);return r.toDataURL("image/jpeg",.95)};
+
+// template pictures, colours, and many cards at once
+{const set=(k,v)=>document.querySelector('[data-s="'+k+'"]').value=v;
+ const sample={type:"STUDENT",school:"Your School",tagline:"",name:"Student Name",father:"Father Name",cls:"Class 10 A",idno:"101",dob:"",blood:"O+",phone:"",addr:"",valid:"",emer:"",font:"sans"};
+ const thumbs=()=>document.querySelectorAll("#idTpl button").forEach(btn=>{const c=document.createElement("canvas");idFront(c,{...sample,tpl:btn.dataset.t,color:SF("color"),color2:SF("color2")},{},1);const t=btn.querySelector("canvas"),k=Math.min(t.width/c.width,t.height/c.height),x=t.getContext("2d");x.clearRect(0,0,t.width,t.height);x.drawImage(c,(t.width-c.width*k)/2,(t.height-c.height*k)/2,c.width*k,c.height*k)});
+ const mark=()=>{document.querySelectorAll("#idTpl button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===SF("tpl")));document.querySelectorAll("#idCol button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.a===SF("color")&&b.dataset.b===SF("color2")))};
+ const look=()=>{put("aspIdLook",{tpl:SF("tpl"),color:SF("color"),color2:SF("color2"),font:SF("font")});mark();school()};
+ ID_TPL.forEach(([id,name])=>{const b=document.createElement("button");b.type="button";b.dataset.t=id;b.innerHTML='<canvas width="150" height="110" aria-hidden="true"></canvas><span>'+name+"</span>";b.onclick=()=>{set("tpl",id);look()};$("idTpl").appendChild(b)});
+ ID_COLS.forEach(([a,c],i)=>{const b=document.createElement("button");b.type="button";b.dataset.a=a;b.dataset.b=c;b.style.background=`linear-gradient(135deg,${a} 62%,${c} 62%)`;b.setAttribute("aria-label","Colour set "+(i+1));b.onclick=()=>{set("color",a);set("color2",c);look();thumbs()};$("idCol").appendChild(b)});
+ try{const s=get("aspIdLook");if(s)for(const k in s)if(s[k])set(k,s[k])}catch{}
+ for(const k of ["color","color2","font"]){const e=document.querySelector('[data-s="'+k+'"]');e.oninput=e.onchange=()=>{look();thumbs()}}
+ mark();let drawn=false;{const base=go;go=v=>{base(v);if(v==="school"&&!drawn){drawn=true;thumbs()}}}
+ $("idNext").onclick=()=>{["name","father","cls","idno","dob","blood","phone","addr","emer"].forEach(k=>set(k,""));delete pics.sphoto;$("sphoto").value="";$("sphoto").dispatchEvent(new Event("cleared"));$("szoom").value=1;school();toast("Organisation details kept. Enter the next person")};
+ const csv=t=>{const rows=[];let row=[],cell="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){cell+='"';i++}else q=false}else cell+=c}else if(c==='"'&&!cell)q=true;else if(c===","||c==="\t"){row.push(cell.trim());cell=""}else if(c==="\n"){row.push(cell.trim());rows.push(row);row=[];cell=""}else if(c!=="\r")cell+=c}row.push(cell.trim());rows.push(row);return rows.filter(r=>r.some(Boolean))};
+ $("idCsv").onchange=async e=>{const f=e.target.files[0];if(f)$("idList").value=await f.text()};
+ $("idAll").onclick=async()=>{let rows=csv($("idList").value);if(rows[0]&&/^name$/i.test(rows[0][0]))rows.shift();if(!rows.length)return toast("Write one person on each line first");if(rows.length>100)return toast("Up to 100 people at a time");
+  const btn=$("idAll");btn.disabled=true;const files=new Map([...$("idPics").files].map(f=>[f.name.replace(/\.[^.]+$/,"").trim().toLowerCase(),f]));const a=document.createElement("canvas"),c=document.createElement("canvas");let made=0,noPic=0,skipped=0;
+  try{for(const r of rows){const[name="",father="",cls="",idno="",dob="",blood="",phone="",addr=""]=r,d={...idData(),name,father,cls,idno,dob,blood,phone,addr,emer:""};if(!name||idBad(d)){skipped++;continue}
+    const file=files.get(idno.toLowerCase())||files.get(name.toLowerCase()),p={slogo:pics.slogo,ssign:pics.ssign};if(file)try{p.sphoto=await createImageBitmap(file)}catch{}if(!p.sphoto)noPic++;
+    drawID(a,c,d,p,1);sheet.push([idImg(a),idImg(c)]);made++;if(made%5===0){$("idMsg").textContent="Made "+made+" of "+rows.length+"...";await new Promise(q=>setTimeout(q))}}}
+  finally{btn.disabled=false;sheetUI();$("idMsg").textContent=made+" cards added to the sheet."+(noPic?" "+noPic+" without a photo.":"")+(skipped?" "+skipped+" lines skipped.":"")+" Open PVC Printing to print or download."}}}
+
+// ===== Resume Maker =====
+const CV_TPL=[["classic","Classic"],["modern","Modern"],["banner","Banner"],["elegant","Elegant"],["minimal","Minimal"],["timeline","Timeline"]];
+const CV_COLS=["#0b7a63","#26358f","#9f1239","#6d28d9","#0369a1","#b45309","#334155","#111111"];
+let cvStyle={tpl:"classic",color:"#26358f",font:"sans",size:"m",shape:"square",...(get("aspCvStyle")||{})};
+function resume(){const cv=$("cv");cv.textContent="";cv.className="cv-"+cvStyle.tpl+" f-"+cvStyle.font+" s-"+cvStyle.size;cv.style.setProperty("--cv",cvStyle.color);
+ const V={};document.querySelectorAll("[data-r]").forEach(i=>V[i.dataset.r]=i.value.trim());
+ const el=(t,cls,text,to)=>{const e=document.createElement(t);if(cls)e.className=cls;if(text)e.textContent=text;to&&to.appendChild(e);return e};
+ const head=el("div","cvh","",cv);if(rimg&&cvStyle.shape!=="none"){const im=el("img","cvp "+cvStyle.shape,"",head);im.src=rimg;im.alt=""}const who=el("div","cvwho","",head);el("h2","",V.name||"Your Name",who);if(V.title)el("div","cvt",V.title,who);if(V.contact)el("p","cvc",V.contact,who);
+ const body=el("div","cvb","",cv),main=el("div","cvm","",body),side=el("div","cvs","",body);
+ const sec=(to,title,text,chips)=>{if(!text)return;const s=el("section","","",to);el("h3","",title,s);const lines=chips?text.split(/[,\n]/).map(t=>t.trim()).filter(Boolean):text.split("\n").map(t=>t.trim()).filter(Boolean);
+  if(chips){const u=el("ul","cvchips","",s);lines.forEach(t=>el("li","",t,u))}else if(lines.length>1){const u=el("ul","cvl","",s);lines.forEach(t=>el("li","",t,u))}else el("p","",lines[0],s)};
+ sec(main,"Career objective",V.Objective);sec(main,"Education",V.Education);sec(main,"Experience",V.Experience);sec(main,"Projects and certificates",V.Projects);
+ sec(side,"Skills",V.Skills,true);sec(side,"Languages",V.Languages,true);sec(side,"Hobbies",V.Hobbies,true);
+ const info=["Father's name","Date of birth","Gender","Marital status","Nationality"].filter(k=>V[k]);if(info.length){const s=el("section","","",side);el("h3","","Personal details",s);const dl=el("dl","","",s);info.forEach(k=>{el("dt","",k,dl);el("dd","",V[k],dl)})}
+ if(V.Declaration){const s=el("section","cvdec","",cv);el("h3","","Declaration",s);el("p","",V.Declaration,s);const f=el("div","cvsign","",s);el("span","","Place: ............  Date: ............",f);el("span","",V.name||"Signature",f)}}
+{const mark=()=>{document.querySelectorAll("#cvTpl button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===cvStyle.tpl));document.querySelectorAll("#cvCol button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===cvStyle.color));["font","size","shape"].forEach(k=>$("cv_"+k).value=cvStyle[k]);$("cvAny").value=cvStyle.color};
+ const set=(k,v)=>{cvStyle[k]=v;put("aspCvStyle",cvStyle);mark();resume()};
+ CV_TPL.forEach(([id,name])=>{const b=document.createElement("button");b.type="button";b.dataset.t=id;b.innerHTML='<i class="mini m-'+id+'"><u></u><s></s><s></s><s></s></i><span>'+name+"</span>";b.onclick=()=>set("tpl",id);$("cvTpl").appendChild(b)});
+ CV_COLS.forEach((c,i)=>{const b=document.createElement("button");b.type="button";b.dataset.c=c;b.style.background=c;b.setAttribute("aria-label","Colour "+(i+1));b.onclick=()=>set("color",c);$("cvCol").appendChild(b)});
+ ["font","size","shape"].forEach(k=>$("cv_"+k).onchange=e=>set(k,e.target.value));$("cvAny").oninput=e=>set("color",e.target.value);mark()}
+$("rphoto").addEventListener("cleared",()=>{rimg=""});
 
 // ===== Works offline and installs like an app (only when opened as a website) =====
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(e=>console.warn(e));
@@ -4533,12 +4674,17 @@ var qrcode = function() {
  const baseName=n=>TOOLS.find(t=>toolName(t)===n)?.n||n;
  const itemNow=()=>{const v=viewNow();return v==="work"?tool&&"card:"+baseName(tool.n):v==="pvcpage"?"sheet":ITEMS[v]?v:null};
  const price=document.createElement("div");price.id="aprice";price.hidden=true;document.body.appendChild(price);
- function chip(){const i=itemNow(),p=i&&pub?.prices?.[i];if(viewNow()==="work")$("submit").textContent="Create card \u00B7 "+(p>0?me?.free?"Free for owner":rs(p):"Free");price.hidden=!(p>0);if(p>0){price.textContent=me?.free?"Free for owner":"Price "+rs(p);const s=document.querySelector("section.view:not(.hide)");if(s&&price.parentElement!==s)s.prepend(price)}}
+ // offer tag: "regular price" is set by the owner on the price page (0 hides the crossed-out figure)
+ const mrpOf=()=>Number(pub?.prices?.mrp??10);
+ const offer=p=>{const m=mrpOf(),cut=m>p?"<s>"+rs(m)+"</s>":"";if(!(p>0))return cut+"<b>FREE</b>"+(cut?"<em>100% OFF</em>":"");return cut+"<b>"+rs(p)+"</b>"+(cut?"<em>"+Math.round((1-p/m)*100)+"% OFF</em>":"")};
+ function chip(){const i=itemNow(),p=i&&pub?.prices?.[i];if(viewNow()==="work")$("submit").textContent="Create card \u00B7 "+(p>0?me?.free?"Free for owner":rs(p):"Free");price.hidden=!i;if(i){price.className="offer";price.innerHTML=me?.free&&p>0?"Free for owner":offer(Number(p||0));const s=document.querySelector("section.view:not(.hide)");if(s){const hero=s.querySelector(":scope>.thero");if(price.parentElement!==s||hero&&hero.nextElementSibling!==price)hero?hero.after(price):s.prepend(price)}}}
  {const base=go;go=v=>{base(v);job++;chip();freshPub()}}
  // every tool shows its price on the public pages
- function tags(){const put_=(host,text,paid)=>{let s=host.querySelector(":scope>.ptag");if(!s){s=document.createElement("span");s.className="ptag";host.appendChild(s)}s.textContent=text;s.classList.toggle("paid",paid)};
-  document.querySelectorAll("article.tc").forEach(c=>{const n=c.querySelector(".tb b")?.textContent,p=Number(pub?.prices?.["card:"+baseName(n)]||0),art=c.querySelector(".art");if(art)put_(art,p>0?rs(p):"Free",p>0)});
-  document.querySelectorAll("#services button").forEach(b=>{const hit=Object.entries(ITEMS).find(([,v])=>b.textContent.includes(v));const p=hit?Number(pub?.prices?.[hit[0]]||0):0;if(p>0)put_(b,rs(p),true);else b.querySelector(":scope>.ptag")?.remove()})}
+ function tags(){const put_=(host,html,paid)=>{let s=host.querySelector(":scope>.ptag");if(!s){s=document.createElement("span");s.className="ptag";host.appendChild(s)}if(s.innerHTML!==html)s.innerHTML=html;s.classList.toggle("paid",paid)};
+  document.querySelectorAll("article.tc").forEach(c=>{const n=c.querySelector(".tb b")?.textContent,p=Number(pub?.prices?.["card:"+baseName(n)]||0),art=c.querySelector(".art");if(art)put_(art,offer(p),p>0)});
+  const cards=Math.max(0,...TOOLS.map(t=>Number(pub?.prices?.["card:"+t.n]||0)));
+  document.querySelectorAll("#services button").forEach(b=>{const name=b.querySelector("span")?.firstChild?.textContent||"",hit=Object.entries(ITEMS).find(([,v])=>name===v||name.includes(v));
+   const p=hit?Number(pub?.prices?.[hit[0]]||0):/Card Cutter/.test(name)?cards:0;put_(b,/Cash Book/.test(name)?"<b>FREE</b>":offer(p),p>0)})}
  {const base=render;render=()=>{base();tags()}}
  let asked=Date.now();
  async function freshPub(force){if(!force&&Date.now()-asked<15000)return;asked=Date.now();try{pub=await (ses?rpc("asp_public"):req("/rest/v1/rpc/asp_public",{}));put("aspPub",pub);tags();chip()}catch{}}
@@ -4574,21 +4720,18 @@ var qrcode = function() {
  async function paySheet(item,key,btn){const mine=want={item,key,btn};stopClock();if(me?.pending)return waiting(me.pending.id,me.pending.amount,"",me.pending.age);
   if(!pub?.upi_id)try{pub=await rpc("asp_public")}catch{}
   if(want!==mine)return;
-  const price=priceOf(item),bal=Number(me?.balance||0),amt=Math.max(1,Math.ceil((price-bal)*100)/100),upi=pub?.upi_id;
+  const price=priceOf(item),bal=Number(me?.balance||0),amt=Math.max(1,Math.ceil(price-bal)),upi=pub?.upi_id;
   if(!upi)return sheet(`<h2>Payment needed</h2><p class="pamt">${rs(amt)}</p><p>Online payment is not set up yet. Please pay at the shop counter.</p><button type="button" class="pri" data-p="again">I have paid at the counter</button>`);
   // the server keeps the real clock; an old database without it shows no timer
   let left=0,b=null;try{b=await rpc("asp_pay_begin",{p_item:item});left=b.left}catch(x){if(x.status!==404)return toast(x.message);try{left=await rpc("asp_pay_start",{p_item:item})}catch(y){if(y.status!==404)return toast(y.message)}}
   if(want!==mine)return;
   if(b?.sms)return smsSheet(item,upi,b,price);
-  const own=ownAmount(item,Math.max(1,Math.ceil(price-bal)),left||600),show="\u20B9"+own.toFixed(2);
-  const link="upi://pay?"+new URLSearchParams({pa:upi,pn:pub.upi_name||"ASP Card Studio",am:own.toFixed(2),cu:"INR",tn:nameOf(item).slice(0,40)}).toString().replace(/\+/g,"%20").replace(/%40/g,"@");
-  sheet(`<h2>Scan and pay</h2><p class="pamt">${show}</p><p class="pexact">Pay exactly ${show}, with the paise</p><p class="mut">${esc(nameOf(item))} costs ${rs(price)}${bal>0?", your balance "+rs(bal)+" is used":bal<0?", plus earlier due "+rs(-bal):""}</p>
+  const own=amt,show="\u20B9"+own;   // whole rupees: some payment apps refuse an amount with paise
+  const link="upi://pay?"+new URLSearchParams({pa:upi,pn:pub.upi_name||"ASP Card Studio",am:String(own),cu:"INR",tn:nameOf(item).slice(0,40)}).toString().replace(/\+/g,"%20").replace(/%40/g,"@");
+  sheet(`<h2>Scan and pay</h2><p class="pamt">${show}</p><p class="pexact">Pay exactly ${show}</p><p class="mut">${esc(nameOf(item))} costs ${rs(price)}${bal>0?", your balance "+rs(bal)+" is used":bal<0?", plus earlier due "+rs(-bal):""}</p>
    ${left?'<p class="pclock" id="pClock" role="timer"></p>':""}<div class="pqr">${qrSvg(link)}<i></i></div>${payee(upi)}<a class="papp" href="${esc(link)}">Open UPI app</a>
    <label class="putr">After paying, write the 12-digit UTR / reference number<input id="pUtr" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="e.g. 4123 5678 9012"></label><p id="pErr" role="alert"></p><button type="button" class="pri" data-p="sent">I have paid</button><button type="button" class="plate" data-p="help">Need help?</button>`);want.amt=own;if(!left)return;
   const end=Date.now()+left*1000,tick=()=>{const s=Math.max(0,Math.round((end-Date.now())/1000)),el=$("pClock");if(!el||pay.hidden)return stopClock();if(!s)return expired(own);el.textContent="QR expires in "+String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0");el.classList.toggle("low",s<=60)};clock=setInterval(tick,1000);tick()}
- // the same amount stays while this QR is alive; a new QR gets new paise
- function ownAmount(item,base,secs){const k="aspAmt:"+item,o=get(k,null);if(o&&o.base===base&&o.until>Date.now())return o.v;
-  const v=Math.round(base*100+1+Math.floor(Math.random()*99))/100;put(k,{base,v,until:Date.now()+secs*1000});return v}
  const payee=upi=>{const m=/^(\d+)@([A-Za-z0-9]{11})\.ifsc\.npci$/i.exec(upi||"");return m?`<p class="pupi">Bank account ending ${m[1].slice(-4)} \u00B7 ${m[2].toUpperCase()}</p><p class="pbank">Scan with Google Pay or BHIM. PhonePe and Paytm may refuse this QR.</p>`:`<p class="pupi">${esc(upi)} <button type="button" data-p="copy">Copy</button></p>`};
  // bank SMS mode: this exact amount, with its paise, is what gets matched
  function smsSheet(item,upi,b,price){stopPoll();const amt=Number(b.amount),show="\u20B9"+amt.toFixed(2);want.amt=amt;
@@ -4701,12 +4844,12 @@ var qrcode = function() {
   await loadMe();
   if(me?.pending){say("Your complaint for "+rs(me.pending.amount)+" is already with the shop.");return follow(me.pending.id,me.pending.amount,"",nameOf(want?.item||itemNow()||""),me.pending.age)}
   if(amount){hamt=amount;say("Write the 12-digit UTR number from your UPI app for \u20B9"+Number(amount).toFixed(2)+".");ask("utr","12-digit UTR")}
-  else{say("How much did you pay? Write the amount, like 10.37");ask("amt","Amount paid")}}
+  else{say("How much did you pay? Write the amount, like 10");ask("amt","Amount paid")}}
  // words people actually type, in English or Hinglish
  const WORDS=[["fid",/(user ?id|userid|\bid\b).*(forgot|bhul|bhool|yaad|nahi|kya)|(forgot|bhul|bhool).*(user ?id|userid|\bid\b)/i],["fpw",/(password|pasword|passward|paswod).*(forgot|bhul|bhool|yaad|bata|reset|change)|(forgot|bhul|bhool|reset).*(password|pasword|passward)/i],["bot",/\b(bot|robot|human|insaa?n|machine|real person|artificial)\b|\b(are you|r u|kya (aap|tum)).*\b(ai|real)\b/i],["how",/(how|kaise|kese).*(pay|payment|bhej)|(pay|payment).*(how|kaise|kese)/i],["paid",/paid|paise? *(kat|gaya|gye|diya|bhej)|payment|complain|shikayat|not (working|showing)|nahi? *(aaya|hua|mila)|utr|refund|deduct/i],["status",/status|pending|approv|kab (hoga|tak)|wait/i],
   ["price",/price|rate|daam|dam\b|kitna|cost|charge|fee/i],["how",/how.*pay|kaise.*(pay|bhej|de)|qr|scan|upi/i],["card",/card|aadhaa?r|pan\b|voter|ration|licen[cs]e|abha|kaise ban/i],
   ["photo",/photo|passport|background|bg\b/i],["print",/print|download|pdf|save/i],["shop",/shop|owner|contact|call|number|whats? *app|baat/i],["hi",/^(hi+|hello|hey|namaste|namaskar)\b/i]];
- const INFO={how:"Choose your tool and press its button. A QR code opens. Pay exactly the amount shown, with the paise. Then write the 12-digit UTR from your UPI app and press send.",
+ const INFO={how:"Choose your tool and press its button. A QR code opens. Pay exactly the amount shown. Then write the 12-digit UTR from your UPI app and press send.",
   card:"Open All Cards, choose the card, add the PDF or photos of your own card, then press Create card. Download or print from the right side.",
   photo:"Open Passport Size Photo, add a photo, choose the paper and how many you want. To change only the background, use Background Remover.",
   print:"After your tool is ready, press the PDF button to save it or the Print button to print. If it asks for payment, pay first; after approval press the button again.",
@@ -4721,7 +4864,7 @@ var qrcode = function() {
   if(k==="status"){if(!ses){say("Please log in first.");return chips([["login","Log in"],["menu","Back"]])}
    await loadMe();if(me?.pending){say("Your payment of \u20B9"+Number(me.pending.amount).toFixed(2)+" is waiting for the shop.");return follow(me.pending.id,me.pending.amount,"",nameOf(want?.item||itemNow()||""),me.pending.age)}
    say("No payment is waiting. Your balance is "+rs(me?.balance)+".");return chips(menuList())}
-  if(k==="price"){const l=Object.entries(pub?.prices||{}).filter(([,p])=>p>0);say(l.length?l.map(([i,p])=>nameOf(i)+": "+rs(p)).join("\n"):"All tools are free right now.");return chips(menuList())}
+  if(k==="price"){const l=Object.entries(pub?.prices||{}).filter(([i,p])=>p>0&&i!=="mrp");say(l.length?l.map(([i,p])=>nameOf(i)+": "+rs(p)).join("\n"):"All tools are free right now.");return chips(menuList())}
   if(k==="shop"&&pub?.alerts){if(!ses){say("Please log in first.");return chips([["login","Log in"],["menu","Back"]])}say("Write your message for the shop.");chips([["menu","Back"]]);ask("msg","Your message");$("hin").inputMode="text";return}
   if(k==="shop"){say("You can message the shop here.");waButton("Message the shop on WhatsApp","https://wa.me/"+WA+"?text="+encodeURIComponent("Hello, I need help with ASP Card Studio."));return chips(menuList())}
   say(INFO[k]||"I did not understand. Tap a button below, or talk to the shop.");chips(menuList())}
@@ -4737,11 +4880,11 @@ var qrcode = function() {
   if(hstep==="msg"){ask("");try{await rpc("asp_message",{p_text:v});say("Your message is with the shop.")}catch(x){say(x.message)}return chips(menuList())}
   const digits=(v.match(/(\d[ -]?){12,}/)||[""])[0].replace(/\D/g,"");
   if((hstep==="amt"||hstep==="utr")&&!/\d/.test(v)){ask("");hutr="";const w=WORDS.find(([,r])=>r.test(v));return intent(w?w[0]:"")}
-  if(hstep==="amt"){const n=Number(v.replace(/[^\d.]/g,""));if(!(n>=1&&n<=100000))return say("Write only the amount, like 10.37");hamt=n;if(hutr)return send();say("Now write the 12-digit UTR number from your UPI app.");return ask("utr","12-digit UTR")}
+  if(hstep==="amt"){const n=Number(v.replace(/[^\d.]/g,""));if(!(n>=1&&n<=100000))return say("Write only the amount, like 10");hamt=n;if(hutr)return send();say("Now write the 12-digit UTR number from your UPI app.");return ask("utr","12-digit UTR")}
   if(hstep==="utr"){const u=v.replace(/\D/g,"");if(u.length!==12)return say("The UTR number has 12 digits. Please check and write it again.");hutr=u;return send()}
   if(digits.length===12){if(!ses){say("Please log in first, then send the UTR again.");return chips([["login","Log in"],["menu","Back"]])}
    hutr=digits;const rest=Number(((v.replace(/(\d[ -]?){12,}/," ").match(/\d+(\.\d{1,2})?/))||[0])[0]);
-   if(rest>=1){hamt=rest;return send()}say("How much did you pay? Write the amount, like 10.37");return ask("amt","Amount paid")}
+   if(rest>=1){hamt=rest;return send()}say("How much did you pay? Write the amount, like 10");return ask("amt","Amount paid")}
   const hit=WORDS.find(([,r])=>r.test(v));return intent(hit?hit[0]:"")}
  help.addEventListener("click",e=>{const k=e.target.closest("[data-h]")?.dataset.h;if(!k)return;
   if(k==="close")return closeHelp();
@@ -4840,7 +4983,7 @@ var qrcode = function() {
      <label>Largest single payment (\u20B9)<input id="adAmax" inputmode="numeric" value="${Number(data.a.auto_max)}"></label><label>Largest total in one day (\u20B9)<input id="adAday" inputmode="numeric" value="${Number(data.a.auto_day)}"></label>
      <p class="mut">The website cannot see your bank. A made-up number can pass. Match every "Auto" entry with your bank and press "Not received" for a false one.</p><button class="pri">Save auto approve</button></form>`:`<p class="mut">Run the new update file in Supabase to get auto approve and the stronger admin lock.</p>`}
     ${data.a?.auto_on?'<p class="awarn">Auto approve is ON: a made-up UTR can pass. Open Auto approve below, untick it and press Save.</p>':""}
-    <p class="mut">Match the amount, with its paise, and the time in your bank SMS before you press Approve.</p>
+    <p class="mut">Match the amount and the time in your bank SMS before you press Approve.</p>
     <div id="adReqs">${[...r].sort((a,b)=>(b.status==="pending")-(a.status==="pending")).map(x=>`<article data-r="${x.id}" class="${x.status}"><div class="aline"><span><b>${esc(x.name||x.email)}</b><small>${esc(nameOf(x.item))} &middot; ${when(x.at)}</small></span><em>${rs(x.amount)}</em></div><p class="autr">${/^SMS/.test(x.utr)?"<b>Confirmed by bank SMS</b>":`UTR <b>${esc(x.utr)}</b>`}</p>${x.status==="pending"?'<span class="aacts"><button type="button" class="pri" data-q="ok">Approve</button><button type="button" class="bad" data-q="no">Reject</button></span>':x.status==="ok"&&x.auto?'<p class="atag auto">Auto approved</p><span class="aacts"><button type="button" class="bad" data-q="fake">Not received</button></span>':`<p class="atag">${x.status==="ok"?"Approved":x.status==="fake"?"Money not received - account blocked":"Rejected"}</p>`}</article>`).join("")||empty("No payments yet","Customer payments will appear here.")}</div>`}
   if(tab==="users")h=(data.ib||[]).map(x=>`<div class="apanelbox inbox" data-m="${x.id}"><h3>${x.kind==="reset"?"Forgot password":"Message"}</h3><p><b>${esc(x.name||x.email)}</b><br><small>${x.uname?"ID: "+esc(x.uname)+" &middot; ":""}${esc(x.email)} &middot; ${when(x.at)}</small></p>${x.kind==="reset"?`<p>Mobile: <b>${esc(x.phone)}</b></p><p class="awarn">${x.uid?"Anyone can type another person's email. Give the password only if you know this customer and this number.":"No account has this email."}</p>`:`<p>${esc(x.body)}</p>`}<span class="aacts">${x.kind==="reset"&&x.uid?'<button type="button" class="pri" data-m-act="reset">Set new password</button>':""}<button type="button" data-m-act="done">Done</button></span></div>`).join("")+`<p class="mut">Only an account you make an owner here uses the tools free.</p><input id="adQ" type="search" placeholder="Search User ID, name or email" aria-label="Search users"><div id="adList">${u.map(x=>`<article data-id="${x.id}" data-s="${esc((x.name+" "+(x.uname||"")+" "+x.mobile+" "+x.email).toLowerCase())}"><div class="auser"><i>${initial(x)}</i><div><b>${esc(x.name||"(no name)")}</b>${x.free?" <em>Owner &middot; free</em>":""}${x.is_admin?" <em>Admin</em>":""}${x.blocked?' <em class="bad">Blocked</em>':""}${x.uname?`<small><b>ID: ${esc(x.uname)}</b></small>`:""}<small>${esc(x.email)}</small><small>Joined ${when(x.joined)}</small></div></div>
     <dl><div><dt>PAN taps</dt><dd>${x.pan}</dd></div><div><dt>Jobs</dt><dd>${x.jobs}</dd></div><div><dt>Total</dt><dd>${rs(x.total)}</dd></div><div><dt>Paid</dt><dd>${rs(x.paid)}</dd></div><div><dt>Due</dt><dd class="due2">${rs(x.total-x.paid)}</dd></div></dl>
@@ -4861,7 +5004,7 @@ var qrcode = function() {
      <input id="alPh" inputmode="numeric" autocomplete="off" placeholder="Your WhatsApp number" value="${esc(data.al.phone)}" aria-label="WhatsApp number"><input id="alKey" type="password" autocomplete="off" placeholder="${data.al.wa?"Key saved (leave empty to keep)":"CallMeBot API key"}" aria-label="CallMeBot API key">
      <button class="pri">Save alerts</button>${data.al.tg||data.al.wa?'<button type="button" data-al="test">Send test alert</button><button type="button" class="bad" data-al="off">Turn off alerts</button>':""}</form>`;
   if(tab==="log")h=e.length?`<div class="atable"><table><thead><tr><th>When</th><th>Who</th><th>What</th><th>Price</th></tr></thead><tbody>${e.map(x=>`<tr><td data-h="When">${when(x.at)}</td><td data-h="Who">${x.name||x.mobile?esc(x.name)+"<small>"+esc(x.mobile)+"</small>":"Visitor (not logged in)"}</td><td data-h="What">${esc(what(x))}</td><td data-h="Price">${x.kind==="pan"?"-":rs(x.price)}</td></tr>`).join("")}</tbody></table></div>`:empty("Nothing yet","PAN taps and finished jobs will show here.");
-  if(tab==="price")h=`<p class="mut">Price in rupees. 0 means free.</p><div class="arow"><input id="adAll" type="number" min="0" inputmode="numeric" placeholder="One price" aria-label="One price for all card tools"><button type="button" data-x="cards">Put on all card tools</button></div><div id="adPr">${allItems().map(([i,n])=>`<label><span>${esc(n)}</span><b>&#8377;</b><input type="number" min="0" max="100000" inputmode="numeric" data-i="${esc(i)}" value="${Number(pub?.prices?.[i]||0)}"></label>`).join("")}</div><button type="button" class="pri asave" data-x="save">Save prices</button>`;
+  if(tab==="price")h=`<p class="mut">Price in rupees. 0 means free.</p><div class="arow"><input id="adAll" type="number" min="0" inputmode="numeric" placeholder="One price" aria-label="One price for all card tools"><button type="button" data-x="cards">Put on all card tools</button></div><div id="adPr"><label><span>Regular price shown crossed out (0 = hide)</span><b>&#8377;</b><input type="number" min="0" max="100000" inputmode="numeric" data-i="mrp" value="${mrpOf()}"></label>${allItems().map(([i,n])=>`<label><span>${esc(n)}</span><b>&#8377;</b><input type="number" min="0" max="100000" inputmode="numeric" data-i="${esc(i)}" value="${Number(pub?.prices?.[i]||0)}"></label>`).join("")}</div><button type="button" class="pri asave" data-x="save">Save prices</button>`;
   const y=adm.querySelector(".amain")?.dataset.tab===tab?adm.querySelector(".amain").scrollTop:0;
   const before=adm.querySelector(".amain")?.dataset.tab;adm.innerHTML=shell(h);const main=adm.querySelector(".amain");main.dataset.tab=tab;fold();main.scrollTop=y;if(before!==tab)enter(main);
   const f=$("adUpi");if(f)f.onsubmit=e=>{e.preventDefault();const acc=$("adAcc").value.replace(/\s/g,""),ifsc=$("adIfsc").value.replace(/\s/g,"").toUpperCase();
@@ -5044,5 +5187,5 @@ addEventListener('pointerdown',e=>{const b=e.target.closest('.tpage button:not(:
  const r=b.getBoundingClientRect(),s=document.createElement('span');s.className='trip';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.append(s);setTimeout(()=>s.remove(),550)},{passive:true});
 })();
 </script>
-<script>window.ASP_VERSION="c91e1ecfe3"</script></body>
+<script>window.ASP_VERSION="cbc0be8aa7"</script></body>
 </html>
