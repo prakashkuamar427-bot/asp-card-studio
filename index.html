@@ -716,6 +716,29 @@ header #helpbtn{animation:none;background:linear-gradient(135deg,#17245f,#33459f
 #fpE{margin:0;color:#c62828;font-weight:700;font-size:.85rem}#fpE:empty{display:none}
 @keyframes fpin{from{opacity:0;transform:translateY(26px) scale(.96)}}@keyframes fprise{from{opacity:0;transform:translateY(12px)}}@keyframes fpturn{to{transform:rotate(360deg)}}@keyframes fpbob{50%{transform:translateY(-4px)}}@keyframes fpdraw{from{stroke-dashoffset:90}}
 @media (prefers-reduced-motion:reduce){#afp *,#ahelp .hav *{animation:none!important;transition:none!important}}
+/* header: account and balance */
+header #acct,header #bal{display:inline-flex;align-items:center;justify-content:center;gap:6px;max-width:none;flex:none;font-weight:700;border-radius:999px;white-space:nowrap}
+#acct svg,#bal svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+header #bal{background:linear-gradient(135deg,#0b6b3f,#16a36a);color:#fff;border:1px solid #d4a83f90}header #bal.due{background:linear-gradient(135deg,#9a3412,#ea580c)}#bal[hidden]{display:none!important}
+#bal .coin{fill:#ffd76a;stroke:#ffd76a;animation:coin 2.4s ease-in-out infinite}#bal.flash{animation:balflash .9s ease}@keyframes coin{50%{opacity:.35}}@keyframes balflash{30%{transform:scale(1.12);box-shadow:0 0 0 6px #22c55e55}}
+@media(max-width:420px){header #acct span{display:none}header #acct{min-width:40px;padding:0 9px}header #bal{padding:0 9px;font-size:.8rem}}
+/* my account page */
+#amine.full{background:linear-gradient(180deg,#111a56 0,#263a9e 190px,var(--bg,#f2f3fb) 190px);padding:0;justify-content:center;animation:accin .25s ease-out}
+.acc{width:100%;max-width:460px;margin:0 auto auto;box-sizing:border-box;padding:calc(12px + env(safe-area-inset-top)) 16px 28px;display:grid;gap:12px;color:var(--ink,#131a33)}
+.acc-top{display:flex;align-items:center;gap:12px;color:#fff;font-size:1.1rem}.acc-back{min-height:42px;padding:0 16px;border-radius:99px;border:1.5px solid #ffffff55;background:#ffffff1a;color:#fff;font-weight:700}
+.acc-card{background:var(--card,#fff);border:1px solid var(--line,#e1e4f2);border-radius:20px;padding:14px 16px;box-shadow:0 10px 28px -16px #0b1240aa;animation:accup .35s cubic-bezier(.16,1,.3,1) backwards;min-width:0}
+.acc-card:nth-of-type(3){animation-delay:.05s}.acc-card:nth-of-type(4){animation-delay:.1s}
+.acc-me{display:grid;justify-items:center;gap:8px;text-align:center}.acc-me h2{margin:0;overflow-wrap:anywhere}
+.acc-av{position:relative;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#1c2a78,#6d3fd1);color:#fff;font:800 2rem/1 Arial,sans-serif;font-style:normal}
+.acc-av::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #d4a83f55;border-top-color:#d4a83f;animation:accturn 4s linear infinite}
+.acc-bal{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#0b6b3f,#16a36a);color:#fff;border:0;position:relative}.acc-bal svg{width:38px;height:38px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.acc-bal .coin{fill:#ffd76a;stroke:#ffd76a}
+.acc-bal small{display:block;opacity:.9}.acc-bal strong{font-size:1.9rem}.acc-bal u{position:absolute;top:14px;right:14px;width:10px;height:10px;border-radius:50%;background:#b7f7c9;animation:coin 1.8s ease-in-out infinite}.acc-bal.look{animation:accup .35s backwards,balflash 1s .3s}
+.acc-note{margin:0;padding:10px 14px;border-radius:14px;background:#fff3c4;color:#5c3b00;font-weight:700;font-size:.85rem}
+.acc-row{display:flex;align-items:center;gap:10px;padding:7px 0;min-width:0}.acc-row+.acc-row{border-top:1px solid var(--line,#e1e4f2)}.acc-row small{flex:none;width:62px;opacity:.65;font-weight:700}.acc-row span{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:700}.acc-row button{flex:none;min-height:36px;padding:0 12px;border-radius:10px}
+.acc-do{display:grid;gap:8px}.acc-do button{min-height:48px;border-radius:14px;font-weight:700;text-align:left;padding:0 14px}.acc-do label{display:grid;gap:5px;font-weight:700;font-size:.85rem}.acc-do select{min-height:48px;border-radius:14px;padding:0 10px;width:100%}
+.acc-out{min-height:48px;border-radius:99px;border:1.5px solid #dc262666;color:#c62828;background:var(--card,#fff);font-weight:800}
+@keyframes accin{from{opacity:0}}@keyframes accup{from{opacity:0;transform:translateY(16px)}}@keyframes accturn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#amine.full,.acc *,.acc-av::after,#bal,#bal *{animation:none!important}}
 </style>
 <style>
 .tpage .thero{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;margin:0 0 14px;padding:16px;border-radius:20px;color:#fff;background:linear-gradient(120deg,var(--t1),var(--t2),var(--t1));background-size:220% 100%;box-shadow:0 10px 26px -10px var(--t2);animation:thin .5s cubic-bezier(.2,.8,.2,1) backwards,tflow 9s ease-in-out infinite}
@@ -4597,6 +4620,112 @@ var qrcode = function() {
 }));
 
 
+// ===== website language (English by default) =====
+const LANGS={en:"English",hi:"हिन्दी",bn:"বাংলা",mr:"मराठी",gu:"ગુજરાતી",pa:"ਪੰਜਾਬੀ",ur:"اردو",ta:"தமிழ்",te:"తెలుగు"};
+const LORDER=["hi","bn","mr","gu","pa","ur","ta","te"];
+// English | hi | bn | mr | gu | pa | ur | ta | te   (main menu, buttons and account page)
+const LCORE=`Dashboard|डैशबोर्ड|ড্যাশবোর্ড|डॅशबोर्ड|ડેશબોર્ડ|ਡੈਸ਼ਬੋਰਡ|ڈیش بورڈ|முகப்புப் பலகை|డాష్‌బోర్డ్
+All Cards|सभी कार्ड|সব কার্ড|सर्व कार्ड|બધા કાર્ડ|ਸਾਰੇ ਕਾਰਡ|تمام کارڈ|அனைத்து அட்டைகள்|అన్ని కార్డులు
+SERVICES|सेवाएँ|পরিষেবা|सेवा|સેવાઓ|ਸੇਵਾਵਾਂ|خدمات|சேவைகள்|సేవలు
+SHOP|दुकान|দোকান|दुकान|દુકાન|ਦੁਕਾਨ|دکان|கடை|దుకాణం
+Print Any File|कोई भी फ़ाइल प्रिंट करें|যেকোনো ফাইল প্রিন্ট করুন|कोणतीही फाइल प्रिंट करा|કોઈપણ ફાઇલ પ્રિન્ટ કરો|ਕੋਈ ਵੀ ਫ਼ਾਈਲ ਪ੍ਰਿੰਟ ਕਰੋ|کوئی بھی فائل پرنٹ کریں|எந்தக் கோப்பையும் அச்சிடு|ఏ ఫైల్ అయినా ప్రింట్ చేయండి
+Passport Size Photo|पासपोर्ट साइज़ फ़ोटो|পাসপোর্ট সাইজ ছবি|पासपोर्ट साइज फोटो|પાસપોર્ટ સાઇઝ ફોટો|ਪਾਸਪੋਰਟ ਸਾਈਜ਼ ਫ਼ੋਟੋ|پاسپورٹ سائز فوٹو|பாஸ்போர்ட் அளவு படம்|పాస్‌పోర్ట్ సైజ్ ఫోటో
+Passport Photo|पासपोर्ट फ़ोटो|পাসপোর্ট ছবি|पासपोर्ट फोटो|પાસપોર્ટ ફોટો|ਪਾਸਪੋਰਟ ਫ਼ੋਟੋ|پاسپورٹ فوٹو|பாஸ்போர்ட் படம்|పాస్‌పోర్ట్ ఫోటో
+Background Remover|बैकग्राउंड हटाएँ|ব্যাকগ্রাউন্ড সরান|बॅकग्राउंड काढा|બેકગ્રાઉન્ડ હટાવો|ਬੈਕਗ੍ਰਾਊਂਡ ਹਟਾਓ|پس منظر ہٹائیں|பின்னணி நீக்கி|బ్యాక్‌గ్రౌండ్ తొలగింపు
+Photo & Sign Resizer|फ़ोटो और साइन का साइज़ बदलें|ছবি ও সই রিসাইজ|फोटो आणि सही रिसाइझ|ફોટો અને સહી રિસાઇઝ|ਫ਼ੋਟੋ ਤੇ ਦਸਤਖ਼ਤ ਰੀਸਾਈਜ਼|فوٹو اور دستخط کا سائز|படம், கையொப்ப அளவு|ఫోటో, సంతకం సైజు
+Image to PDF|फ़ोटो से PDF|ছবি থেকে PDF|फोटोवरून PDF|ફોટોથી PDF|ਫ਼ੋਟੋ ਤੋਂ PDF|تصویر سے PDF|படத்திலிருந்து PDF|ఫోటో నుండి PDF
+Resume Maker|रिज़्यूमे बनाएँ|রেজিউমে তৈরি|रेझ्युमे तयार करा|રિઝ્યુમે બનાવો|ਰਿਜ਼ਿਊਮੇ ਬਣਾਓ|ریزیومے بنائیں|சுயவிவரம் உருவாக்கி|రెజ్యూమే తయారీ
+ID Card Maker|पहचान पत्र बनाएँ|আইডি কার্ড তৈরি|ओळखपत्र तयार करा|ઓળખ કાર્ડ બનાવો|ਪਛਾਣ ਪੱਤਰ ਬਣਾਓ|شناختی کارڈ بنائیں|அடையாள அட்டை உருவாக்கி|ఐడి కార్డు తయారీ
+Daily Cash Book|रोज़ का हिसाब|দৈনিক হিসাব খাতা|रोजचा हिशेब|રોજનો હિસાબ|ਰੋਜ਼ ਦਾ ਹਿਸਾਬ|روزانہ حساب|தினசரி கணக்கு|రోజువారీ లెక్కలు
+Crop History|पुराना रिकॉर्ड|পুরোনো রেকর্ড|जुनी नोंद|જૂનો રેકોર્ડ|ਪੁਰਾਣਾ ਰਿਕਾਰਡ|پرانا ریکارڈ|பழைய பதிவு|పాత రికార్డు
+PVC Printing|PVC प्रिंटिंग|PVC প্রিন্টিং|PVC प्रिंटिंग|PVC પ્રિન્ટિંગ|PVC ਪ੍ਰਿੰਟਿੰਗ|PVC پرنٹنگ|PVC அச்சு|PVC ప్రింటింగ్
+Choose your state|अपना राज्य चुनें|আপনার রাজ্য বাছুন|तुमचे राज्य निवडा|તમારું રાજ્ય પસંદ કરો|ਆਪਣਾ ਰਾਜ ਚੁਣੋ|اپنی ریاست منتخب کریں|உங்கள் மாநிலத்தைத் தேர்ந்தெடுக்கவும்|మీ రాష్ట్రాన్ని ఎంచుకోండి
+Your state|आपका राज्य|আপনার রাজ্য|तुमचे राज्य|તમારું રાજ્ય|ਤੁਹਾਡਾ ਰਾਜ|آپ کی ریاست|உங்கள் மாநிலம்|మీ రాష్ట్రం
+Create card|कार्ड बनाएँ|কার্ড তৈরি করুন|कार्ड तयार करा|કાર્ડ બનાવો|ਕਾਰਡ ਬਣਾਓ|کارڈ بنائیں|அட்டை உருவாக்கு|కార్డు తయారు చేయండి
+Choose file|फ़ाइल चुनें|ফাইল বাছুন|फाइल निवडा|ફાઇલ પસંદ કરો|ਫ਼ਾਈਲ ਚੁਣੋ|فائل منتخب کریں|கோப்பைத் தேர்ந்தெடு|ఫైల్ ఎంచుకోండి
+Choose photo|फ़ोटो चुनें|ছবি বাছুন|फोटो निवडा|ફોટો પસંદ કરો|ਫ਼ੋਟੋ ਚੁਣੋ|تصویر منتخب کریں|படத்தைத் தேர்ந்தெடு|ఫోటో ఎంచుకోండి
+Choose a photo|फ़ोटो चुनें|ছবি বাছুন|फोटो निवडा|ફોટો પસંદ કરો|ਫ਼ੋਟੋ ਚੁਣੋ|تصویر منتخب کریں|படத்தைத் தேர்ந்தெடு|ఫోటో ఎంచుకోండి
+Print|प्रिंट करें|প্রিন্ট|प्रिंट|પ્રિન્ટ|ਪ੍ਰਿੰਟ|پرنٹ|அச்சிடு|ప్రింట్
+↓ Download PDF|↓ PDF डाउनलोड करें|↓ PDF ডাউনলোড|↓ PDF डाउनलोड|↓ PDF ડાઉનલોડ|↓ PDF ਡਾਊਨਲੋਡ|↓ PDF ڈاؤن لوڈ|↓ PDF பதிவிறக்கு|↓ PDF డౌన్‌లోడ్
+Add to sheet|शीट में जोड़ें|শিটে যোগ করুন|शीटमध्ये जोडा|શીટમાં ઉમેરો|ਸ਼ੀਟ ਵਿੱਚ ਜੋੜੋ|شیٹ میں شامل کریں|தாளில் சேர்|షీట్‌కు చేర్చండి
+Log in|लॉग इन|লগ ইন|लॉग इन|લોગ ઇન|ਲੌਗ ਇਨ|لاگ ان|உள்நுழை|లాగిన్
+Log out|लॉग आउट|লগ আউট|लॉग आउट|લોગ આઉટ|ਲੌਗ ਆਊਟ|لاگ آؤٹ|வெளியேறு|లాగ్ అవుట్
+Account|खाता|অ্যাকাউন্ট|खाते|ખાતું|ਖਾਤਾ|اکاؤنٹ|கணக்கு|ఖాతా
+Support|सहायता|সহায়তা|मदत|મદદ|ਮਦਦ|مدد|உதவி|సహాయం
+My account|मेरा खाता|আমার অ্যাকাউন্ট|माझे खाते|મારું ખાતું|ਮੇਰਾ ਖਾਤਾ|میرا اکاؤنٹ|என் கணக்கு|నా ఖాతా
+Balance|बैलेंस|ব্যালেন্স|शिल्लक|બેલેન્સ|ਬਕਾਇਆ|بیلنس|இருப்பு|బ్యాలెన్స్
+Your balance|आपका बैलेंस|আপনার ব্যালেন্স|तुमची शिल्लक|તમારું બેલેન્સ|ਤੁਹਾਡਾ ਬਕਾਇਆ|آپ کا بیلنس|உங்கள் இருப்பு|మీ బ్యాలెన్స్
+Amount to pay|देने की राशि|বাকি টাকা|देय रक्कम|ચૂકવવાની રકમ|ਦੇਣ ਵਾਲੀ ਰਕਮ|ادا کرنے کی رقم|செலுத்த வேண்டியது|చెల్లించవలసినది
+Owner account: free use|मालिक खाता: मुफ़्त इस्तेमाल|মালিকের অ্যাকাউন্ট: বিনামূল্যে|मालक खाते: मोफत वापर|માલિક ખાતું: મફત|ਮਾਲਕ ਖਾਤਾ: ਮੁਫ਼ਤ|مالک کا اکاؤنٹ: مفت|உரிமையாளர் கணக்கு: இலவசம்|యజమాని ఖాతా: ఉచితం
+Gmail|जीमेल|জিমেইল|जीमेल|જીમેલ|ਜੀਮੇਲ|جی میل|ஜிமெயில்|జీమెయిల్
+User ID|यूज़र आईडी|ইউজার আইডি|युझर आयडी|યુઝર આઈડી|ਯੂਜ਼ਰ ਆਈਡੀ|یوزر آئی ڈی|பயனர் ஐடி|యూజర్ ఐడి
+Copy|कॉपी|কপি|कॉपी|કૉપિ|ਕਾਪੀ|کاپی|நகலெடு|కాపీ
+Change password|पासवर्ड बदलें|পাসওয়ার্ড বদলান|पासवर्ड बदला|પાસવર્ડ બદલો|ਪਾਸਵਰਡ ਬਦਲੋ|پاس ورڈ بدلیں|கடவுச்சொல்லை மாற்று|పాస్‌వర్డ్ మార్చండి
+Forgot password|पासवर्ड भूल गए|পাসওয়ার্ড ভুলে গেছেন|पासवर्ड विसरलात|પાસવર્ડ ભૂલી ગયા|ਪਾਸਵਰਡ ਭੁੱਲ ਗਏ|پاس ورڈ بھول گئے|கடவுச்சொல் மறந்ததா|పాస్‌వర్డ్ మర్చిపోయారా
+Website language|वेबसाइट की भाषा|ওয়েবসাইটের ভাষা|वेबसाइटची भाषा|વેબસાઇટની ભાષા|ਵੈੱਬਸਾਈਟ ਦੀ ਭਾਸ਼ਾ|ویب سائٹ کی زبان|இணையதள மொழி|వెబ్‌సైట్ భాష
+Back|वापस|ফিরে যান|मागे|પાછા|ਵਾਪਸ|واپس|பின்செல்|వెనుకకు`;
+// Hindi only: the rest of the words on the tool pages
+const LHI={"Home":"होम","Cards":"कार्ड","Passport":"पासपोर्ट","Menu":"मेन्यू","Dark / Light":"गहरा / हल्का","Send":"भेजें","Payment and tool support":"भुगतान और टूल सहायता","Crop, enhance and print every card from one place. Your files never leave your device.":"हर कार्ड एक ही जगह से काटें, सुधारें और प्रिंट करें। आपकी फ़ाइलें आपके डिवाइस से बाहर नहीं जातीं।","Crop, enhance and print every card from one place. Your files never leave this computer.":"हर कार्ड एक ही जगह से काटें, सुधारें और प्रिंट करें। आपकी फ़ाइलें इस कंप्यूटर से बाहर नहीं जातीं।","ID Cards":"पहचान पत्र","Good morning":"सुप्रभात","Good afternoon":"नमस्ते","Good evening":"शुभ संध्या","Cards today":"आज के कार्ड","Total cards":"कुल कार्ड","Cards in sheet":"शीट में कार्ड","Earnings today":"आज की कमाई","Cyber cafe services":"साइबर कैफ़े सेवाएँ","Photos and PDF":"फ़ोटो और PDF","Any paper, any quantity":"कोई भी पेपर, कितनी भी फ़ोटो","Finds and removes by itself":"अपने आप पहचान कर हटाता है","ID Card Cutter":"कार्ड कटर","Choose state and card":"राज्य और कार्ड चुनें","Exact pixels and KB":"सही पिक्सेल और KB","Many images, one PDF":"कई फ़ोटो, एक PDF","Print ready":"प्रिंट के लिए तैयार","School, staff, member":"स्कूल, स्टाफ़, सदस्य","Print your sheet":"अपनी शीट प्रिंट करें","Track your earnings":"कमाई का हिसाब रखें","All ID card tools":"सभी कार्ड टूल","Selected":"चुना हुआ","Pick a card tool for your state.":"अपने राज्य का कार्ड टूल चुनें।","Auto crop":"अपने आप कटाई","Use Tool →":"इस्तेमाल करें →","← All tools":"← सभी टूल","Upload the card file. It is cut and placed automatically.":"कार्ड की फ़ाइल डालें। वह अपने आप कटकर सही जगह लग जाएगी।","Auto detect":"अपने आप पहचान","Stays on this device":"फ़ाइल इसी डिवाइस में रहती है","Drop PDF or photos here":"PDF या फ़ोटो यहाँ डालें","PDF password (if any)":"PDF पासवर्ड (अगर हो)","Background":"बैकग्राउंड","Card type":"कार्ड का प्रकार","Card quality":"कार्ड की क्वालिटी","Front and Back":"आगे और पीछे","↻ Rotate":"↻ घुमाएँ","Brightness":"रोशनी","Contrast":"कंट्रास्ट","Sharpness":"साफ़पन","Colour":"रंग","Reset all":"सब पहले जैसा","Copies":"कितनी कॉपी","Front image":"आगे की फ़ोटो","Back image":"पीछे की फ़ोटो","Clear sheet":"शीट खाली करें","Passport Photo Studio":"पासपोर्ट फ़ोटो स्टूडियो","New background":"नया बैकग्राउंड","Print sheet":"प्रिंट शीट","Photo":"फ़ोटो","Customer photo (drop here or click)":"ग्राहक की फ़ोटो डालें","Zoom":"ज़ूम","Background colour":"बैकग्राउंड का रंग","Original":"असली","Any colour":"कोई भी रंग","✨ Improve Quality":"✨ क्वालिटी सुधारें","Thin border":"पतला बॉर्डर","How many photos do you need?":"कितनी फ़ोटो चाहिए?","Full page":"पूरा पेज","Photo size":"फ़ोटो का साइज़","Paper":"काग़ज़","Original size":"असली साइज़","Browse files":"फ़ाइल खोजें","Exact pixels":"सही पिक्सेल","Resize":"साइज़ बदलें","Result":"नतीजा","Nothing yet":"अभी कुछ नहीं","Clear":"हटाएँ","Choose images":"फ़ोटो चुनें","Fill the details and print a clean resume.":"जानकारी भरें और साफ़ रिज़्यूमे प्रिंट करें।","Template":"डिज़ाइन","Font":"लिखावट","Text size":"अक्षर का साइज़","Photo shape":"फ़ोटो का आकार","Print / Save as PDF":"प्रिंट करें / PDF बनाएँ","New customer (clear form)":"नया ग्राहक (फ़ॉर्म खाली करें)","Main colour":"मुख्य रंग","Second colour":"दूसरा रंग","Card for":"किसका कार्ड","Date of birth":"जन्म तारीख़","Valid till":"कब तक मान्य","Signature":"हस्ताक्षर","Organisation logo":"संस्था का लोगो","Time":"समय","Tool":"टूल","No history yet":"अभी कोई रिकॉर्ड नहीं","Service":"सेवा","Amount (₹)":"राशि (₹)","Paid by":"भुगतान का तरीक़ा","Add entry":"जोड़ें","Today total":"आज का कुल","Apply PAN Card":"पैन कार्ड बनवाएँ","Crop":"कटर","Search any tool (Ctrl+K)":"टूल खोजें (Ctrl+K)","Search any tool":"टूल खोजें"};
+let siteLang="en";try{const l=localStorage.getItem("aspLang");if(LANGS[l])siteLang=l}catch{}
+const setLang=l=>{try{localStorage.setItem("aspLang",l)}catch{}location.reload()};
+(()=>{if(siteLang==="en")return;const col=LORDER.indexOf(siteLang)+1,map=new Map(LCORE.split("\n").map(r=>r.split("|")).map(r=>[r[0],r[col]]));
+ if(siteLang==="hi")for(const k in LHI)map.set(k,LHI[k]);
+ // customer names, resume, ID card and chat text are never touched
+ const SKIP="script,style,textarea,#cv,#hlog,#apanel,.uid,.acc-v,article.tc .tb b";
+ const node=n=>{const e=n.parentElement;if(!e||e.closest(SKIP))return;const t=n.nodeValue,k=t.trim(),v=k&&map.get(k);if(!v||v===k)return;if(e.closest("#services"))e.dataset.en=k;n.nodeValue=t.replace(k,v)};
+ const walk=r=>{if(r.nodeType===3)return node(r);if(r.nodeType!==1)return;for(const i of r.matches("input[placeholder]")?[r]:r.querySelectorAll("input[placeholder]")){const v=map.get(i.placeholder);if(v)i.placeholder=v}
+  const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())node(n)};
+ const start=()=>{document.documentElement.lang=siteLang;walk(document.body);new MutationObserver(l=>{for(const m of l)m.type==="characterData"?node(m.target):m.addedNodes.forEach(walk)}).observe(document.body,{subtree:true,childList:true,characterData:true})};
+ document.readyState==="loading"?addEventListener("DOMContentLoaded",start):start()})();
+
+// ===== the support chat answers in the customer's language =====
+const chatLangOf=t=>{if(/[\u0900-\u097F]/.test(t))return "hi";if(/\b(hindi|bhojpuri)\b|english (nahi?|na) /i.test(t))return "hi";if(/\bhinglish\b/i.test(t))return "hl";if(/\b(english|angrezi) *(mein|me|please)?\b/i.test(t))return "en";
+ if(/\b(hai|hain|kya|kaise|kese|mujhe|mera|meri|nahi|nhi|karu|karun|karna|hamra|hamar|batao|bataiye|chahiye|paisa|paise|kitna|bhai|ji|kab|kyu|kyun|gaya|gya|banwan|banana|hua)\b/i.test(t))return "hl";
+ return /[a-z]{3}/i.test(t)?"en":""};
+const LANGREQ=/^(?=.{0,90}$).*(\b(hindi|english|angrezi|hinglish|bhojpuri)\b.*\b(baat|bol|bolo|likh|samjha|batao|me|mein|please|speak|talk|reply)|\b(speak|talk|reply) in (hindi|english|hinglish)\b|english (nahi?|na) (aata|aati|aawe|awe|aqawe|samajh)|हिंदी|हिन्दी)/i;
+// English text : [Hindi, Hinglish]
+const CHATBOT={"Hello! How can I help you? Tap a button or type your question.":["नमस्ते जी! मैं आपकी क्या मदद करूँ? नीचे बटन दबाएँ या अपना सवाल लिखें।","Namaste ji! Main aapki kya madad karun? Neeche button dabayein ya apna sawaal likhein."],
+"Hello! Did you forget your User ID or password? Tap a button and I will help.":["नमस्ते जी! क्या आप यूज़र आईडी या पासवर्ड भूल गए हैं? बटन दबाएँ, मैं मदद करूँगा।","Namaste ji! User ID ya password bhool gaye? Button dabayein, main madad karta hoon."],
+"Choose your tool and press its button. A QR code opens. Pay exactly the amount shown. Then write the 12-digit UTR from your UPI app and press send.":["जी, पहले अपना टूल खोलकर उसका बटन दबाएँ। QR कोड खुलेगा। जितनी राशि लिखी है उतनी ही भेजें। फिर UPI ऐप से 12 अंकों का UTR लिखकर भेज दें।","Ji, pehle apna tool kholkar uska button dabayein. QR code khulega. Jitni raashi likhi hai utni hi bhejein. Phir UPI app se 12 ank ka UTR likhkar bhej dein."],
+"Open All Cards, choose the card, add the PDF or photos of your own card, then press Create card. Download or print from the right side.":["जी ज़रूर। 'All Cards' खोलें, अपना कार्ड चुनें, अपने कार्ड की PDF या फ़ोटो डालें और 'Create card' दबाएँ। फिर वहीं से डाउनलोड या प्रिंट कर लें।","Ji zaroor. 'All Cards' kholein, apna card chunein, apne card ki PDF ya photo daalein aur 'Create card' dabayein. Phir wahin se download ya print kar lein."],
+"Open Passport Size Photo, add a photo, choose the paper and how many you want. To change only the background, use Background Remover.":["जी, 'Passport Size Photo' खोलें, फ़ोटो डालें, काग़ज़ और गिनती चुनें। सिर्फ़ बैकग्राउंड बदलना हो तो 'Background Remover' खोलें।","Ji, 'Passport Size Photo' kholein, photo daalein, paper aur ginti chunein. Sirf background badalna ho to 'Background Remover' kholein."],
+"After your tool is ready, press the PDF button to save it or the Print button to print. If it asks for payment, pay first; after approval press the button again.":["जी, काम तैयार होने पर सेव करने के लिए PDF बटन और छापने के लिए Print बटन दबाएँ। भुगतान माँगे तो पहले भुगतान करें, मंज़ूरी के बाद बटन फिर दबाएँ।","Ji, kaam taiyar hone par save ke liye PDF button aur chhapne ke liye Print button dabayein. Payment maange to pehle payment karein, approve hone ke baad button phir dabayein."],
+"This is the shop's automatic support desk. The shop owner checks payments himself.":["यह दुकान की अपने आप जवाब देने वाली सहायता है। भुगतान दुकान के मालिक खुद जाँचते हैं।","Yeh dukaan ka automatic support desk hai. Payment dukaan ke maalik khud check karte hain."],
+"Hello! Ask me about payment, prices, cards, photos or printing.":["नमस्ते जी! भुगतान, दाम, कार्ड, फ़ोटो या प्रिंट के बारे में पूछें।","Namaste ji! Payment, daam, card, photo ya print ke baare mein poochhein."],
+"I did not understand. Tap a button below, or talk to the shop.":["माफ़ कीजिए, मैं समझ नहीं पाया। नीचे कोई बटन दबाएँ या दुकान से बात करें।","Maaf kijiye, main samajh nahi paaya. Neeche koi button dabayein ya dukaan se baat karein."],
+"What else can I help with?":["जी, और क्या मदद करूँ?","Ji, aur kya madad karun?"],
+"Write your message for the shop.":["जी, दुकान के लिए अपना संदेश लिखें।","Ji, dukaan ke liye apna message likhein."],
+"Your message is with the shop.":["आपका संदेश दुकान तक पहुँच गया है।","Aapka message dukaan tak pahunch gaya hai."],
+"You can message the shop here.":["आप यहाँ से दुकान को संदेश भेज सकते हैं।","Aap yahan se dukaan ko message bhej sakte hain."],
+"Please log in first.":["कृपया पहले लॉग इन करें।","Kripya pehle login karein."],
+"Please log in first, then open Support again.":["कृपया पहले लॉग इन करें, फिर Support दोबारा खोलें।","Kripya pehle login karein, phir Support dobara kholein."],
+"Please log in first, then send the UTR again.":["कृपया पहले लॉग इन करें, फिर UTR दोबारा भेजें।","Kripya pehle login karein, phir UTR dobara bhejein."],
+"How much did you pay? Write the amount, like 10":["आपने कितने रुपये भेजे? राशि लिखें, जैसे 10","Aapne kitne rupaye bheje? Raashi likhein, jaise 10"],
+"Write only the amount, like 10":["सिर्फ़ राशि लिखें, जैसे 10","Sirf raashi likhein, jaise 10"],
+"Now write the 12-digit UTR number from your UPI app.":["अब UPI ऐप से 12 अंकों का UTR नंबर लिखें।","Ab UPI app se 12 ank ka UTR number likhein."],
+"The UTR number has 12 digits. Please check and write it again.":["UTR नंबर 12 अंकों का होता है। जाँचकर दोबारा लिखें।","UTR number 12 ank ka hota hai. Check karke dobara likhein."],
+"Your complaint is saved.":["आपकी शिकायत दर्ज हो गई है।","Aapki shikayat darj ho gayi hai."],
+"Your payment details are with the shop. When it is approved I will tell you here.":["आपके भुगतान की जानकारी दुकान के पास पहुँच गई है। मंज़ूरी होते ही मैं यहीं बता दूँगा।","Aapki payment ki jaankari dukaan ke paas pahunch gayi hai. Approve hote hi main yahin bata dunga."],
+"Tap the green button and press send in WhatsApp. When the shop approves, I will tell you here.":["हरा बटन दबाकर WhatsApp में Send करें। दुकान की मंज़ूरी होते ही मैं यहाँ बता दूँगा।","Hara button dabakar WhatsApp mein Send karein. Dukaan approve karte hi main yahan bata dunga."],
+"The shop could not find this payment. Check the UTR number and try again.":["दुकान को यह भुगतान नहीं मिला। UTR नंबर जाँचकर दोबारा कोशिश करें।","Dukaan ko yeh payment nahi mila. UTR number check karke dobara koshish karein."],
+"All tools are free right now.":["जी, अभी सभी टूल मुफ़्त हैं।","Ji, abhi saare tool free hain."],
+"I will find your User ID. Write your name, the same as in your account.":["जी, मैं आपकी यूज़र आईडी ढूँढता हूँ। अपना नाम लिखें, जैसा खाते में है।","Ji, main aapki User ID dhoondhta hoon. Apna naam likhein, jaisa account mein hai."],
+"Write your full name.":["अपना पूरा नाम लिखें।","Apna poora naam likhein."],
+"Now write the email of your account.":["अब अपने खाते का ईमेल लिखें।","Ab apne account ka email likhein."],
+"That does not look like an email. Please write it again.":["यह ईमेल सही नहीं लग रहा। दोबारा लिखें।","Yeh email sahi nahi lag raha. Dobara likhein."],
+"Tap Create account and fill your name, email and a password. Your User ID is made from your name.":["'Create account' दबाकर नाम, ईमेल और पासवर्ड भरें। यूज़र आईडी आपके नाम से बनेगी।","'Create account' dabakar naam, email aur password bharein. User ID aapke naam se banegi."],
+"No account has this name with this email. Check the spelling and try again.":["इस नाम और ईमेल का कोई खाता नहीं मिला। वर्तनी जाँचकर दोबारा कोशिश करें।","Is naam aur email ka koi account nahi mila. Spelling check karke dobara koshish karein."],
+"Sure, I will reply in English.":["Sure, I will reply in English.","Sure, I will reply in English."],
+"Ji zaroor":["जी ज़रूर, अब मैं हिंदी में बात करूँगा। बताइए, क्या मदद करूँ?","Ji zaroor, ab main Hinglish mein baat karunga. Bataiye, kya madad karun?"],
+"I paid but nothing happened":["पैसे भेजे पर काम नहीं हुआ","Paise bheje par kaam nahi hua"],"My payment status":["मेरे भुगतान की स्थिति","Mere payment ka status"],"Prices":["दाम","Daam"],"How do I pay?":["भुगतान कैसे करूँ?","Payment kaise karun?"],"How do I make a card?":["कार्ड कैसे बनाऊँ?","Card kaise banaun?"],"Talk to the shop":["दुकान से बात करें","Dukaan se baat karein"],
+"Forgot User ID":["यूज़र आईडी भूल गए","User ID bhool gaye"],"Forgot password":["पासवर्ड भूल गए","Password bhool gaye"],"Create an account":["नया खाता बनाएँ","Naya account banayein"],"Back":["वापस","Wapas"],"Log in":["लॉग इन","Login"],"Log in now":["अभी लॉग इन करें","Abhi login karein"],"Continue":["आगे बढ़ें","Aage badhein"],"Try again":["फिर कोशिश करें","Phir koshish karein"],"Open the sign-up page":["साइन-अप पेज खोलें","Sign-up page kholein"],"Forgot password too":["पासवर्ड भी भूल गए","Password bhi bhool gaye"],
+"Type your question":["अपना सवाल लिखें","Apna sawaal likhein"],"Your message":["आपका संदेश","Aapka message"],"Your name":["आपका नाम","Aapka naam"],"Amount paid":["भेजी गई राशि","Bheji gayi raashi"],"12-digit UTR":["12 अंकों का UTR","12 ank ka UTR"],"Email":["ईमेल","Email"]};
+// messages that carry a number or name
+const BOTRX=[[/^Your User ID is (.+)$/,["आपकी यूज़र आईडी है $1","Aapki User ID hai $1"]],[/^No payment is waiting\. Your balance is (.+)\.$/,["कोई भुगतान बाकी नहीं है। आपका बैलेंस $1 है।","Koi payment pending nahi hai. Aapka balance $1 hai."]],
+ [/^Your payment of (.+) is waiting for the shop\.$/,["आपका $1 का भुगतान दुकान की जाँच में है।","Aapka $1 ka payment dukaan ki jaanch mein hai."]],[/^Your complaint for (.+) is already with the shop\.$/,["$1 की आपकी शिकायत दुकान के पास पहले से है।","$1 ki aapki shikayat dukaan ke paas pehle se hai."]],
+ [/^Write the 12-digit UTR number from your UPI app for (.+)\.$/,["$1 के भुगतान का 12 अंकों वाला UTR नंबर लिखें।","$1 wale payment ka 12 ank ka UTR number likhein."]],[/^Payment approved\. Your balance is (.+)\. Close.*$/,["भुगतान मंज़ूर हो गया। बैलेंस $1 है। इसे बंद करके अपना बटन फिर दबाएँ।","Payment approve ho gaya. Balance $1 hai. Ise band karke apna button phir dabayein."]]];
+const botTr=(t,lang)=>{const i=lang==="hi"?0:lang==="hl"?1:-1;if(i<0)return t;if(CHATBOT[t])return CHATBOT[t][i];for(const[rx,v]of BOTRX)if(rx.test(t))return t.replace(rx,v[i]);return t};
+
 // ===== Accounts, prices and the owner's panel. Switches on once config.js holds the two Supabase values =====
 (()=>{const CF=window.ASP_CLOUD||{},URL_=String(CF.url||"").trim().replace(/\/+$/,"").replace(/\/rest\/v1$/,""),KEY=String(CF.key||"").trim();
  if(!/^https:\/\/\S+/.test(URL_)||!KEY)return;
@@ -4633,7 +4762,7 @@ var qrcode = function() {
  const setMode=m=>{mode=m;gate.classList.toggle("signup",m==="up");gate.classList.toggle("forgot",m==="fp");$("auFp").textContent=m==="fp"?"Back to log in":"Forgot password?";gate.querySelectorAll("[data-m]").forEach(b=>b.classList.toggle("on",b.dataset.m===m));$("auGo").textContent=m==="up"?"Create account":m==="fp"?"Ask for a new password":"Log in";$("auPass").autocomplete=m==="up"?"new-password":"current-password";$("auErr").textContent="";const f=$("auMail"),t=m==="up"?"Email":"Email or User ID";f.type="text";f.inputMode="email";f.autocapitalize="none";f.autocomplete=m==="up"?"email":"username";const l=f.closest("label");if(l&&l.firstChild.nodeType===3)l.firstChild.textContent=t;f.setAttribute("aria-label",t)};
  const need=()=>!!(pub&&pub.require_login)&&!ses;
  function showGate(){gate.hidden=false;$("auX").hidden=need();setMode(mode)}
- function sync(){if(need())showGate();else if(!wantAdmin)gate.hidden=true;else $("auX").hidden=false;blocked.hidden=!(ses&&me&&me.blocked&&!me.is_admin);acct.textContent=ses?(me&&me.name?me.name.split(" ")[0]:"Account"):"Log in";chip()}
+ function sync(){if(need())showGate();else if(!wantAdmin)gate.hidden=true;else $("auX").hidden=false;blocked.hidden=!(ses&&me&&me.blocked&&!me.is_admin);paintHead();chip()}
  $("auFp").onclick=()=>mode==="fp"?setMode("in"):openReset($("auMail").value.trim());
  gate.querySelector(".atabs").onclick=e=>{const b=e.target.closest("[data-m]");if(b)setMode(b.dataset.m)};
  $("auEye").onclick=()=>{const p=$("auPass");p.type=p.type==="password"?"text":"password";$("auEye").textContent=p.type==="password"?"Show":"Hide"};
@@ -4651,16 +4780,43 @@ var qrcode = function() {
   catch(x){err(/invalid login|invalid_grant|credentials/i.test(x.message)?"User ID, email or password is wrong":/already|registered/i.test(x.message)?"This email already has an account. Log in.":x.message)}
   finally{$("auGo").disabled=false;gate.classList.remove("busy")}};
  function showId(){card.innerHTML=`<div class="acard"><h2>Your account is ready</h2><p class="mut">This is your User ID</p><strong class="uid">${esc(me.uname)}</strong><p class="mut">Write it down. You can log in with it or with your email.</p><button type="button" data-a="copy">Copy User ID</button><button type="button" class="pri" data-a="x">Continue</button></div>`;card.hidden=false}
- async function loadMe(){if(!ses)return;try{const m=await rpc("asp_me");if(m){me=m;put("aspMe",m)}else keep(null)}catch(e){if(e.status===401)keep(null)}}
+ async function loadMe(){if(!ses)return;try{const m=await rpc("asp_me");if(m){me=m;put("aspMe",m);paintHead()}else keep(null)}catch(e){if(e.status===401)keep(null)}}
  const logout=async()=>{try{await rpc("asp_admin_lock")}catch{}try{await fresh();await req("/auth/v1/logout",{},true)}catch{}keep(null);adm.hidden=true;adm.innerHTML="";document.body.classList.remove("adm-open");data={};wantAdmin=false;clearHash();setMode("in");sync()};
  $("abOut").onclick=logout;
 
  // ---- account button and my account ----
  const acct=document.createElement("button");acct.type="button";acct.id="acct";const head=$("theme").parentElement;head.insertBefore(acct,$("theme"));
  const card=document.createElement("div");card.id="amine";card.hidden=true;document.body.appendChild(card);
- acct.onclick=async()=>{if(!ses){showGate();$("auX").hidden=false;return}await loadMe();sync();if(!ses)return;
-  card.innerHTML=`<div class="acard"><h2>${esc(me?.name||"My account")}</h2>${me?.uname?`<p class="mut">User ID</p><strong class="uid">${esc(me.uname)}</strong>`:""}<p class="mut">${esc(me?.email)}</p>${me?.free?'<p class="mut">Owner account: free use</p>':`<p>${Number(me?.balance)<0?"Amount to pay":"Your balance"}</p><strong class="due">${rs(Math.abs(me?.balance??me?.due??0))}</strong>`}<button type="button" data-a="pw">Change password</button><button type="button" data-a="out">Log out</button><button type="button" data-a="x">Close</button></div>`;card.hidden=false};
- card.onclick=e=>{const a=e.target.closest("[data-a]")?.dataset.a;if(a==="copy"){navigator.clipboard.writeText(me.uname).then(()=>toast("User ID copied"),()=>toast(me.uname));return}if(a==="pw"){card.innerHTML=`<form class="acard" id="cpF" novalidate><h2>Change password</h2>${pwFields("cp")}<p id="cpE" role="alert"></p><button class="pri">Save new password</button><button type="button" data-a="x">Cancel</button></form>`;$("cpF").onsubmit=ev=>{ev.preventDefault();changePw("cp",()=>card.hidden=true)};return}if(a||e.target===card)card.hidden=true;if(a==="out")logout()};
+ const bal=document.createElement("button");bal.type="button";bal.id="bal";bal.hidden=true;head.insertBefore(bal,$("theme"));
+ const HIC={user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',wallet:'<path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v4"/><rect x="4" y="8" width="16" height="12" rx="3"/><circle class="coin" cx="16" cy="14" r="1.6"/>'};
+ const hic=n=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+HIC[n]+"</svg>";
+ const balText=()=>me?.free?"Free":(Number(me?.balance)<0?"-":"")+rs(Math.abs(Number(me?.balance||0)));
+ function paintHead(){const a=document.getElementById("acct"),b=document.getElementById("bal");if(!a||!b)return;const label=ses?"Account":"Log in";
+  if(a.dataset.l!==label){a.dataset.l=label;a.innerHTML=hic("user")+"<span>"+label+"</span>";a.setAttribute("aria-label",label)}b.hidden=!ses;
+  if(ses){const t=balText();if(b.dataset.v!==t){const changed=b.dataset.v!==undefined;b.dataset.v=t;b.innerHTML=hic("wallet")+'<span class="acc-v">'+t+"</span>";b.setAttribute("aria-label","Balance "+t);b.classList.toggle("due",Number(me?.balance)<0&&!me?.free);if(changed){b.classList.remove("flash");void b.offsetWidth;b.classList.add("flash")}}
+   const v=document.getElementById("accBal");if(v)v.textContent=t}}
+ let apushed=false;
+ function closeCard(keepEntry){if(card.hidden)return;card.hidden=true;card.classList.remove("full");if(apushed&&!keepEntry){apushed=false;skipPop=true;history.back()}}
+ addEventListener("popstate",e=>{if(skipPop||!apushed||card.hidden||!fpg.hidden)return;e.stopImmediatePropagation();apushed=false;card.hidden=true;card.classList.remove("full")},true);
+ function accountPage(focusBal){const ini=(me?.name||me?.email||"A").trim().charAt(0).toUpperCase();
+  card.className="full";card.innerHTML=`<div class="acc" role="dialog" aria-modal="true" aria-label="My account"><div class="acc-top"><button type="button" class="acc-back" data-a="x">&#8592; Back</button><b>My account</b></div>
+   <div class="acc-card acc-me"><i class="acc-av" aria-hidden="true"><span>${esc(ini)}</span></i><h2 class="acc-v">${esc(me?.name||"")}</h2></div>
+   <div class="acc-card acc-bal" id="accB">${hic("wallet")}<div><small>${me?.free?"Owner account: free use":Number(me?.balance)<0?"Amount to pay":"Your balance"}</small><strong class="acc-v" id="accBal">${balText()}</strong></div><u title="Live"></u></div>
+   ${me?.pending?`<p class="acc-note">Payment of <span class="acc-v">${rs(me.pending.amount)}</span> is being checked by the shop.</p>`:""}
+   <div class="acc-card"><div class="acc-row"><small>Gmail</small><span class="acc-v">${esc(me?.email||"")}</span></div>
+    ${me?.uname?`<div class="acc-row"><small>User ID</small><span class="acc-v">${esc(me.uname)}</span><button type="button" data-a="copy">Copy</button></div>`:""}</div>
+   <div class="acc-card acc-do"><button type="button" data-a="pw">Change password</button><button type="button" data-a="fp">Forgot password</button><button type="button" data-a="sup">Support</button>
+    <label>Website language<select id="accLang">${Object.entries(LANGS).map(([k,v])=>`<option value="${k}"${k===siteLang?" selected":""}>${v}</option>`).join("")}</select></label></div>
+   <button type="button" class="acc-out" data-a="out">Log out</button></div>`;
+  $("accLang").onchange=e=>setLang(e.target.value);card.hidden=false;if(!apushed){history.pushState(history.state,"");apushed=true}if(focusBal){$("accB").classList.add("look")}}
+ const openMine=async focusBal=>{if(!ses){showGate();$("auX").hidden=false;return}await loadMe();sync();if(!ses)return;accountPage(focusBal)};
+ acct.onclick=()=>openMine(false);bal.onclick=()=>openMine(true);
+ // live balance
+ setInterval(()=>{if(ses&&!document.hidden)loadMe()},20000);addEventListener("focus",()=>{if(ses)loadMe()});
+ card.onclick=e=>{const a=e.target.closest("[data-a]")?.dataset.a;if(a==="copy"){navigator.clipboard.writeText(me.uname).then(()=>toast("User ID copied"),()=>toast(me.uname));return}
+  if(a==="pw"){card.className="";card.innerHTML=`<form class="acard" id="cpF" novalidate><h2>Change password</h2>${pwFields("cp")}<p id="cpE" role="alert"></p><button class="pri">Save new password</button><button type="button" data-a="x">Cancel</button></form>`;$("cpF").onsubmit=ev=>{ev.preventDefault();changePw("cp",()=>closeCard())};return}
+  if(a==="fp"||a==="sup"){const reuse=apushed;apushed=false;closeCard(true);if(a==="fp"){fpushed=reuse;return openReset(me?.email)}hpushed=reuse;return openHelp(0)}
+  if(a||e.target===card)closeCard();if(a==="out")logout()};
  const pwFields=k=>`<input id="${k}O" type="password" autocomplete="current-password" placeholder="Current password" aria-label="Current password"><input id="${k}N" type="password" autocomplete="new-password" placeholder="New password (6 or more)" aria-label="New password"><input id="${k}R" type="password" autocomplete="new-password" placeholder="New password again" aria-label="New password again">`;
  async function changePw(k,then){const o=$(k+"O").value,n=$(k+"N").value,err=t=>{const e=$(k+"E");if(e)e.textContent=t};
   if(n.length<6)return err("The new password needs at least 6 characters");if(n!==$(k+"R").value)return err("The two new passwords are not the same");
@@ -4683,7 +4839,7 @@ var qrcode = function() {
  function tags(){const put_=(host,html,paid)=>{let s=host.querySelector(":scope>.ptag");if(!s){s=document.createElement("span");s.className="ptag";host.appendChild(s)}if(s.innerHTML!==html)s.innerHTML=html;s.classList.toggle("paid",paid)};
   document.querySelectorAll("article.tc").forEach(c=>{const n=c.querySelector(".tb b")?.textContent,p=Number(pub?.prices?.["card:"+baseName(n)]||0),art=c.querySelector(".art");if(art)put_(art,offer(p),p>0)});
   const cards=Math.max(0,...TOOLS.map(t=>Number(pub?.prices?.["card:"+t.n]||0)));
-  document.querySelectorAll("#services button").forEach(b=>{const name=b.querySelector("span")?.firstChild?.textContent||"",hit=Object.entries(ITEMS).find(([,v])=>name===v||name.includes(v));
+  document.querySelectorAll("#services button").forEach(b=>{const sp=b.querySelector("span"),name=sp?.dataset.en||sp?.firstChild?.textContent||"",hit=Object.entries(ITEMS).find(([,v])=>name===v||name.includes(v));
    const p=hit?Number(pub?.prices?.[hit[0]]||0):/Card Cutter/.test(name)?cards:0;put_(b,/Cash Book/.test(name)?"<b>FREE</b>":offer(p),p>0)})}
  {const base=render;render=()=>{base();tags()}}
  let asked=Date.now();
@@ -4821,10 +4977,10 @@ var qrcode = function() {
  const closeHelp=()=>{clearInterval(hpoll);hpoll=0;help.hidden=true;document.body.classList.remove("help-open");if(hpushed){hpushed=false;skipPop=true;history.back()}};
  addEventListener("popstate",e=>{if(skipPop){skipPop=false;e.stopImmediatePropagation();return}if(help.hidden)return;e.stopImmediatePropagation();hpushed=false;closeHelp()},true);
  let skipPop=false;
- let hstep="",hamt=0,hutr="",hpoll=0;
- const hlog=()=>$("hlog"),say=(t,mine)=>{const p=document.createElement("p");p.className=mine?"me":"bot";p.textContent=t;hlog().appendChild(p);hlog().scrollTop=1e6;return p};
- const chips=list=>{const d=$("hchips");d.innerHTML="";for(const[k,l]of list){const b=document.createElement("button");b.type="button";b.dataset.h=k;b.textContent=l;d.appendChild(b)}};
- const ask=(step,ph)=>{hstep=step;const i=$("hin");i.value="";i.placeholder=ph||"Type your question";i.inputMode=step?"numeric":"text"};
+ let hstep="",hamt=0,hutr="",hpoll=0,chatLang=siteLang==="hi"?"hi":"en";
+ const hlog=()=>$("hlog"),say=(t,mine)=>{if(!mine)t=botTr(t,chatLang);const p=document.createElement("p");p.className=mine?"me":"bot";p.textContent=t;hlog().appendChild(p);hlog().scrollTop=1e6;return p};
+ const chips=list=>{const d=$("hchips");d.innerHTML="";for(const[k,l]of list){const b=document.createElement("button");b.type="button";b.dataset.h=k;b.textContent=botTr(l,chatLang);d.appendChild(b)}};
+ const ask=(step,ph)=>{hstep=step;const i=$("hin");i.value="";i.placeholder=botTr(ph||"Type your question",chatLang);i.inputMode=step?"numeric":"text"};
  const MENU=[["paid","I paid but nothing happened"],["status","My payment status"],["price","Prices"],["how","How do I pay?"],["card","How do I make a card?"],["shop","Talk to the shop"]];
  const OUTMENU=[["fid","Forgot User ID"],["fpw","Forgot password"],["new","Create an account"],["how","How do I pay?"],["price","Prices"],["shop","Talk to the shop"]];
  const menuList=()=>ses?MENU:OUTMENU,menu=()=>{ask("");chips(menuList())};let hname="",hwho="";
@@ -4846,9 +5002,9 @@ var qrcode = function() {
   if(amount){hamt=amount;say("Write the 12-digit UTR number from your UPI app for \u20B9"+Number(amount).toFixed(2)+".");ask("utr","12-digit UTR")}
   else{say("How much did you pay? Write the amount, like 10");ask("amt","Amount paid")}}
  // words people actually type, in English or Hinglish
- const WORDS=[["fid",/(user ?id|userid|\bid\b).*(forgot|bhul|bhool|yaad|nahi|kya)|(forgot|bhul|bhool).*(user ?id|userid|\bid\b)/i],["fpw",/(password|pasword|passward|paswod).*(forgot|bhul|bhool|yaad|bata|reset|change)|(forgot|bhul|bhool|reset).*(password|pasword|passward)/i],["bot",/\b(bot|robot|human|insaa?n|machine|real person|artificial)\b|\b(are you|r u|kya (aap|tum)).*\b(ai|real)\b/i],["how",/(how|kaise|kese).*(pay|payment|bhej)|(pay|payment).*(how|kaise|kese)/i],["paid",/paid|paise? *(kat|gaya|gye|diya|bhej)|payment|complain|shikayat|not (working|showing)|nahi? *(aaya|hua|mila)|utr|refund|deduct/i],["status",/status|pending|approv|kab (hoga|tak)|wait/i],
+ const WORDS=[["fid",/(user ?id|userid|\bid\b).*(forgot|bhul|bhool|yaad|nahi|kya)|(forgot|bhul|bhool).*(user ?id|userid|\bid\b)/i],["how",/(पैसे?|भुगतान|पेमेंट).*(कैसे)/],["paid",/(पैसे?|भुगतान|पेमेंट).*(कट|गया|गए|भेज|नहीं)/],["fpw",/पासवर्ड/],["fid",/(यूज़र|यूजर) ?(आईडी|आइडी)/],["price",/(दाम|कीमत|कितना|रेट)/],["card",/कार्ड/],["photo",/फ़ोटो|फोटो/],["print",/प्रिंट/],["shop",/दुकान|मालिक/],["hi",/^(नमस्ते|नमस्कार|हेलो)/],["fpw",/(password|pasword|passward|paswod).*(forgot|bhul|bhool|yaad|bata|reset|change)|(forgot|bhul|bhool|reset).*(password|pasword|passward)/i],["bot",/\b(bot|robot|human|insaa?n|machine|real person|artificial)\b|\b(are you|r u|kya (aap|tum)).*\b(ai|real)\b/i],["how",/(how|kaise|kese).*(pay|payment|bhej)|(pay|payment).*(how|kaise|kese)/i],["paid",/paid|paise? *(kat|gaya|gye|diya|bhej)|payment|complain|shikayat|not (working|showing)|nahi? *(aaya|hua|mila)|utr|refund|deduct/i],["status",/status|pending|approv|kab (hoga|tak)|wait/i],
   ["price",/price|rate|daam|dam\b|kitna|cost|charge|fee/i],["how",/how.*pay|kaise.*(pay|bhej|de)|qr|scan|upi/i],["card",/card|aadhaa?r|pan\b|voter|ration|licen[cs]e|abha|kaise ban/i],
-  ["photo",/photo|passport|background|bg\b/i],["print",/print|download|pdf|save/i],["shop",/shop|owner|contact|call|number|whats? *app|baat/i],["hi",/^(hi+|hello|hey|namaste|namaskar)\b/i]];
+  ["photo",/photo|passport|background|bg\b/i],["print",/print|download|pdf|save/i],["shop",/shop|owner|contact|call|number|whats? *app|dukaan|dukan|malik|baat (karni|karna|karwa)/i],["hi",/^(hi+|hello|hey|namaste|namaskar)\b/i]];
  const INFO={how:"Choose your tool and press its button. A QR code opens. Pay exactly the amount shown. Then write the 12-digit UTR from your UPI app and press send.",
   card:"Open All Cards, choose the card, add the PDF or photos of your own card, then press Create card. Download or print from the right side.",
   photo:"Open Passport Size Photo, add a photo, choose the paper and how many you want. To change only the background, use Background Remover.",
@@ -4873,6 +5029,8 @@ var qrcode = function() {
    if(await rpc("asp_pay_status",{p_id:id})==="ok"){await loadMe();say("Payment approved. Close this and press your button again.");return chips([["close","Continue"]])}
    say("Your complaint is saved.");follow(id,hamt,u,nameOf(item)||"Not chosen")}catch(x){hutr="";say(x.message);chips([["paid","Try again"],["menu","Back"]])}}
  async function answer(v){if(!v)return;say(v,true);$("hin").value="";
+  {const l=chatLangOf(v),asked=LANGREQ.test(v)&&!["iname","imail"].includes(hstep);if(l&&!(hstep==="iname"||hstep==="imail"))chatLang=l;
+   if(asked){if(/\b(english|angrezi)\b/i.test(v)&&!/english (nahi?|na) /i.test(v))chatLang="en";else if(chatLang==="en")chatLang="hi";say(chatLang==="en"?"Sure, I will reply in English.":"Ji zaroor");return hstep==="msg"?ask("msg","Your message"):menu()}}
   if(hstep==="iname"){if(v.length<2)return say("Write your full name.");hname=v;say("Now write the email of your account.");ask("imail","Email");$("hin").inputMode="email";return}
   if(hstep==="imail"){if(!/^\S+@\S+\.\S+$/.test(v))return say("That does not look like an email. Please write it again.");ask("");
    try{const id=await req("/rest/v1/rpc/asp_my_uid",{p_name:hname,p_email:v});if(id){say("Your User ID is "+id);return chips([["login","Log in now"],["fpw","Forgot password too"],["menu","Back"]])}say("No account has this name with this email. Check the spelling and try again.");return chips([["fid","Try again"],["shop","Talk to the shop"],["menu","Back"]])}
@@ -5110,7 +5268,7 @@ anyIn.onchange=async()=>{const files=[...anyIn.files];if(!files.length)return;to
  const grid=sheet.querySelector(".mgrid"),item=(t,d,col,fn)=>{const b=document.createElement("button");b.type="button";b.innerHTML='<i style="background:'+col+'">'+svg(d)+"</i><span></span>";b.lastChild.textContent=t;b.style.animationDelay=grid.children.length*25+"ms";b.onclick=()=>{closeMenu();fn()};grid.appendChild(b)};
  const openTool=v=>()=>{reset();stats();go(v)};
  SV.forEach(([v,n,,ic,col])=>item(n,NI[ic],col,openTool(v)));item("Print Any File",PRINT,"#be185d",askAny);item("Crop History",NI.history,"#475569",openTool("history"));
- item("Dark / Light",MOON,"#334155",()=>{const t=[...document.querySelectorAll("header button")].find(b=>/dark/i.test(b.textContent));t&&t.click()});
+ item("Dark / Light",MOON,"#334155",()=>{$("theme").click()});
  const closeMenu=()=>sheet.classList.add("hide");sheet.onclick=e=>{if(e.target===sheet)closeMenu()};
  bar.onclick=e=>{const b=e.target.closest("button");if(!b)return;const t=b.dataset.t;if(t==="menu")return sheet.classList.toggle("hide");closeMenu();if(t==="print")return askAny();openTool(t)()};
  const mark=v=>bar.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.t===v));mark("dash");
@@ -5187,5 +5345,5 @@ addEventListener('pointerdown',e=>{const b=e.target.closest('.tpage button:not(:
  const r=b.getBoundingClientRect(),s=document.createElement('span');s.className='trip';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.append(s);setTimeout(()=>s.remove(),550)},{passive:true});
 })();
 </script>
-<script>window.ASP_VERSION="cbc0be8aa7"</script></body>
+<script>window.ASP_VERSION="0d8825a947"</script></body>
 </html>
